@@ -282,7 +282,7 @@ func ricostruisci() -> void:
 			var al2 = _disco(0.26, 0.006, _colore(Color(0.9, 0.1, 0.05), 0.6))
 			p.add_child(al2)
 		var nome_m: String = Dati.mostro_da_modello.get(mo["modello"], Dati.mostro_da_modello.get(Dati._base_unico(mo["modello"]), ""))
-		var mini_m = _miniatura(nome_m, 0.62)
+		var mini_m = _miniatura(nome_m, 0.62, 0.55)
 		var fig: Texture2D = null if mini_m else Dati.figura_mostro(mo["modello"])
 		var base = _disco(0.2, 0.06 if fig == null else 0.03, _colore(Color(0.25, 0.04, 0.03)))
 		base.position.y = 0.03 if fig == null else 0.015
@@ -324,7 +324,7 @@ func ricostruisci() -> void:
 		var b = _disco(0.11, 0.03, _colore(inv["colore"]))
 		b.position.y = 0.015
 		p2.add_child(b)
-		var mini_i = _miniatura(str(inv["dati"]["nome"]), 0.45)
+		var mini_i = _miniatura(str(inv["dati"]["nome"]), 0.48, 0.36)
 		var fi: Texture2D = null if mini_i else Dati.figura(str(inv["dati"]["nome"]))
 		if mini_i:
 			p2.add_child(mini_i)
@@ -365,7 +365,7 @@ func _sagoma(tx: Texture2D, alt_max: float, larg_max: float) -> Node3D:
 ## Miniatura 3D vera (assets/miniature/<nome>.glb), scalata all'altezza voluta e appoggiata sulla basetta
 var _mini_cache: Dictionary = {}
 
-func _miniatura(nome: String, alt: float):
+func _miniatura(nome: String, alt: float, larg: float):
 	if nome == "":
 		return null
 	var re = RegEx.new()
@@ -393,7 +393,7 @@ func _miniatura(nome: String, alt: float):
 	var box = _ingombro(n, Transform3D.IDENTITY)
 	if box.size.y <= 0.0001:
 		return null
-	var sc_f = alt / box.size.y
+	var sc_f = min(alt / box.size.y, larg / max(box.size.x, box.size.z))
 	var contenitore = Node3D.new()
 	n.scale = Vector3.ONE * sc_f
 	n.position = Vector3(-(box.position.x + box.size.x / 2.0) * sc_f, 0.03 - box.position.y * sc_f, -(box.position.z + box.size.z / 2.0) * sc_f)
