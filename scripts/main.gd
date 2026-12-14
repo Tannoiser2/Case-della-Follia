@@ -944,7 +944,7 @@ func messaggio(t: String, pulsanti: Array, opz: Dictionary = {}) -> int:
 		# messaggio per un investigatore (lo risponde il suo telefono) o per tutti (inv -1: qualunque telefono può proseguire)
 		var per = chi if chi >= 0 and chi < m.investigatori.size() and m.investigatori[chi]["umano"] else -1
 		_richiesta = {"n": _seq, "tipo": "msg", "inv": per, "chi": m.investigatori[per]["nome"] if per >= 0 else "", "titolo": Dati.pulisci(opz.get("titolo", "")),
-			"testo": _html(t), "pulsanti": pulsanti.map(func(x): return Dati.piano(str(x)).strip_edges()), "annulla": int(opz.get("annulla", -1))}
+			"testo": _html(t), "pulsanti": pulsanti.map(func(x): return _senza_icone(str(x))), "annulla": int(opz.get("annulla", -1))}
 		_pubblica()
 	var scelta_ia := -1
 	if ia_risponde:
@@ -1329,7 +1329,7 @@ func _azione_telefono(s: int, k: String, v) -> void:
 	var inv = u[s]
 	match k:
 		"risp":
-			if _richiesta.get("tipo", "") == "msg" and int(v.get("n", -1)) == int(_richiesta.get("n", -2)) and int(_richiesta.get("inv", -1)) in [inv["i"], -1]:
+			if _richiesta.get("tipo", "") == "msg" and int(v.get("n", -1)) == int(_richiesta.get("n", -2)) and int(_richiesta.get("inv", -1)) in [int(inv["i"]), -1]:
 				_risposta = int(v.get("i", 0))
 		"ind":
 			if _tiro_ctx.get("inv") == inv and inv["indizi"] > 0 and _tiro_ctx["dadi"].has("L") and _tiro_ctx.get("usabili", true):
@@ -1548,3 +1548,12 @@ func _finestra_telefoni() -> void:
 	p.reset_size()
 	var dim: Vector2 = get_viewport_rect().size
 	p.position = Vector2(dim.x - p.size.x - 20, 70)
+
+
+func _senza_icone(x: String) -> String:
+	var r = Dati.pulisci(x)
+	for g in Dati.ICONE:
+		r = r.replace(g, "")
+	var re = RegEx.new()
+	re.compile("\\[/?[a-z]+[^\\]]*\\]")
+	return re.sub(r, "", true).strip_edges()

@@ -2334,12 +2334,19 @@ func ripristina(s: Dictionary) -> void:
 		incendi[Vector2i(c[0], c[1])] = true
 	for x in s["mostri"]:
 		x["cella"] = Vector2i(x["cella"][0], x["cella"][1])
+		for k in ["id", "salute", "danni", "ritardo"]:
+			if x.has(k):
+				x[k] = int(x[k])
 		mostri.append(x)
 	for i in s["inv"].size():
 		var x: Dictionary = s["inv"][i]
 		x["dati"] = scelti[i]["dati"]
 		x["cella"] = Vector2i(x["cella"][0], x["cella"][1])
 		x["colore"] = scelti[i]["colore"]
+		# i numeri tornano dal JSON come decimali: li riporta interi (confronti e indici)
+		for k in ["i", "danni", "danni_su", "orrori", "orrori_su", "indizi", "concentrato", "azioni"]:
+			if x.has(k):
+				x[k] = int(x[k])
 		for k in ["ferite", "mosso", "inizio"]:
 			if not x.has(k):
 				x[k] = [] if k == "ferite" else (false if k == "mosso" else [0, 0])
