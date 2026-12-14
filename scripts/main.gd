@@ -944,7 +944,7 @@ func messaggio(t: String, pulsanti: Array, opz: Dictionary = {}) -> int:
 		# messaggio per un investigatore (lo risponde il suo telefono) o per tutti (inv -1: qualunque telefono può proseguire)
 		var per = chi if chi >= 0 and chi < m.investigatori.size() and m.investigatori[chi]["umano"] else -1
 		_richiesta = {"n": _seq, "tipo": "msg", "inv": per, "chi": m.investigatori[per]["nome"] if per >= 0 else "", "titolo": Dati.pulisci(opz.get("titolo", "")),
-			"testo": _html(t), "pulsanti": pulsanti.map(func(x): return Dati.pulisci(str(x))), "annulla": int(opz.get("annulla", -1))}
+			"testo": _html(t), "pulsanti": pulsanti.map(func(x): return Dati.piano(str(x)).strip_edges()), "annulla": int(opz.get("annulla", -1))}
 		_pubblica()
 	var scelta_ia := -1
 	if ia_risponde:
@@ -1323,6 +1323,7 @@ func _azione_telefono(s: int, k: String, v) -> void:
 	if m == null or not v is Dictionary:
 		return
 	var u = _inv_umani()
+	print("telefono: posto %d azione %s %s (richiesta n=%s inv=%s)" % [s, k, str(v), str(_richiesta.get("n", "-")), str(_richiesta.get("inv", "-"))])
 	if s < 0 or s >= u.size():
 		return
 	var inv = u[s]
