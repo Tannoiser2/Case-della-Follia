@@ -162,6 +162,18 @@ func immagine(percorso: String) -> Texture2D:
 		return null
 	return load(percorso)
 
+## Sagoma in piedi (foto della miniatura dal modulo TTS) per investigatori e mostri, se c'è
+func figura(nome: String) -> Texture2D:
+	var re = RegEx.new()
+	re.compile("[^a-z0-9]+")
+	var s = re.sub(nome.to_lower(), "_", true).strip_edges().trim_prefix("_").trim_suffix("_")
+	var p = "res://assets/figure/" + s + ".webp"
+	return immagine(p) if ResourceLoader.exists(p) else null
+
+func figura_mostro(modello: String) -> Texture2D:
+	var nome: String = mostro_da_modello.get(modello, mostro_da_modello.get(_base_unico(modello), ""))
+	return figura(nome) if nome != "" else null
+
 func immagine_mostro(modello: String) -> Texture2D:
 	var nome: String = mostro_da_modello.get(modello, mostro_da_modello.get(_base_unico(modello), ""))
 	for c2 in carte_tts:

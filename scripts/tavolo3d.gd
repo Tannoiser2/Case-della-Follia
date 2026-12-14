@@ -281,11 +281,18 @@ func ricostruisci() -> void:
 		if tavolo.mostri_evidenziati.has(mo):
 			var al2 = _disco(0.26, 0.006, _colore(Color(0.9, 0.1, 0.05), 0.6))
 			p.add_child(al2)
-		var base = _disco(0.2, 0.06, _colore(Color(0.25, 0.04, 0.03)))
-		base.position.y = 0.03
+		var nome_m: String = Dati.mostro_da_modello.get(mo["modello"], Dati.mostro_da_modello.get(Dati._base_unico(mo["modello"]), ""))
+		var mini_m = _miniatura(nome_m, 0.62)
+		var fig: Texture2D = null if mini_m else Dati.figura_mostro(mo["modello"])
+		var base = _disco(0.2, 0.06 if fig == null else 0.03, _colore(Color(0.25, 0.04, 0.03)))
+		base.position.y = 0.03 if fig == null else 0.015
 		p.add_child(base)
 		var tm: Texture2D = Dati.immagine_mostro(mo["modello"])
-		if tm:
+		if mini_m:
+			p.add_child(mini_m)
+		elif fig:
+			p.add_child(_sagoma(fig, 0.62, 0.5))
+		elif tm:
 			var mt = StandardMaterial3D.new()
 			mt.albedo_texture = tm
 			mt.roughness = 1.0
@@ -294,11 +301,12 @@ func ricostruisci() -> void:
 			var top = _quad(Vector2(0.38, 0.38), mt)
 			top.position.y = 0.061
 			p.add_child(top)
+		var hv = 0.07 if fig == null else 0.04
 		var vita = _disco(0.06, 0.02, _colore(Color(0.55, 0.05, 0.04)))
-		vita.position = Vector3(0.15, 0.07, 0.15)
+		vita.position = Vector3(0.15, hv, 0.15)
 		p.add_child(vita)
 		var et = _etichetta(str(mo["salute"] - mo["danni"]), 64)
-		et.position = Vector3(0.15, 0.082, 0.15)
+		et.position = Vector3(0.15, hv + 0.012, 0.15)
 		p.add_child(et)
 	# investigatori: basetta del loro colore e sagoma in piedi con il ritratto (orientata verso sud, ferma)
 	for inv in m.investigatori:
@@ -316,11 +324,94 @@ func ricostruisci() -> void:
 		var b = _disco(0.11, 0.03, _colore(inv["colore"]))
 		b.position.y = 0.015
 		p2.add_child(b)
-		var sag = _quad(Vector2(0.2, 0.2), _materiale(str(inv["dati"].get("ritratto", "")), true))
-		sag.rotation_degrees.x = 90
-		sag.position = Vector3(0, 0.13, 0)
-		p2.add_child(sag)
-		var bordo = _disco(0.105, 0.012, _colore(inv["colore"]))
-		bordo.rotation_degrees.x = 90
-		bordo.position = Vector3(0, 0.13, -0.008)
-		p2.add_child(bordo)
+		var mini_i = _miniatura(str(inv["dati"]["nome"]), 0.45)
+		var fi: Texture2D = null if mini_i else Dati.figura(str(inv["dati"]["nome"]))
+		if mini_i:
+			p2.add_child(mini_i)
+		elif fi:
+			p2.add_child(_sagoma(fi, 0.45, 0.34))
+		else:
+			var sag = _quad(Vector2(0.2, 0.2), _materiale(str(inv["dati"].get("ritratto", "")), true))
+			sag.rotation_degrees.x = 90
+			sag.position = Vector3(0, 0.13, 0)
+			p2.add_child(sag)
+			var bordo = _disco(0.105, 0.012, _colore(inv["colore"]))
+			bordo.rotation_degrees.x = 90
+			bordo.position = Vector3(0, 0.13, -0.008)
+			p2.add_child(bordo)
+
+## Sagoma in piedi sulla basetta, rivolta verso sud e ferma (non segue la camera)
+func _sagoma(tx: Texture2D, alt_max: float, larg_max: float) -> Node3D:
+	var asp = float(tx.get_width()) / max(1.0, float(tx.get_height()))
+	var h = alt_max
+	var w = h * asp
+	if w > larg_max:
+		w = larg_max
+		h = w / asp
+	var mt = StandardMaterial3D.new()
+	mt.albedo_texture = tx
+	mt.roughness = 1.0
+	mt.metallic_specular = 0.1
+	mt.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+	mt.alpha_scissor_threshold = 0.5
+	mt.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mt.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	var q = _quad(Vector2(w, h), mt)
+	q.rotation_degrees.x = 90
+	q.position = Vector3(0, 0.03 + h / 2.0, 0)
+	q.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	return q
+
+## Miniatura 3D vera (assets/miniature/<nome>.glb), scalata all'altezza voluta e appoggiata sulla basetta
+var _mini_cache: Dictionary = {}
+
+func _miniatura(nome: String, alt: float):
+	if nome == "":
+		return null
+	var re = RegEx.new()
+	re.compile("[^a-z0-9]+")
+	var s = re.sub(nome.to_lower(), "_", true).trim_prefix("_").trim_suffix("_")
+	if not _mini_cache.has(s):
+		var scena = null
+		for est in ["glb", "gltf", "fbx", "obj"]:
+			var p = "res://assets/miniature/%s.%s" % [s, est]
+			if ResourceLoader.exists(p):
+				scena = load(p)
+				break
+		_mini_cache[s] = scena
+	var sc = _mini_cache[s]
+	if sc == null:
+		return null
+	var n: Node3D
+	if sc is PackedScene:
+		n = sc.instantiate()
+	elif sc is Mesh:
+		n = MeshInstance3D.new()
+		n.mesh = sc
+	else:
+		return null
+	var box = _ingombro(n, Transform3D.IDENTITY)
+	if box.size.y <= 0.0001:
+		return null
+	var sc_f = alt / box.size.y
+	var contenitore = Node3D.new()
+	n.scale = Vector3.ONE * sc_f
+	n.position = Vector3(-(box.position.x + box.size.x / 2.0) * sc_f, 0.03 - box.position.y * sc_f, -(box.position.z + box.size.z / 2.0) * sc_f)
+	contenitore.add_child(n)
+	return contenitore
+
+func _ingombro(n: Node, t: Transform3D) -> AABB:
+	var tt = t
+	if n is Node3D:
+		tt = t * n.transform
+	var r = AABB()
+	var primo = true
+	if n is MeshInstance3D and n.mesh:
+		r = tt * n.mesh.get_aabb()
+		primo = false
+	for c in n.get_children():
+		var b = _ingombro(c, tt)
+		if b.size != Vector3.ZERO:
+			r = b if primo else r.merge(b)
+			primo = false
+	return r
