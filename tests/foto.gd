@@ -79,6 +79,17 @@ func _via() -> void:
 			if ok:
 				break
 	await _foto("04_tavolo")
+	if args.has("muri"):
+		for g in main.m.tessere:
+			main.m.tessere[g]["visibile"] = true
+		main.m._ricalcola_celle()
+		main.tavolo.inquadra_tutto()
+		main._aggiorna()
+		if main.finestra:
+			main.finestra.visible = false
+		await _foto("09_muri")
+		get_tree().quit()
+		return
 	main.modo = "muovi"
 	main._aggiorna()
 	await _foto("05_movimento")

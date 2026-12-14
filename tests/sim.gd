@@ -100,6 +100,7 @@ func _via() -> void:
 			print(riga)
 			if args.has("diario"):
 				print("   OBIETTIVO: ", Dati.piano(m.obiettivo).substr(0, 600))
+				print("   MURI: ", m.muri.size(), " celle ", m.celle.size())
 				print("   FLAG: ", m.flag)
 				print("   CONT: ", m.cont)
 				var vis_n = []

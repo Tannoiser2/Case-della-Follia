@@ -191,6 +191,8 @@ func _ricalcola_celle() -> void:
 			for c in celle_tessera(t):
 				celle[c] = g
 	muri.clear()
+	if not OS.has_environment("SENZA_MURI"):
+		_muri_tessere()
 	for g in nodi:
 		var n: Dictionary = nodi[g]
 		if not nodo_visibile(n):
@@ -200,6 +202,94 @@ func _ricalcola_celle() -> void:
 			var bordo = _bordo_vicino(n["x"], n["y"])
 			if bordo != "":
 				muri[bordo] = true
+
+## Muri disegnati sui bordi delle tessere: tra due tessere vicine c'è un muro se almeno una delle due
+## lo ha disegnato su quel lato e nessuna delle due ha una porta lì. Se così una parte della mappa resterebbe irraggiungibile,
+## il muro più utile viene aperto (la grafica può ingannare: meglio un passaggio in più che una partita bloccata).
+func _cella_locale(t: Dictionary, i: int, j: int) -> Vector2i:
+	var w: int = t["w"]
+	var h: int = t["h"]
+	var a = deg_to_rad(float(t["rot"]))
+	var lx = i - w / 2.0 + 0.5
+	var ly = j - h / 2.0 + 0.5
+	return cella_di(t["x"] + lx * cos(a) - ly * sin(a), t["y"] + lx * sin(a) + ly * cos(a))
+
+func _dir_mondo(t: Dictionary, dx: int, dy: int) -> Vector2i:
+	var a = deg_to_rad(float(t["rot"]))
+	return Vector2i(roundi(dx * cos(a) - dy * sin(a)), roundi(dx * sin(a) + dy * cos(a)))
+
+func _muri_tessere() -> void:
+	var lati = {}   # chiave bordo -> lati con muro
+	var porte = {}  # chiave bordo -> c'è una porta
+	var tra_tessere = {}
+	for g in tessere:
+		var t: Dictionary = tessere[g]
+		if not tessera_visibile(t):
+			continue
+		var b: Dictionary = Dati.bordi.get(str(t["modello"]).to_upper(), {})
+		if b.is_empty() or int(b["w"]) != int(t["w"]) or int(b["h"]) != int(t["h"]):
+			continue
+		for tipo in ["muri", "porte"]:
+			for k in b.get(tipo, []):
+				var p = str(k).split(",")
+				var c = _cella_locale(t, int(p[0]), int(p[1]))
+				var n = c + _dir_mondo(t, int(p[2]), int(p[3]))
+				if not celle.has(n) or celle[n] == g:
+					continue
+				var kb = _chiave_bordo(c, n)
+				if tipo == "muri":
+					lati[kb] = lati.get(kb, 0) + 1
+				else:
+					porte[kb] = true
+	# tra due tessere vicine: ogni bordo condiviso
+	for c in celle:
+		for d in DIR:
+			var n: Vector2i = c + d
+			if celle.has(n) and celle[n] != celle[c]:
+				tra_tessere[_chiave_bordo(c, n)] = [c, n]
+	var chiusi = []
+	for kb in tra_tessere:
+		if lati.get(kb, 0) >= 1 and not porte.has(kb):
+			muri[kb] = true
+			chiusi.append(kb)
+	# sicurezza: tutta la mappa visibile deve restare collegata
+	var giri = 0
+	while chiusi.size() > 0 and giri < 50:
+		giri += 1
+		var parti = _componenti()
+		if parti.size() <= 1:
+			break
+		var aperto = false
+		for kb in chiusi:
+			var cc: Array = tra_tessere[kb]
+			if parti[cc[0]] != parti[cc[1]]:
+				muri.erase(kb)
+				chiusi.erase(kb)
+				aperto = true
+				break
+		if not aperto:
+			break
+
+func _componenti() -> Dictionary:
+	var comp = {}
+	var n = 0
+	for c in celle:
+		if comp.has(c):
+			continue
+		var coda = [c]
+		comp[c] = n
+		while coda.size() > 0:
+			var x: Vector2i = coda.pop_back()
+			for v in vicini(x):
+				if not comp.has(v):
+					comp[v] = n
+					coda.append(v)
+		n += 1
+	var r = {}
+	for c in comp:
+		r[c] = comp[c]
+	r["__n"] = n
+	return r if n > 1 else {"__n": 1}
 
 func _chiave_bordo(a: Vector2i, b: Vector2i) -> String:
 	if a.x > b.x or (a.x == b.x and a.y > b.y):

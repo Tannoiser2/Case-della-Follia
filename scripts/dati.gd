@@ -3,6 +3,7 @@ extends Node
 
 var catalogo: Array = []
 var modelli: Dictionary = {}
+var bordi: Dictionary = {}   # tessera -> muri sui bordi (dove non c'è una porta), ricavati dalla grafica
 var investigatori: Array = []
 var mostri: Dictionary = {}          # statistiche per nome italiano
 var mostro_da_modello: Dictionary = {}  # MONSTER_X -> nome italiano
@@ -25,6 +26,8 @@ const NOMI_ABILITA = {
 func _ready() -> void:
 	catalogo = _json("res://data/catalogo.json")
 	modelli = _json("res://data/modelli.json")
+	var b = _json("res://data/bordi.json")
+	bordi = b if b is Dictionary else {}
 	investigatori = _json("res://data/investigatori.json")
 	mostri = _json("res://data/mostri.json")
 	carte_tts = _json("res://data/carte_tts.json")

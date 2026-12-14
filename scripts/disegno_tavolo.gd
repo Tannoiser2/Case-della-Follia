@@ -28,6 +28,17 @@ func _draw() -> void:
 			draw_rect(Rect2(-w / 2, -h / 2, w, h), Color(0.3, 0.25, 0.2))
 		draw_rect(Rect2(-w / 2, -h / 2, w, h), Color(0, 0, 0, 0.55), false, 3.0)
 	draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
+	# controllo dei muri (solo per i test)
+	if OS.has_environment("MURI_DEBUG"):
+		for kb in m.muri:
+			var pp = kb.split("|")
+			var a = pp[0].split(",")
+			var b = pp[1].split(",")
+			var ca = Vector2(int(a[0]), int(a[1]))
+			var cb = Vector2(int(b[0]), int(b[1]))
+			var mid = (ca + cb) / 2.0 + Vector2(0.5, 0.5)
+			var dir = (cb - ca).orthogonal() * 0.45
+			draw_line(t.g(mid.x - dir.x, mid.y - dir.y), t.g(mid.x + dir.x, mid.y + dir.y), Color(1, 0, 0), 14.0)
 	# celle raggiungibili
 	for c in t.celle_evidenziate:
 		var p: Vector2 = t.g(c.x, c.y + 1)
