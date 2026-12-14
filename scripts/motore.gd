@@ -267,6 +267,15 @@ func _aggiorna_variabili() -> void:
 	cont["Threat"] = minaccia
 	cont["PlayerCount"] = investigatori.size()
 
+func _vero(v) -> bool:
+	if v == null:
+		return false
+	if v is String or v is StringName:
+		return v != "" and v.to_lower() != "false" and v != "0"
+	if v is Dictionary or v is Array:
+		return not v.is_empty()
+	return true if v is Object else (v != 0 if (v is int or v is float) else v == true)
+
 func _val(v, m: Macchina = null):
 	if v is Dictionary and v.has("var"):
 		var n: String = v["var"]
@@ -385,6 +394,8 @@ func _esegui_stati(m: Macchina, s: String) -> void:
 		if ev == "":
 			ev = "FINISHED"
 		var dest: String = st.get("tr", {}).get(ev, m.d.get("gtr", {}).get(ev, ""))
+		if dest == "" and ev == "NEXT":
+			dest = st.get("tr", {}).get("FINISHED", "")
 		s = dest
 
 func _ev(x) -> String:
@@ -490,7 +501,7 @@ func _azione(m: Macchina, nome: String, p: Dictionary):
 			return await _sfida(m, p)
 		"SetFlag":
 			var bv = p.get("boolVariable")
-			var val: bool = bool(_val(p.get("boolValue", true), m))
+			var val: bool = _vero(_val(p.get("boolValue", true), m))
 			if bv is Dictionary and bv.has("var"):
 				flag[bv["var"]] = val
 				if m.vars.has(bv["var"]):
@@ -499,15 +510,15 @@ func _azione(m: Macchina, nome: String, p: Dictionary):
 			return ""
 		"GetFlag", "BoolTest":
 			var v = _val(p.get("boolVariable"), m)
-			return _ev(p.get("isTrue" if bool(v) else "isFalse", ""))
+			return _ev(p.get("isTrue" if _vero(v) else "isFalse", ""))
 		"SetBoolValue":
-			_imposta_var(p.get("boolVariable"), bool(_val(p.get("boolValue", false), m)), m)
+			_imposta_var(p.get("boolVariable"), _vero(_val(p.get("boolValue", false), m)), m)
 			return ""
 		"BoolAllTrue", "BoolAnyTrue", "BoolNoneTrue":
 			var arr: Array = p.get("boolVariables", [])
 			var vals = []
 			for b in arr:
-				vals.append(bool(_val(b, m)))
+				vals.append(_vero(_val(b, m)))
 			var ris = false
 			if nome == "BoolAllTrue":
 				ris = not vals.has(false)
@@ -616,8 +627,8 @@ func _azione(m: Macchina, nome: String, p: Dictionary):
 			return _ev(p.get("trueEvent" if ok2 else "falseEvent", ""))
 		"WaitForFlag":
 			var bv2 = p.get("boolVariable")
-			var want: bool = bool(p.get("Value", true))
-			return _attendi(m, func(): return bool(_val(bv2, m)) == want, _ev(p.get("EventToFire", "NEXT")))
+			var want: bool = _vero(p.get("Value", true))
+			return _attendi(m, func(): return _vero(_val(bv2, m)) == want, _ev(p.get("EventToFire", "NEXT")))
 		"WaitForRoundDelay":
 			var dl = int(_val(p.get("Delay", 1), m))
 			var chiave_f = "__finale_" + m.stato
@@ -854,7 +865,7 @@ func _azione(m: Macchina, nome: String, p: Dictionary):
 			if OS.has_environment("DEBUG_FINE"):
 				print("FINE da ", m.go, " / ", m.stato, " ", p)
 			finita = true
-			vittoria = bool(p.get("IsVictory", false))
+			vittoria = _vero(p.get("IsVictory", false))
 			fine_partita.emit(vittoria)
 			return ""
 		"IncreaseThreat":
@@ -1007,7 +1018,7 @@ func _scelta_multipla(m: Macchina, p: Dictionary, con_flag: bool) -> String:
 		for i in ks.size():
 			var mostra = true
 			if i < vs.size():
-				mostra = bool(_val(vs[i], m))
+				mostra = _vero(_val(vs[i], m))
 			if mostra and i < es.size():
 				etichette.append(Dati.pulisci(Dati.c(str(ks[i]))))
 				eventi.append(_ev(es[i]))

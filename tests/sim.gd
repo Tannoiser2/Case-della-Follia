@@ -99,6 +99,14 @@ func _via() -> void:
 			var riga = "%-38s round %2d  %-9s  tessere %d→%d  mostri %d  minaccia %d  msg %d  %.1fs" % [e[1], m.round_n, esito, visibili, vis2, m.mostri.size(), m.minaccia_totale, ui.log_msg, (Time.get_ticks_msec() - t0) / 1000.0]
 			print(riga)
 			if args.has("diario"):
+				print("   OBIETTIVO: ", Dati.piano(m.obiettivo).substr(0, 600))
+				print("   FLAG: ", m.flag)
+				print("   CONT: ", m.cont)
+				var vis_n = []
+				for gn in m.nodi:
+					if m.nodo_visibile(m.nodi[gn]) and m.nodi[gn]["clic"]:
+						vis_n.append(gn.get_file())
+				print("   NODI: ", vis_n)
 				for x in m.registro:
 					print("   · ", x.substr(0, 160))
 			if vis2 == 0 or ui.log_msg < 3:

@@ -11,8 +11,57 @@ extends RefCounted
 var m: Motore
 var usati: Dictionary = {}
 
+var sterili: Dictionary = {}  # nodo -> situazione in cui usarlo non ha cambiato nulla
+var _round_usi = -1
+
 func _init(motore: Motore) -> void:
 	m = motore
+
+## La situazione della storia: segnali, contatori, tessere e segnalini visibili, obiettivo, oggetti.
+## Un segnalino che, usato, non ha cambiato nulla non si ritenta finché la situazione non cambia
+## (o passano due round: le prove fallite si possono ritentare).
+func _stato() -> String:
+	var c = {}
+	for k in m.cont:
+		if not k in ["Round", "Threat", "TotalThreat", "MonsterCount"]:
+			c[k] = m.cont[k]
+	var vis = []
+	for g in m.nodi:
+		if m.nodo_visibile(m.nodi[g]):
+			vis.append(g)
+	for g in m.tessere:
+		if m.tessere[g]["visibile"]:
+			vis.append(g)
+	var ogg = []
+	for x in m.investigatori:
+		for o in x["oggetti"]:
+			ogg.append(str(o.get("nome", "")))
+		ogg.append(str(x["indizi"]))
+	return str([m.flag, c, vis, m.obiettivo.hash(), ogg]).sha1_text()
+
+func _chiave_sterile() -> String:
+	return _stato() + "|" + str(m.round_n / 2)
+
+func _usi(g: String) -> int:
+	if _round_usi != m.round_n:
+		_round_usi = m.round_n
+		usati.clear()
+	if sterili.get(g, "") == _chiave_sterile():
+		return 99
+	return usati.get(g, 0)
+
+func _segna(g: String) -> void:
+	_usi(g)
+	usati[g] = usati.get(g, 0) + 1
+
+func _usa(inv: Dictionary, g: String) -> void:
+	var prima = _stato()
+	_segna(g)
+	if OS.has_environment("DEBUG_IA"):
+		print("IA r%d %s usa %s (%d)" % [m.round_n, inv["nome"], g.get_file(), usati[g]])
+	await m.usa_nodo(inv, g)
+	if _stato() == prima:
+		sterili[g] = _chiave_sterile()
 
 func turno(inv: Dictionary) -> void:
 	var giri = 0
@@ -31,8 +80,8 @@ func _nodi_vista(inv: Dictionary) -> Array:
 	var r = []
 	for g in m.nodi:
 		var n: Dictionary = m.nodi[g]
-		if m.nodo_visibile(n) and n["clic"] and _vista(g, n) and m.vicino_al_nodo(inv, g) and usati.get(g, 0) < 1:
-			usati[g] = usati.get(g, 0) + 1
+		if m.nodo_visibile(n) and n["clic"] and _vista(g, n) and m.vicino_al_nodo(inv, g) and _usi(g) < 1:
+			_segna(g)
 			r.append(g)
 	return r
 
@@ -58,8 +107,7 @@ func _una_azione(inv: Dictionary) -> void:
 	# 3. segnalino nella casella
 	var g = _nodo_utile(inv, true)
 	if g != "":
-		usati[g] = usati.get(g, 0) + 1
-		await m.usa_nodo(inv, g)
+		await _usa(inv, g)
 		return
 	# 4. capacità d'azione
 	if not inv["usi_round"].has("capacita") and inv["dati"]["capacita"].begins_with("az_"):
@@ -164,11 +212,11 @@ func _nodo_utile(inv: Dictionary, solo_qui: bool) -> String:
 		var n: Dictionary = m.nodi[g]
 		if not m.nodo_visibile(n) or not n["clic"] or _vista(g, n):
 			continue
-		if usati.get(g, 0) >= 2:
+		if _usi(g) >= 2:
 			continue
 		if solo_qui and not m.vicino_al_nodo(inv, g):
 			continue
-		var p = _priorita_nodo(g, n) * 10 - usati.get(g, 0) * 15
+		var p = _priorita_nodo(g, n) * 10 - _usi(g) * 15
 		if p > bv:
 			bv = p
 			best = g
@@ -180,7 +228,7 @@ func _destinazione(inv: Dictionary):
 	var bv = -99999
 	for g in m.nodi:
 		var n: Dictionary = m.nodi[g]
-		if not m.nodo_visibile(n) or not n["clic"] or usati.get(g, 0) >= 2:
+		if not m.nodo_visibile(n) or not n["clic"] or _usi(g) >= 2:
 			continue
 		var c: Vector2i = m.cella_di(n["x"], n["y"])
 		var cand = [c] + m.vicini(c)
@@ -189,7 +237,7 @@ func _destinazione(inv: Dictionary):
 				continue
 			if m.centro(cc).distance_to(Vector2(n["x"], n["y"])) > 0.95:
 				continue
-			var v = _priorita_nodo(g, n) * 10 - dist[cc] * 4 - usati.get(g, 0) * 15
+			var v = _priorita_nodo(g, n) * 10 - dist[cc] * 4 - _usi(g) * 15
 			if _vista(g, n):
 				v += 8
 			# restare vicini ai compagni
