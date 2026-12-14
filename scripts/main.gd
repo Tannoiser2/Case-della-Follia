@@ -398,6 +398,8 @@ func riprendi_partita() -> void:
 			voce = v
 	_nuovo_motore(voce)
 	await m.ripristina(d)
+	for k in 3:
+		await get_tree().process_frame
 	tavolo.inquadra_tutto()
 	_aggiorna()
 	_ciclo()
@@ -437,6 +439,8 @@ func _costruisci_tavolo(voce: Dictionary) -> void:
 		tavolo.imposta_3d(su)
 		b3d.text = "Vista 2D" if su else "Vista 3D")
 	barra.add_child(b3d)
+	if rete.web:
+		barra.add_child(_bottone("Telefoni", _finestra_telefoni, 140))
 	barra.add_child(_bottone("Regole", regolamento_in_partita, 120))
 	barra.add_child(_bottone("Esci", func(): _conferma("Abbandonare l'indagine?", menu_principale), 100))
 	# corpo
@@ -1500,3 +1504,22 @@ func _immagine_rompicapo() -> Texture2D:
 			if tx:
 				return tx
 	return Dati.immagine("res://ludoteca/copertina.webp") if ResourceLoader.exists("res://ludoteca/copertina.webp") else null
+
+
+## Finestra con QR e codice: per far entrare (o rientrare) i telefoni anche a partita iniziata o ripresa
+func _finestra_telefoni() -> void:
+	if not online or rete.codice == "":
+		online = true
+		rete.avvia(rete.codice)
+	var v := _apri_finestra(760)
+	v.add_child(_titolo("Investigatori dal telefono", 32, SANGUE))
+	_stanza_box = VBoxContainer.new()
+	_stanza_box.add_theme_constant_override("separation", 6)
+	v.add_child(_stanza_box)
+	_disegna_stanza()
+	var chiudi := [false]
+	v.add_child(_bottone("Chiudi", func(): chiudi[0] = true, 200))
+	while not chiudi[0]:
+		await get_tree().process_frame
+	_chiudi_finestra()
+	_pubblica_presto = true
