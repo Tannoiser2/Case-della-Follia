@@ -173,7 +173,7 @@ function disegna() {
     r.pulsanti.forEach((p, i) => { h += `<button class="bottone ${i === r.annulla ? '' : 'rosso'}" data-r="${i}">${esc(p)}</button>`; });
     h += '</div>';
   } else if (stato.turno === m.i && (stato.azioni || []).length) {
-    h += `<div class="foglio"><b>Tocca a te</b>: ${m.azioni} ${m.azioni === 1 ? 'azione' : 'azioni'} rimaste. I segnalini vista non costano azioni.</div>`;
+    h += `<div class="foglio"><b>Tocca a te</b>: ${m.azioni} ${m.azioni === 1 ? 'azione rimasta' : 'azioni rimaste'}. I segnalini vista non costano azioni.</div>`;
     let g = '';
     h += '<div>';
     for (const a of stato.azioni) {
