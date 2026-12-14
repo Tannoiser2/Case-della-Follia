@@ -378,6 +378,7 @@ func _nuovo_motore(voce: Dictionary) -> void:
 	m.diario.connect(_al_diario)
 	m.camera.connect(func(p, z): if tavolo: tavolo.centra(p, -1.0))
 	m.fine_partita.connect(_fine)
+	m.ferita.connect(_mostra_ferita)
 	m.salvabile.connect(func():
 		if not m.finita and tutorial == null:
 			var d = m.serializza()
@@ -658,8 +659,19 @@ func _mano() -> void:
 	for c in mano.get_children():
 		c.queue_free()
 	var inv := _inv_sel()
+	# carte danno e orrore a faccia in su (effetti che restano): accanto agli oggetti, con un bordo rosso
+	for f in inv.get("ferite", []):
+		var bf := TextureButton.new()
+		bf.texture_normal = Dati.immagine(f["img"])
+		bf.ignore_texture_size = true
+		bf.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+		bf.custom_minimum_size = Vector2(112, 168)
+		bf.tooltip_text = f["nome"]
+		bf.pressed.connect(func(): messaggio("[b]%s[/b] — %s a faccia in su" % [f["nome"], "danno" if f["mazzo"] == "danno" else "orrore"], ["Chiudi"], {"img": Dati.immagine(f["img"]), "grande": true, "locale": true}))
+		mano.add_child(bf)
 	if inv["oggetti"].is_empty():
 		var l := _testo("[i]%s non possiede oggetti né incantesimi.[/i]" % inv["nome"], 19, CARTA_SCURA)
+		l.custom_minimum_size.x = 360
 		mano.add_child(l)
 		return
 	for ob in inv["oggetti"]:
@@ -1266,6 +1278,8 @@ func _pubblica() -> void:
 	var invs = []
 	for inv in m.investigatori:
 		var carte = []
+		for f in inv.get("ferite", []):
+			carte.append({"nome": f["nome"], "file": "ferite/" + str(f["img"]).get_file()})
 		for o in inv["oggetti"]:
 			var f = str(o.get("carta", ""))
 			if f != "":
@@ -1323,3 +1337,58 @@ func _azione_telefono(s: int, k: String, v) -> void:
 			sel = inv["i"]
 			var id = str(v.get("id", ""))
 			_esegui(func(): await m.esegui_azione(inv, id))
+
+
+# ------------------------------------------------------------------ carta danno/orrore appena pescata
+
+var _coda_ferite: Array = []
+var _ferita_box: Control
+
+func _mostra_ferita(inv: Dictionary, c: Dictionary) -> void:
+	_coda_ferite.append([inv, c])
+	if _ferita_box == null or not is_instance_valid(_ferita_box):
+		_scorri_ferite()
+
+func _scorri_ferite() -> void:
+	while _coda_ferite.size() > 0:
+		var x = _coda_ferite.pop_front()
+		if tavolo == null or not is_instance_valid(tavolo):
+			_coda_ferite.clear()
+			return
+		var inv: Dictionary = x[0]
+		var c: Dictionary = x[1]
+		var box := PanelContainer.new()
+		_ferita_box = box
+		var v := VBoxContainer.new()
+		v.add_theme_constant_override("separation", 4)
+		box.add_child(v)
+		var t := Label.new()
+		t.text = "%s: %s" % [inv["nome"], "danno a faccia in su" if c["mazzo"] == "danno" else "orrore a faccia in su"]
+		t.add_theme_font_override("font", Dati.font_titoli)
+		t.add_theme_font_size_override("font_size", 18)
+		t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		t.custom_minimum_size = Vector2(220, 0)
+		v.add_child(t)
+		var img := TextureRect.new()
+		img.texture = Dati.immagine(c["img"])
+		img.custom_minimum_size = Vector2(220, 336)
+		img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		v.add_child(img)
+		var strato := CanvasLayer.new()
+		strato.layer = 20
+		add_child(strato)
+		strato.add_child(box)
+		box.custom_minimum_size = Vector2(236, 0)
+		box.reset_size()
+		var r: Rect2 = tavolo.get_global_rect()
+		box.position = Vector2(r.end.x - 248, r.position.y + 12)
+		box.modulate.a = 0.0
+		var tw := create_tween()
+		tw.tween_property(box, "modulate:a", 1.0, 0.25)
+		tw.tween_interval(2.6 if lettura_auto else 3.4)
+		tw.tween_property(box, "modulate:a", 0.0, 0.4)
+		await tw.finished
+		strato.queue_free()
+	_ferita_box = null

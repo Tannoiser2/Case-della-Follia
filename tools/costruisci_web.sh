@@ -17,7 +17,8 @@ cp web/telefono.html build/web/
 cp -r web/js web/css web/font build/web/
 sed -i "s/__VERSIONE__/$V/g" build/web/telefono.html
 sed -i "s#js/telefono.js#js/telefono.js?v=$V#; s#css/telefono.css#css/telefono.css?v=$V#" build/web/telefono.html
-mkdir -p build/web/ritratti build/web/icone build/web/carte
+mkdir -p build/web/ritratti build/web/icone build/web/carte build/web/ferite
+cp assets/ferite/*.webp build/web/ferite/
 cp assets/ritratti/*.webp build/web/ritratti/
 cp assets/icone/*.png build/web/icone/
 cp assets/tts/*.* build/web/carte/ 2>/dev/null || true

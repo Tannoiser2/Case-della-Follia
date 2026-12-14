@@ -1,0 +1,818 @@
+{
+"danno": [
+{
+"nome": "Debolezza",
+"tipo": "su",
+"eff": "no_barricate",
+"poi": "",
+"img": "res://assets/ferite/danno_00.webp"
+},
+{
+"nome": "Ferita Demoralizzante",
+"tipo": "subito",
+"eff": "orrore_giu",
+"poi": "giu",
+"img": "res://assets/ferite/danno_01.webp"
+},
+{
+"nome": "Nebbia Dolorosa",
+"tipo": "subito",
+"eff": "potenziamento",
+"poi": "scarta",
+"img": "res://assets/ferite/danno_02.webp"
+},
+{
+"nome": "Capogiro",
+"tipo": "subito",
+"eff": "su_orrore",
+"poi": "giu",
+"img": "res://assets/ferite/danno_03.webp"
+},
+{
+"nome": "Gamba Rotta",
+"tipo": "su",
+"eff": "mov2",
+"poi": "",
+"img": "res://assets/ferite/danno_04.webp"
+},
+{
+"nome": "Ferita Minore",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "giu",
+"img": "res://assets/ferite/danno_05.webp"
+},
+{
+"nome": "Colpo alla Testa",
+"tipo": "subito",
+"eff": "cond:Frastornato",
+"poi": "giu",
+"img": "res://assets/ferite/danno_06.webp"
+},
+{
+"nome": "Ferita Minore",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "giu",
+"img": "res://assets/ferite/danno_07.webp"
+},
+{
+"nome": "Ferita Minore",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "giu",
+"img": "res://assets/ferite/danno_08.webp"
+},
+{
+"nome": "Ferita Minore",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "giu",
+"img": "res://assets/ferite/danno_09.webp"
+},
+{
+"nome": "Spasmo alla Schiena",
+"tipo": "subito",
+"eff": "cade:1",
+"poi": "giu",
+"img": "res://assets/ferite/danno_10.webp"
+},
+{
+"nome": "Spasmo alla Schiena",
+"tipo": "subito",
+"eff": "cade:1",
+"poi": "giu",
+"img": "res://assets/ferite/danno_11.webp"
+},
+{
+"nome": "Ferita Permanente",
+"tipo": "su",
+"eff": "nulla",
+"poi": "",
+"img": "res://assets/ferite/danno_12.webp"
+},
+{
+"nome": "Commozione Cerebrale",
+"tipo": "subito",
+"eff": "indizio:-1",
+"poi": "giu",
+"img": "res://assets/ferite/danno_13.webp"
+},
+{
+"nome": "Ferita Infetta",
+"tipo": "subito",
+"eff": "cond:Avvelenato",
+"poi": "scarta",
+"img": "res://assets/ferite/danno_14.webp"
+},
+{
+"nome": "Ferita Minore",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "giu",
+"img": "res://assets/ferite/danno_15.webp"
+},
+{
+"nome": "Ferita Minore",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "giu",
+"img": "res://assets/ferite/danno_16.webp"
+},
+{
+"nome": "Ginocchio Sbucciato",
+"tipo": "subito",
+"eff": "cond:Impavido",
+"poi": "giu",
+"img": "res://assets/ferite/danno_17.webp"
+},
+{
+"nome": "Capogiro",
+"tipo": "subito",
+"eff": "su_orrore",
+"poi": "giu",
+"img": "res://assets/ferite/danno_18.webp"
+},
+{
+"nome": "Timpano Sfondato",
+"tipo": "su",
+"eff": "prova:agilita",
+"poi": "",
+"img": "res://assets/ferite/danno_19.webp"
+},
+{
+"nome": "Ferita Demoralizzante",
+"tipo": "subito",
+"eff": "orrore_giu",
+"poi": "giu",
+"img": "res://assets/ferite/danno_20.webp"
+},
+{
+"nome": "Ferita Minore",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "giu",
+"img": "res://assets/ferite/danno_21.webp"
+},
+{
+"nome": "Ferita Grave",
+"tipo": "subito",
+"eff": "danno_giu",
+"poi": "giu",
+"img": "res://assets/ferite/danno_22.webp"
+},
+{
+"nome": "Sfigurato",
+"tipo": "su",
+"eff": "prova:influenza",
+"poi": "",
+"img": "res://assets/ferite/danno_23.webp"
+},
+{
+"nome": "Ferita Minore",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "giu",
+"img": "res://assets/ferite/danno_24.webp"
+},
+{
+"nome": "Caviglia Slogata",
+"tipo": "subito",
+"eff": "cond:Immobilizzato",
+"poi": "scarta",
+"img": "res://assets/ferite/danno_25.webp"
+},
+{
+"nome": "Colpo allo Stomaco",
+"tipo": "subito",
+"eff": "cond:Stordito",
+"poi": "scarta",
+"img": "res://assets/ferite/danno_26.webp"
+},
+{
+"nome": "Dolore Pungente",
+"tipo": "subito",
+"eff": "cade:2",
+"poi": "giu",
+"img": "res://assets/ferite/danno_27.webp"
+},
+{
+"nome": "Ferita Minore",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "giu",
+"img": "res://assets/ferite/danno_28.webp"
+},
+{
+"nome": "Gamba Rotta",
+"tipo": "su",
+"eff": "mov2",
+"poi": "",
+"img": "res://assets/ferite/danno_29.webp"
+},
+{
+"nome": "Ferita Minore",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "giu",
+"img": "res://assets/ferite/danno_30.webp"
+},
+{
+"nome": "Ferita Minore",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "giu",
+"img": "res://assets/ferite/danno_31.webp"
+},
+{
+"nome": "Sfinimento",
+"tipo": "su",
+"eff": "cond_indizio",
+"poi": "",
+"img": "res://assets/ferite/danno_32.webp"
+},
+{
+"nome": "Ferita Minore",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "giu",
+"img": "res://assets/ferite/danno_33.webp"
+},
+{
+"nome": "Braccio Rotto",
+"tipo": "su",
+"eff": "tre_oggetti",
+"poi": "",
+"img": "res://assets/ferite/danno_34.webp"
+},
+{
+"nome": "Bieca Determinazione",
+"tipo": "subito",
+"eff": "cond:Concentrato",
+"poi": "giu",
+"img": "res://assets/ferite/danno_35.webp"
+},
+{
+"nome": "Ferita Minore",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "giu",
+"img": "res://assets/ferite/danno_36.webp"
+},
+{
+"nome": "Mal di Mare",
+"tipo": "su",
+"eff": "no_indizi:forza,agilita",
+"poi": "",
+"img": "res://assets/ferite/danno_37.webp"
+},
+{
+"nome": "Nervo Scoperto",
+"tipo": "su",
+"eff": "fermo",
+"poi": "",
+"img": "res://assets/ferite/danno_38.webp"
+},
+{
+"nome": "Ferita Minore",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "giu",
+"img": "res://assets/ferite/danno_39.webp"
+},
+{
+"nome": "Sete di Giustizia",
+"tipo": "subito",
+"eff": "cond:Virtuoso",
+"poi": "giu",
+"img": "res://assets/ferite/danno_40.webp"
+},
+{
+"nome": "Salto nel Vuoto",
+"tipo": "subito",
+"eff": "cond:Perso nel Tempo e nello Spazio",
+"poi": "scarta",
+"img": "res://assets/ferite/danno_41.webp"
+},
+{
+"nome": "Strappo Muscolare",
+"tipo": "su",
+"eff": "prova:forza",
+"poi": "",
+"img": "res://assets/ferite/danno_42.webp"
+},
+{
+"nome": "Ferita Minore",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "giu",
+"img": "res://assets/ferite/danno_43.webp"
+},
+{
+"nome": "Ferita Minore",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "giu",
+"img": "res://assets/ferite/danno_44.webp"
+},
+{
+"nome": "Ferita Minore",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "giu",
+"img": "res://assets/ferite/danno_45.webp"
+},
+{
+"nome": "Ferita Grave",
+"tipo": "subito",
+"eff": "danno_giu",
+"poi": "giu",
+"img": "res://assets/ferite/danno_46.webp"
+},
+{
+"nome": "Trauma Cranico",
+"tipo": "subito",
+"eff": "cond:Ipnotizzato",
+"poi": "giu",
+"img": "res://assets/ferite/danno_47.webp"
+},
+{
+"nome": "Ferita Minore",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "giu",
+"img": "res://assets/ferite/danno_48.webp"
+},
+{
+"nome": "Ferita Minore",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "giu",
+"img": "res://assets/ferite/danno_49.webp"
+},
+{
+"nome": "Soltanto un Graffio",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "scarta",
+"img": "res://assets/ferite/danno_50.webp"
+},
+{
+"nome": "Ferita Minore",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "giu",
+"img": "res://assets/ferite/danno_51.webp"
+},
+{
+"nome": "Lucidità Dolente",
+"tipo": "subito",
+"eff": "indizio:1",
+"poi": "giu",
+"img": "res://assets/ferite/danno_52.webp"
+},
+{
+"nome": "Ferita Minore",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "giu",
+"img": "res://assets/ferite/danno_53.webp"
+},
+{
+"nome": "Vecchie Ferite",
+"tipo": "subito",
+"eff": "su_danno",
+"poi": "scarta",
+"img": "res://assets/ferite/danno_54.webp"
+},
+{
+"nome": "Fitte e Dolori",
+"tipo": "subito",
+"eff": "cond:Teso",
+"poi": "scarta",
+"img": "res://assets/ferite/danno_55.webp"
+},
+{
+"nome": "Braccio Rotto",
+"tipo": "su",
+"eff": "tre_oggetti",
+"poi": "",
+"img": "res://assets/ferite/danno_56.webp"
+},
+{
+"nome": "Ferita Minore",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "giu",
+"img": "res://assets/ferite/danno_57.webp"
+}
+],
+"orrore": [
+{
+"nome": "Delirio di Onnipotenza",
+"tipo": "subito",
+"eff": "cond:Impavido",
+"poi": "giu",
+"img": "res://assets/ferite/orrore_00.webp"
+},
+{
+"nome": "Shock Momentaneo",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "giu",
+"img": "res://assets/ferite/orrore_01.webp"
+},
+{
+"nome": "Allucinazioni",
+"tipo": "su",
+"eff": "prova:osservazione",
+"poi": "",
+"img": "res://assets/ferite/orrore_02.webp"
+},
+{
+"nome": "Shock Momentaneo",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "giu",
+"img": "res://assets/ferite/orrore_03.webp"
+},
+{
+"nome": "Isteria",
+"tipo": "subito",
+"eff": "su_danno",
+"poi": "giu",
+"img": "res://assets/ferite/orrore_04.webp"
+},
+{
+"nome": "Fotofobia",
+"tipo": "subito",
+"eff": "oscurita",
+"poi": "giu",
+"img": "res://assets/ferite/orrore_05.webp"
+},
+{
+"nome": "Shock Momentaneo",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "giu",
+"img": "res://assets/ferite/orrore_06.webp"
+},
+{
+"nome": "Shock Momentaneo",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "giu",
+"img": "res://assets/ferite/orrore_07.webp"
+},
+{
+"nome": "Nervi a Pezzi",
+"tipo": "su",
+"eff": "prova:volonta",
+"poi": "",
+"img": "res://assets/ferite/orrore_08.webp"
+},
+{
+"nome": "Terrore Assoluto",
+"tipo": "subito",
+"eff": "orrore_giu",
+"poi": "giu",
+"img": "res://assets/ferite/orrore_09.webp"
+},
+{
+"nome": "Shock Improvviso",
+"tipo": "subito",
+"eff": "cade:2",
+"poi": "giu",
+"img": "res://assets/ferite/orrore_10.webp"
+},
+{
+"nome": "Paranoia",
+"tipo": "su",
+"eff": "fine_gittata",
+"poi": "",
+"img": "res://assets/ferite/orrore_11.webp"
+},
+{
+"nome": "Terrore Assoluto",
+"tipo": "subito",
+"eff": "orrore_giu",
+"poi": "giu",
+"img": "res://assets/ferite/orrore_12.webp"
+},
+{
+"nome": "Dislessia",
+"tipo": "su",
+"eff": "prova:sapienza",
+"poi": "",
+"img": "res://assets/ferite/orrore_13.webp"
+},
+{
+"nome": "Shock Momentaneo",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "giu",
+"img": "res://assets/ferite/orrore_14.webp"
+},
+{
+"nome": "Allarmato",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "scarta",
+"img": "res://assets/ferite/orrore_15.webp"
+},
+{
+"nome": "Shock Momentaneo",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "giu",
+"img": "res://assets/ferite/orrore_16.webp"
+},
+{
+"nome": "Shock Momentaneo",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "giu",
+"img": "res://assets/ferite/orrore_17.webp"
+},
+{
+"nome": "Flashback",
+"tipo": "subito",
+"eff": "su_orrore",
+"poi": "scarta",
+"img": "res://assets/ferite/orrore_18.webp"
+},
+{
+"nome": "Shock Momentaneo",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "giu",
+"img": "res://assets/ferite/orrore_19.webp"
+},
+{
+"nome": "Orrori Arcani",
+"tipo": "subito",
+"eff": "orrore_incantesimi",
+"poi": "giu",
+"img": "res://assets/ferite/orrore_20.webp"
+},
+{
+"nome": "Cleptomania",
+"tipo": "su",
+"eff": "fine_ruba",
+"poi": "",
+"img": "res://assets/ferite/orrore_21.webp"
+},
+{
+"nome": "Isteria",
+"tipo": "subito",
+"eff": "su_danno",
+"poi": "giu",
+"img": "res://assets/ferite/orrore_22.webp"
+},
+{
+"nome": "Shock Momentaneo",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "giu",
+"img": "res://assets/ferite/orrore_23.webp"
+},
+{
+"nome": "Shock Momentaneo",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "giu",
+"img": "res://assets/ferite/orrore_24.webp"
+},
+{
+"nome": "Paranoia",
+"tipo": "su",
+"eff": "fine_gittata",
+"poi": "",
+"img": "res://assets/ferite/orrore_25.webp"
+},
+{
+"nome": "Shock Momentaneo",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "giu",
+"img": "res://assets/ferite/orrore_26.webp"
+},
+{
+"nome": "Regressione",
+"tipo": "subito",
+"eff": "potenziamento",
+"poi": "scarta",
+"img": "res://assets/ferite/orrore_27.webp"
+},
+{
+"nome": "Nictofobia",
+"tipo": "su",
+"eff": "fine_oscurita",
+"poi": "",
+"img": "res://assets/ferite/orrore_28.webp"
+},
+{
+"nome": "Volontà Debole",
+"tipo": "subito",
+"eff": "cond:Ipnotizzato",
+"poi": "giu",
+"img": "res://assets/ferite/orrore_29.webp"
+},
+{
+"nome": "Volontà di Ferro",
+"tipo": "subito",
+"eff": "cond:Concentrato",
+"poi": "giu",
+"img": "res://assets/ferite/orrore_30.webp"
+},
+{
+"nome": "Shock Momentaneo",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "giu",
+"img": "res://assets/ferite/orrore_31.webp"
+},
+{
+"nome": "Shock Momentaneo",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "giu",
+"img": "res://assets/ferite/orrore_32.webp"
+},
+{
+"nome": "Tremiti di Paura",
+"tipo": "subito",
+"eff": "cond:Stordito",
+"poi": "scarta",
+"img": "res://assets/ferite/orrore_33.webp"
+},
+{
+"nome": "Mediocrità",
+"tipo": "su",
+"eff": "no_potenziare",
+"poi": "",
+"img": "res://assets/ferite/orrore_34.webp"
+},
+{
+"nome": "Shock Momentaneo",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "giu",
+"img": "res://assets/ferite/orrore_35.webp"
+},
+{
+"nome": "Verità Terribili",
+"tipo": "subito",
+"eff": "indizio:1",
+"poi": "giu",
+"img": "res://assets/ferite/orrore_36.webp"
+},
+{
+"nome": "Demenza",
+"tipo": "subito",
+"eff": "indizio:-1",
+"poi": "giu",
+"img": "res://assets/ferite/orrore_37.webp"
+},
+{
+"nome": "Senso di Vuoto",
+"tipo": "subito",
+"eff": "cond:Perso nel Tempo e nello Spazio",
+"poi": "scarta",
+"img": "res://assets/ferite/orrore_38.webp"
+},
+{
+"nome": "Panico",
+"tipo": "subito",
+"eff": "danno_giu",
+"poi": "giu",
+"img": "res://assets/ferite/orrore_39.webp"
+},
+{
+"nome": "Disorientamento",
+"tipo": "subito",
+"eff": "cond:Frastornato",
+"poi": "giu",
+"img": "res://assets/ferite/orrore_40.webp"
+},
+{
+"nome": "Disgusto",
+"tipo": "su",
+"eff": "attacco",
+"poi": "",
+"img": "res://assets/ferite/orrore_41.webp"
+},
+{
+"nome": "Claustrofobia",
+"tipo": "su",
+"eff": "fine_vicino",
+"poi": "",
+"img": "res://assets/ferite/orrore_42.webp"
+},
+{
+"nome": "Shock Momentaneo",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "giu",
+"img": "res://assets/ferite/orrore_43.webp"
+},
+{
+"nome": "Shock Momentaneo",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "giu",
+"img": "res://assets/ferite/orrore_44.webp"
+},
+{
+"nome": "Shock Momentaneo",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "giu",
+"img": "res://assets/ferite/orrore_45.webp"
+},
+{
+"nome": "Fervore",
+"tipo": "subito",
+"eff": "cond:Virtuoso",
+"poi": "giu",
+"img": "res://assets/ferite/orrore_46.webp"
+},
+{
+"nome": "Ansia",
+"tipo": "subito",
+"eff": "cond:Teso",
+"poi": "scarta",
+"img": "res://assets/ferite/orrore_47.webp"
+},
+{
+"nome": "Shock Momentaneo",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "giu",
+"img": "res://assets/ferite/orrore_48.webp"
+},
+{
+"nome": "Shock Momentaneo",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "giu",
+"img": "res://assets/ferite/orrore_49.webp"
+},
+{
+"nome": "Shock Momentaneo",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "giu",
+"img": "res://assets/ferite/orrore_50.webp"
+},
+{
+"nome": "Shock Improvviso",
+"tipo": "subito",
+"eff": "cade:2",
+"poi": "giu",
+"img": "res://assets/ferite/orrore_51.webp"
+},
+{
+"nome": "Raptus Urlante",
+"tipo": "subito",
+"eff": "cond:Immobilizzato",
+"poi": "scarta",
+"img": "res://assets/ferite/orrore_52.webp"
+},
+{
+"nome": "Reazione Viscerale",
+"tipo": "subito",
+"eff": "cond:Avvelenato",
+"poi": "scarta",
+"img": "res://assets/ferite/orrore_53.webp"
+},
+{
+"nome": "Panico",
+"tipo": "subito",
+"eff": "danno_giu",
+"poi": "giu",
+"img": "res://assets/ferite/orrore_54.webp"
+},
+{
+"nome": "Shock Momentaneo",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "giu",
+"img": "res://assets/ferite/orrore_55.webp"
+},
+{
+"nome": "Paura dell'Ignoto",
+"tipo": "su",
+"eff": "fine_perso",
+"poi": "",
+"img": "res://assets/ferite/orrore_56.webp"
+},
+{
+"nome": "Shock Momentaneo",
+"tipo": "subito",
+"eff": "nulla",
+"poi": "giu",
+"img": "res://assets/ferite/orrore_57.webp"
+}
+]
+}

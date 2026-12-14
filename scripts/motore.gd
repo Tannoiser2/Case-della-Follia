@@ -7,6 +7,7 @@ signal aggiorna
 signal diario(testo: String)
 signal camera(pos: Vector2, zoom: float)
 signal fine_partita(vittoria: bool)
+signal ferita(inv: Dictionary, carta: Dictionary)   # carta danno/orrore pescata a faccia in su
 
 const DIR = [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
 const AZIONI_PER_TURNO = 2
@@ -116,7 +117,7 @@ func avvia(voce: Dictionary, variante: String, scelti: Array, seme = 0) -> void:
 			"cella": Vector2i(0, 0), "in_gioco": false, "danni": 0, "danni_su": 0, "orrori": 0, "orrori_su": 0,
 			"indizi": 0, "concentrato": 0, "oggetti": [], "condizioni": [], "potenziamenti": {},
 			"azioni": AZIONI_PER_TURNO, "fatto": false, "ferito": false, "impazzito": false, "eliminato": false,
-			"usi_round": {}, "colore": s.get("colore", Color.WHITE)})
+			"usi_round": {}, "colore": s.get("colore", Color.WHITE), "ferite": [], "mosso": false, "inizio": [0, 0]})
 	cont["PlayerCount"] = investigatori.size()
 	_aggiorna_variabili()
 	# macchine a stati
@@ -1238,10 +1239,17 @@ func in_oscurita(c: Vector2i) -> bool:
 
 ## Prova: tira i dadi dell'abilità, poi l'interfaccia (o l'IA) spende indizi e concentrazione.
 func prova(inv: Dictionary, ab: String, mod: int, soglia: int, t: String, contesto: Dictionary = {}) -> int:
-	var n: int = max(1, valore(inv, ab) + mod + dadi_extra(inv, ab, contesto))
+	var meno = 0
+	var no_ind = false
+	for f in inv["ferite"]:
+		if f["eff"] == "prova:" + ab:
+			meno += 1
+		if f["eff"].begins_with("no_indizi:") and ab in f["eff"].substr(10).split(","):
+			no_ind = true
+	var n: int = max(1, valore(inv, ab) + mod + dadi_extra(inv, ab, contesto) - meno)
 	var dadi = Regole.tira(n, rng)
 	var info = {"inv": inv["i"], "abilita": ab, "soglia": soglia, "dadi": dadi, "testo": t, "n": n,
-		"indizi_usabili": not in_oscurita(inv["cella"]), "contesto": contesto}
+		"indizi_usabili": not in_oscurita(inv["cella"]) and not no_ind, "contesto": contesto}
 	var finale: Array = dadi
 	if ui != null:
 		finale = await ui.tiro(info)
@@ -1290,11 +1298,16 @@ func subisci(inv: Dictionary, danni: int, orrori: int, su = true) -> void:
 		orrori -= 1
 	inv["danni"] += max(danni, 0)
 	inv["orrori"] += max(orrori, 0)
-	if su:
-		inv["danni_su"] += max(danni, 0)
-		inv["orrori_su"] += max(orrori, 0)
 	if danni > 0 or orrori > 0:
 		scrivi("%s subisce %s%s%s" % [inv["nome"], ("%d danni" % danni) if danni > 0 else "", " e " if danni > 0 and orrori > 0 else "", ("%d orrori" % orrori) if orrori > 0 else ""])
+	if su:
+		# danni e orrori a faccia in su: si pescano le carte e si risolvono
+		for k in max(danni, 0):
+			inv["danni_su"] += 1
+			_pesca_ferita(inv, "danno")
+		for k in max(orrori, 0):
+			inv["orrori_su"] += 1
+			_pesca_ferita(inv, "orrore")
 	_controlla_limiti(inv)
 	aggiorna.emit()
 
@@ -1338,6 +1351,16 @@ func _elimina(inv: Dictionary) -> void:
 		fine_partita.emit(false)
 
 func cura(inv: Dictionary, danni: int, orrori: int) -> void:
+	# si scartano prima le carte a faccia in su con effetti che restano
+	for tipo in ["danno", "orrore"]:
+		var n = danni if tipo == "danno" else orrori
+		for f in inv["ferite"].duplicate():
+			if n <= 0:
+				break
+			if f["mazzo"] == tipo:
+				inv["ferite"].erase(f)
+				inv["danni_su" if tipo == "danno" else "orrori_su"] -= 1
+				n -= 1
 	inv["danni"] = max(0, inv["danni"] - danni)
 	inv["danni_su"] = min(inv["danni_su"], inv["danni"])
 	inv["orrori"] = max(0, inv["orrori"] - orrori)
@@ -1358,6 +1381,9 @@ func diventa(inv: Dictionary, cond: String) -> void:
 	if not inv["condizioni"].has(cond):
 		inv["condizioni"].append(cond)
 		scrivi(inv["nome"] + " diventa " + cond.to_lower() + ".")
+		if ha_ferita(inv, "cond_indizio") and inv["indizi"] > 0:
+			inv["indizi"] -= 1
+			scrivi(inv["nome"] + " scarta 1 indizio (Sfinimento).")
 	aggiorna.emit()
 
 func guadagna_indizi(inv: Dictionary, n: int) -> void:
@@ -1387,9 +1413,9 @@ func applica_testo(inv: Dictionary, t: String, successi = 0, nega = false) -> Di
 	if d > 0 or o > 0:
 		subisci(inv, d, o, e["danni_giu"] == 0 and e["orrori_giu"] == 0)
 	if e["gira_su_danni"] > 0:
-		inv["danni_su"] = min(inv["danni"], inv["danni_su"] + e["gira_su_danni"])
+		gira_su(inv, "danno", e["gira_su_danni"])
 	if e["gira_su_orrori"] > 0:
-		inv["orrori_su"] = min(inv["orrori"], inv["orrori_su"] + e["gira_su_orrori"])
+		gira_su(inv, "orrore", e["gira_su_orrori"])
 	if e["cura_danni"] > 0 or e["cura_orrori"] > 0:
 		cura(inv, e["cura_danni"], e["cura_orrori"])
 	for c in e["condizioni"]:
@@ -1643,6 +1669,8 @@ func _inizio_round() -> void:
 		inv["azioni"] = AZIONI_PER_TURNO
 		inv["fatto"] = inv["eliminato"]
 		inv["usi_round"] = {}
+		inv["mosso"] = false
+		inv["inizio"] = [inv["cella"].x, inv["cella"].y]
 		if inv["dati"]["capacita"] == "turno_indizio" and inv["indizi"] == 0 and not inv["eliminato"]:
 			guadagna_indizi(inv, 1)
 	scrivi("— Round %d —" % round_n)
@@ -1656,6 +1684,7 @@ func tutti_fatti() -> bool:
 	return true
 
 func fine_turno(inv: Dictionary) -> void:
+	_ferite_fine_turno(inv)
 	inv["fatto"] = true
 	inv["azioni"] = 0
 	attivo = -1
@@ -1964,9 +1993,13 @@ func muovi(inv: Dictionary, dest: Vector2i) -> void:
 	_spendi(inv)
 	var da: Vector2i = inv["cella"]
 	inv["cella"] = dest
+	inv["mosso"] = true
 	if incendi.has(dest):
 		subisci(inv, 1, 0, false)
 	scrivi("%s si muove in %s." % [inv["nome"], nome_stanza(dest)])
+	if ha_ferita(inv, "mov2") and distanze(da, 3).get(dest, 0) >= 2:
+		scrivi(inv["nome"] + ": la gamba cede (Gamba Rotta).")
+		gira_su(inv, "danno", 1)
 	aggiorna.emit()
 
 func _eludi_se_serve(inv: Dictionary) -> bool:
@@ -2034,6 +2067,8 @@ func attacca(inv: Dictionary, mo: Dictionary, arma: Dictionary) -> void:
 	if not puo_agire(inv) or not mostri.has(mo):
 		return
 	attivo = inv["i"]
+	if ha_ferita(inv, "attacco"):
+		gira_su.call_deferred(inv, "orrore", 1)
 	var tipo = "UNARMED"
 	var mischia = true
 	if not arma.is_empty():
@@ -2113,7 +2148,7 @@ func _gira_incantesimo(inv: Dictionary, sp: Dictionary) -> void:
 			"indizio": guadagna_indizi(inv, n)
 			"perdi_indizio": inv["indizi"] = max(0, inv["indizi"] - n)
 			"cura_orrore": cura(inv, 0, n)
-			"orrore_su": inv["orrori_su"] = min(inv["orrori"], inv["orrori_su"] + n)
+			"orrore_su": gira_su(inv, "orrore", n)
 	scrivi(inv["nome"] + " gira la carta " + sp["nome"] + " e ne prende un'altra copia.")
 
 ## Azione di un oggetto o di un incantesimo non di attacco
@@ -2250,7 +2285,7 @@ func serializza() -> Dictionary:
 		"round": round_n, "minaccia": minaccia, "minaccia_totale": minaccia_totale, "obiettivo": obiettivo,
 		"coda_mito": coda_mito, "incendi": inc, "macchine": ms, "id_mostro": _id_mostro,
 		"registro": registro.slice(max(0, registro.size() - 30)), "rompicapo": rompicapo_progressi,
-		"salute_attesa": salute_attesa, "nomi_mostri": nomi_mostri}
+		"salute_attesa": salute_attesa, "nomi_mostri": nomi_mostri, "mazzi_ferite": mazzi_ferite}
 
 var _variante := ""
 
@@ -2303,7 +2338,11 @@ func ripristina(s: Dictionary) -> void:
 		x["dati"] = scelti[i]["dati"]
 		x["cella"] = Vector2i(x["cella"][0], x["cella"][1])
 		x["colore"] = scelti[i]["colore"]
+		for k in ["ferite", "mosso", "inizio"]:
+			if not x.has(k):
+				x[k] = [] if k == "ferite" else (false if k == "mosso" else [0, 0])
 		investigatori.append(x)
+	mazzi_ferite = s.get("mazzi_ferite", {})
 	registro = s.get("registro", [])
 	for k in range(macchine.size(), 0):
 		pass
@@ -2422,3 +2461,137 @@ func esegui_azione(inv: Dictionary, id: String) -> void:
 			await spegni_incendio(inv)
 		"fine":
 			fine_turno(inv)
+
+
+# ------------------------------------------------------------------ carte danno e orrore a faccia in su
+
+var mazzi_ferite: Dictionary = {}   # "danno"/"orrore" -> indici ancora da pescare
+
+func ha_ferita(inv: Dictionary, eff: String) -> bool:
+	for f in inv.get("ferite", []):
+		if f["eff"] == eff:
+			return true
+	return false
+
+func _pesca_ferita(inv: Dictionary, tipo: String, profondita = 0) -> void:
+	var carte: Array = Dati.ferite.get(tipo, [])
+	if carte.is_empty():
+		return
+	if mazzi_ferite.get(tipo, []).is_empty():
+		var l = []
+		for i in carte.size():
+			var in_gioco = false
+			for x in investigatori:
+				for f in x.get("ferite", []):
+					if f["mazzo"] == tipo and f["i"] == i:
+						in_gioco = true
+			if not in_gioco:
+				l.append(i)
+		for i in range(l.size() - 1, 0, -1):
+			var j = rng.randi() % (i + 1)
+			var t = l[i]
+			l[i] = l[j]
+			l[j] = t
+		mazzi_ferite[tipo] = l
+	var idx: int = mazzi_ferite[tipo].pop_back()
+	var c: Dictionary = carte[idx].duplicate()
+	c["mazzo"] = tipo
+	c["i"] = idx
+	scrivi("%s pesca %s: %s." % [inv["nome"], "un danno" if tipo == "danno" else "un orrore", c["nome"]])
+	ferita.emit(inv, c)
+	var chiave_su = "danni_su" if tipo == "danno" else "orrori_su"
+	if c["tipo"] == "su":
+		inv["ferite"].append(c)
+		return
+	# risolvi immediatamente
+	var e: String = c["eff"]
+	if e.begins_with("cond:"):
+		diventa(inv, e.substr(5))
+	elif e.begins_with("cade:"):
+		for k in int(e.substr(5)):
+			if inv["oggetti"].size() > 0:
+				var caduto = inv["oggetti"].pop_at(rng.randi() % inv["oggetti"].size())
+				scrivi(inv["nome"] + " lascia cadere " + str(caduto.get("nome", "un oggetto")) + ".")
+	elif e.begins_with("indizio:"):
+		var n = int(e.substr(8))
+		if n > 0:
+			guadagna_indizi(inv, n)
+		else:
+			inv["indizi"] = max(0, inv["indizi"] + n)
+	elif e == "potenziamento":
+		var pot: Dictionary = inv.get("potenziamenti", {})
+		if not pot.is_empty():
+			pot.erase(pot.keys()[0])
+	elif e == "oscurita":
+		oscurita[inv["cella"]] = true
+	elif e == "orrore_giu":
+		subisci(inv, 0, 1, false)
+	elif e == "danno_giu":
+		subisci(inv, 1, 0, false)
+	elif e == "orrore_incantesimi":
+		var n2 = 0
+		for o in inv["oggetti"]:
+			if o.get("tipo", "") == "incantesimo":
+				n2 += 1
+		if n2 > 0:
+			subisci(inv, 0, n2, false)
+	elif e == "su_orrore" and profondita < 3:
+		gira_su(inv, "orrore", 1, profondita + 1)
+	elif e == "su_danno" and profondita < 3:
+		gira_su(inv, "danno", 1, profondita + 1)
+	if c["poi"] == "scarta":
+		# la carta si scarta: quel danno (o orrore) se ne va
+		inv["danni" if tipo == "danno" else "orrori"] = max(0, inv["danni" if tipo == "danno" else "orrori"] - 1)
+		inv[chiave_su] = max(0, inv[chiave_su] - 1)
+	else:
+		inv[chiave_su] = max(0, inv[chiave_su] - 1)   # resta come danno a faccia in giù
+
+## Gira a faccia in su danni (o orrori) già a faccia in giù: si pescano le carte
+func gira_su(inv: Dictionary, tipo: String, n: int, profondita = 0) -> void:
+	var tot = "danni" if tipo == "danno" else "orrori"
+	var su = "danni_su" if tipo == "danno" else "orrori_su"
+	for k in n:
+		if inv[tot] - inv[su] <= 0:
+			return
+		inv[su] += 1
+		_pesca_ferita(inv, tipo, profondita)
+	aggiorna.emit()
+
+func _ferite_fine_turno(inv: Dictionary) -> void:
+	if inv["eliminato"]:
+		return
+	for f in inv["ferite"].duplicate():
+		match f["eff"]:
+			"fine_gittata":
+				for x in investigatori:
+					if x != inv and not x["eliminato"] and distanze(inv["cella"], 3).has(x["cella"]):
+						scrivi(inv["nome"] + ": " + f["nome"] + ".")
+						gira_su(inv, "orrore", 1)
+						break
+			"fine_ruba":
+				for x in investigatori:
+					if x != inv and not x["eliminato"] and x["cella"] == inv["cella"] and x["oggetti"].size() > 0:
+						var o = x["oggetti"].pop_at(rng.randi() % x["oggetti"].size())
+						inv["oggetti"].append(o)
+						scrivi("%s prende %s a %s (Cleptomania)." % [inv["nome"], o.get("nome", "un oggetto"), x["nome"]])
+						break
+			"fine_oscurita":
+				if oscurita.has(inv["cella"]):
+					subisci(inv, 0, 1, false)
+			"fine_vicino":
+				var ini = Vector2i(int(inv["inizio"][0]), int(inv["inizio"][1]))
+				if distanze(ini, 2).has(inv["cella"]):
+					scrivi(inv["nome"] + ": " + f["nome"] + ".")
+					subisci(inv, 0, 1, false)
+			"fine_perso":
+				if inv["condizioni"].has("Perso nel Tempo e nello Spazio"):
+					gira_su(inv, "orrore", 1)
+			"fermo":
+				if not inv["mosso"]:
+					inv["ferite"].erase(f)
+					inv["danni_su"] = max(0, inv["danni_su"] - 1)
+					scrivi(inv["nome"] + ": il dolore passa (" + f["nome"] + ").")
+	if ha_ferita(inv, "tre_oggetti") and inv["oggetti"].size() >= 3:
+		while inv["oggetti"].size() > 2:
+			var o2 = inv["oggetti"].pop_back()
+			scrivi(inv["nome"] + " lascia cadere " + str(o2.get("nome", "un oggetto")) + " (Braccio Rotto).")
