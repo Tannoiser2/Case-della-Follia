@@ -936,8 +936,10 @@ func messaggio(t: String, pulsanti: Array, opz: Dictionary = {}) -> int:
 	v.add_child(bh)
 	_risposta = -1
 	_seq += 1
-	if chi >= 0 and m and chi < m.investigatori.size():
-		_richiesta = {"n": _seq, "tipo": "msg", "inv": chi, "chi": m.investigatori[chi]["nome"], "titolo": Dati.pulisci(opz.get("titolo", "")),
+	if m and not ia_risponde and not opz.get("locale", false):
+		# messaggio per un investigatore (lo risponde il suo telefono) o per tutti (inv -1: qualunque telefono può proseguire)
+		var per = chi if chi >= 0 and chi < m.investigatori.size() and m.investigatori[chi]["umano"] else -1
+		_richiesta = {"n": _seq, "tipo": "msg", "inv": per, "chi": m.investigatori[per]["nome"] if per >= 0 else "", "titolo": Dati.pulisci(opz.get("titolo", "")),
 			"testo": _html(t), "pulsanti": pulsanti.map(func(x): return Dati.pulisci(str(x))), "annulla": int(opz.get("annulla", -1))}
 		_pubblica()
 	var scelta_ia := -1
@@ -1318,7 +1320,7 @@ func _azione_telefono(s: int, k: String, v) -> void:
 	var inv = u[s]
 	match k:
 		"risp":
-			if _richiesta.get("tipo", "") == "msg" and int(v.get("n", -1)) == int(_richiesta.get("n", -2)) and int(_richiesta.get("inv", -1)) == inv["i"]:
+			if _richiesta.get("tipo", "") == "msg" and int(v.get("n", -1)) == int(_richiesta.get("n", -2)) and int(_richiesta.get("inv", -1)) in [inv["i"], -1]:
 				_risposta = int(v.get("i", 0))
 		"ind":
 			if _tiro_ctx.get("inv") == inv and inv["indizi"] > 0 and _tiro_ctx["dadi"].has("L") and _tiro_ctx.get("usabili", true):

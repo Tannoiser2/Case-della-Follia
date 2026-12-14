@@ -168,7 +168,7 @@ function disegna() {
     h += '<div class="pulsanti">';
     if (m.indizi > 0 && r.dadi.includes('L') && r.usabili) h += '<button class="bottone verde" data-k="ind">Spendi 1 indizio: lente in successo</button>';
     h += '<button class="bottone rosso" data-k="ok">Conferma</button></div></div>';
-  } else if (r && r.inv === m.i) {
+  } else if (r && r.tipo === 'msg' && (r.inv === m.i || r.inv < 0)) {
     h += `<div class="foglio">${r.titolo ? `<div class="titolo">${esc(r.titolo)}</div>` : ''}${r.testo}</div><div class="pulsanti">`;
     r.pulsanti.forEach((p, i) => { h += `<button class="bottone ${i === r.annulla ? '' : 'rosso'}" data-r="${i}">${esc(p)}</button>`; });
     h += '</div>';
@@ -182,7 +182,7 @@ function disegna() {
     }
     h += '</div></div>';
   } else {
-    h += `<div class="attesa">${r ? `Il Custode sta parlando con ${esc(r.chi || 'un investigatore')}.` : (stato.turno >= 0 ? 'Gioca un altro investigatore.' : 'Guarda il tavolo.')}</div>`;
+    h += `<div class="attesa">${r ? `Il Custode sta parlando con ${esc(r.chi || 'il tavolo')}.` : (stato.turno >= 0 ? 'Gioca un altro investigatore.' : 'Guarda il tavolo.')}</div>`;
     h += `<div class="diario">${(stato.diario || []).slice(-5).map((x) => '• ' + esc(x)).join('<br>')}</div>`;
   }
   h += '</div>';
