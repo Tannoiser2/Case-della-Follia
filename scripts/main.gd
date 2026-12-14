@@ -1508,6 +1508,8 @@ func _immagine_rompicapo() -> Texture2D:
 
 ## Finestra con QR e codice: per far entrare (o rientrare) i telefoni anche a partita iniziata o ripresa
 func _finestra_telefoni() -> void:
+	while finestra != null:
+		await get_tree().process_frame
 	if not online or rete.codice == "":
 		online = true
 		rete.avvia(rete.codice)
