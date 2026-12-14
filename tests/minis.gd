@@ -16,7 +16,7 @@ func _ready() -> void:
 	add_child(sole)
 	var t = load("res://scripts/tavolo3d.gd").new()
 	var fs = []
-	for f in DirAccess.get_files_at("res://assets/miniature"):
+	for f in (OS.get_environment("SOLO").split(",") if OS.has_environment("SOLO") else DirAccess.get_files_at("res://assets/miniature")):
 		if f.ends_with(".glb"):
 			fs.append(f.get_basename())
 	fs.sort()
