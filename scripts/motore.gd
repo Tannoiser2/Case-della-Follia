@@ -2439,6 +2439,16 @@ func _nome_nodo(g: String, n: Dictionary) -> String:
 		return "%s %s" % [t, resto]
 	# nomi italiani: la stanza e il lato in cui si trova il segnalino
 	var c = cella_di(n["x"], n["y"])
+	if not celle.has(c):
+		# segnalino su una porta verso una stanza non ancora esplorata: si nomina la stanza da cui ci si arriva
+		var best = c
+		var bd = 99.0
+		for cc in celle:
+			var dd = centro(cc).distance_to(Vector2(n["x"], n["y"]))
+			if dd < bd:
+				bd = dd
+				best = cc
+		c = best
 	var d = Vector2(n["x"], n["y"]) - centro(c)
 	var lato = ""
 	if d.length() > 0.28:
@@ -2448,7 +2458,7 @@ func _nome_nodo(g: String, n: Dictionary) -> String:
 			lato = "lato nord" if d.y > 0 else "lato sud"
 	var stanza = nome_stanza(c)
 	if stanza == "":
-		stanza = resto
+		stanza = "stanza inesplorata"
 	return "%s: %s%s" % [t, stanza, (" (" + lato + ")") if lato != "" else ""]
 
 ## Esegue un'azione scelta da elenco (telefono)
