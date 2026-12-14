@@ -5,6 +5,9 @@
   "online": false,
   "sezione": "conversione",
   "ordine": 210,
-  "generi": ["Cooperativo", "Horror", "Investigazione"],
+  "generi": [
+    "Cooperativi",
+    "Avventura"
+  ],
   "bgg": 205059
 }
