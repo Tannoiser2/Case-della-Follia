@@ -1506,22 +1506,38 @@ func _immagine_rompicapo() -> Texture2D:
 	return Dati.immagine("res://ludoteca/copertina.webp") if ResourceLoader.exists("res://ludoteca/copertina.webp") else null
 
 
-## Finestra con QR e codice: per far entrare (o rientrare) i telefoni anche a partita iniziata o ripresa
+## Pannello con QR e codice: per far entrare (o rientrare) i telefoni anche a partita iniziata o ripresa.
+## È un pannello a sé (sopra il tavolo), così non si scontra con le finestre del Custode.
+var _strato_tel: CanvasLayer
+
 func _finestra_telefoni() -> void:
-	while finestra != null:
-		await get_tree().process_frame
+	if _strato_tel and is_instance_valid(_strato_tel):
+		_strato_tel.queue_free()
+		_strato_tel = null
+		return
 	if not online or rete.codice == "":
 		online = true
 		rete.avvia(rete.codice)
-	var v := _apri_finestra(760)
-	v.add_child(_titolo("Investigatori dal telefono", 32, SANGUE))
+	_strato_tel = CanvasLayer.new()
+	_strato_tel.layer = 30
+	add_child(_strato_tel)
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", _pergamena())
+	_strato_tel.add_child(p)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 10)
+	p.add_child(v)
+	v.add_child(_titolo("Investigatori dal telefono", 28, SANGUE))
 	_stanza_box = VBoxContainer.new()
-	_stanza_box.add_theme_constant_override("separation", 6)
+	_stanza_box.custom_minimum_size = Vector2(560, 0)
 	v.add_child(_stanza_box)
 	_disegna_stanza()
-	var chiudi := [false]
-	v.add_child(_bottone("Chiudi", func(): chiudi[0] = true, 200))
-	while not chiudi[0]:
-		await get_tree().process_frame
-	_chiudi_finestra()
-	_pubblica_presto = true
+	v.add_child(_bottone("Chiudi", func():
+		if _strato_tel:
+			_strato_tel.queue_free()
+			_strato_tel = null
+		_pubblica_presto = true, 200))
+	await get_tree().process_frame
+	p.reset_size()
+	var dim: Vector2 = get_viewport_rect().size
+	p.position = Vector2(dim.x - p.size.x - 20, 70)

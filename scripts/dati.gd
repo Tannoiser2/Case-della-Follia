@@ -166,10 +166,17 @@ func chiave_testi_mostro(modello: String) -> String:
 		return modello if ha(modello + "_ATTACK_01") else k
 	return _base_unico(modello)
 
+var _cache_img: Dictionary = {}
+
+## Le immagini restano in memoria: se una texture viene liberata subito dopo il disegno, nel browser resta un quadrato bianco
 func immagine(percorso: String) -> Texture2D:
+	if _cache_img.has(percorso):
+		return _cache_img[percorso]
 	if percorso == "" or not ResourceLoader.exists(percorso):
 		return null
-	return load(percorso)
+	var t = load(percorso)
+	_cache_img[percorso] = t
+	return t
 
 ## Sagoma in piedi (foto della miniatura dal modulo TTS) per investigatori e mostri, se c'è
 func figura(nome: String) -> Texture2D:
