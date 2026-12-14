@@ -61,6 +61,7 @@ class Macchina:
 
 func avvia(voce: Dictionary, variante: String, scelti: Array, seme = 0) -> void:
 	voce_catalogo = voce
+	_variante = variante
 	if seme == 0:
 		rng.randomize()
 	else:
@@ -619,8 +620,15 @@ func _azione(m: Macchina, nome: String, p: Dictionary):
 			return _attendi(m, func(): return bool(_val(bv2, m)) == want, _ev(p.get("EventToFire", "NEXT")))
 		"WaitForRoundDelay":
 			var dl = int(_val(p.get("Delay", 1), m))
-			var finale = round_n + dl
-			return _attendi(m, func(): return round_n >= finale, _ev(p.get("continueEvent", "FINISHED")))
+			var chiave_f = "__finale_" + m.stato
+			if not m.vars.has(chiave_f):
+				m.vars[chiave_f] = round_n + dl
+			var finale = int(m.vars[chiave_f])
+			return _attendi(m, func():
+				if round_n >= finale:
+					m.vars.erase(chiave_f)
+					return true
+				return false, _ev(p.get("continueEvent", "FINISHED")))
 		"WaitForFSM":
 			var altra: String = str(p.get("FsmToYieldOn", ""))
 			return _attendi(m, func():
@@ -1492,6 +1500,7 @@ func _inizio_round() -> void:
 			guadagna_indizi(inv, 1)
 	scrivi("— Round %d —" % round_n)
 	aggiorna.emit()
+	salvabile.emit()
 
 func tutti_fatti() -> bool:
 	for inv in investigatori:
@@ -2057,3 +2066,209 @@ func mostri_in(c: Vector2i) -> Array:
 		if mo["cella"] == c:
 			r.append(mo)
 	return r
+
+# ------------------------------------------------------------------ salvataggio e ripresa
+
+signal salvabile
+
+const ATTESE = ["WaitForCounter", "WaitFor", "WaitForFlag", "WaitForRoundDelay", "WaitForFSM"]
+
+func serializza() -> Dictionary:
+	var ms := []
+	for m in macchine:
+		ms.append([m.stato, m.vars, m.finita, m.attiva])
+	var mos := []
+	for mo in mostri:
+		var x: Dictionary = mo.duplicate()
+		x["cella"] = [mo["cella"].x, mo["cella"].y]
+		mos.append(x)
+	var invs := []
+	for inv in investigatori:
+		var y: Dictionary = inv.duplicate(true)
+		y["dati"] = inv["dati"]["id"]
+		y["cella"] = [inv["cella"].x, inv["cella"].y]
+		y["colore"] = inv["colore"].to_html()
+		invs.append(y)
+	var t := {}
+	for g in tessere:
+		t[g] = [tessere[g]["visibile"], tessere[g]["esplorata"], tessere[g]["x"], tessere[g]["y"]]
+	var n := {}
+	for g in nodi:
+		n[g] = [nodi[g]["visibile"], nodi[g]["x"], nodi[g]["y"]]
+	var inc := []
+	for c in incendi:
+		inc.append([c.x, c.y])
+	return {"v": 1, "scenario": voce_catalogo.get("nome", ""), "variante": sc.get("id", ""), "variante_id": _variante,
+		"flag": flag, "cont": cont, "tessere": t, "nodi": n, "mappe": mappe, "mostri": mos, "inv": invs,
+		"round": round_n, "minaccia": minaccia, "minaccia_totale": minaccia_totale, "obiettivo": obiettivo,
+		"coda_mito": coda_mito, "incendi": inc, "macchine": ms, "id_mostro": _id_mostro,
+		"registro": registro.slice(max(0, registro.size() - 30)), "rompicapo": rompicapo_progressi}
+
+var _variante := ""
+
+func ripristina(s: Dictionary) -> void:
+	var voce := {}
+	for v in Dati.catalogo:
+		if v["nome"] == s["scenario"]:
+			voce = v
+	var scelti := []
+	for x in s["inv"]:
+		var d: Dictionary = {}
+		for dd in Dati.investigatori:
+			if dd["id"] == x["dati"]:
+				d = dd
+		scelti.append({"dati": d, "umano": x["umano"], "colore": Color.html(x["colore"])})
+	voce_catalogo = voce
+	_variante = s["variante_id"]
+	Dati.carica_pacchetto(voce.get("testi", ""))
+	sc = Dati.json_gz("res://data/scenari/" + _variante + ".json.gz")
+	oggetti_scena = sc.get("objs", {})
+	punti = sc.get("spawns", {})
+	for t in sc["tiles"]:
+		var mod: Dictionary = Dati.modelli["tessere"].get(t["model"], {"w": 2, "h": 1})
+		var st: Array = s["tessere"].get(t["go"], [false, false, t["x"], t["y"]])
+		tessere[t["go"]] = {"go": t["go"], "modello": t["model"], "x": st[2], "y": st[3], "rot": t["rot"],
+			"w": int(mod.get("w", 2)), "h": int(mod.get("h", 1)), "visibile": st[0], "esplorata": st[1]}
+	for nd in sc["nodes"]:
+		var sn: Array = s["nodi"].get(nd["go"], [false, nd["x"], nd["y"]])
+		nodi[nd["go"]] = {"go": nd["go"], "tipo": nd["kind"], "sprite": nd.get("sprite", ""), "x": sn[1], "y": sn[2],
+			"visibile": sn[0], "clic": nd.get("click", false), "modello": nd.get("model", ""), "evidenzia": false}
+	mappe = s["mappe"]
+	flag = s["flag"]
+	cont = s["cont"]
+	round_n = int(s["round"])
+	minaccia = int(s["minaccia"])
+	minaccia_totale = int(s["minaccia_totale"])
+	obiettivo = s["obiettivo"]
+	coda_mito = s["coda_mito"]
+	_id_mostro = int(s["id_mostro"])
+	rompicapo_progressi = s.get("rompicapo", {})
+	for c in s["incendi"]:
+		incendi[Vector2i(c[0], c[1])] = true
+	for x in s["mostri"]:
+		x["cella"] = Vector2i(x["cella"][0], x["cella"][1])
+		mostri.append(x)
+	for i in s["inv"].size():
+		var x: Dictionary = s["inv"][i]
+		x["dati"] = scelti[i]["dati"]
+		x["cella"] = Vector2i(x["cella"][0], x["cella"][1])
+		x["colore"] = scelti[i]["colore"]
+		investigatori.append(x)
+	registro = s.get("registro", [])
+	for k in range(macchine.size(), 0):
+		pass
+	var i2 := 0
+	for f in sc["fsms"]:
+		var m := Macchina.new()
+		m.go = f["go"]
+		m.d = f
+		var ms: Array = s["macchine"][i2] if i2 < s["macchine"].size() else [f["start"], {}, false, true]
+		m.stato = ms[0]
+		m.vars = ms[1]
+		m.finita = ms[2]
+		m.attiva = ms[3]
+		macchine.append(m)
+		if not per_go.has(m.go):
+			per_go[m.go] = []
+		per_go[m.go].append(m)
+		i2 += 1
+	_ricalcola_celle()
+	_aggiorna_variabili()
+	# le macchine in attesa (contatori, round, segnali) tornano ad aspettare
+	for m in macchine:
+		if not m.attiva or m.stato == "":
+			continue
+		var st2: Dictionary = m.d["states"].get(m.stato, {})
+		for a in st2.get("a", []):
+			if a[0] in ATTESE:
+				var r = await _azione(m, a[0], a[1])
+				if r != "ATTESA" and r != null and str(r) != "":
+					_evento(m, str(r))
+				break
+	fase = "investigatori"
+	aggiorna.emit()
+
+# ------------------------------------------------------------------ azioni disponibili (per i telefoni e l'IA)
+
+## Elenco delle azioni possibili per un investigatore: [{id, testo, gruppo}]
+func azioni_disponibili(inv: Dictionary) -> Array:
+	var r := []
+	if not puo_agire(inv):
+		return r
+	var mov := celle_movimento(inv)
+	var dirs := {Vector2i(1, 0): "est", Vector2i(-1, 0): "ovest", Vector2i(0, 1): "nord", Vector2i(0, -1): "sud"}
+	for c in mov:
+		var d: Vector2i = c - inv["cella"]
+		var dir := ""
+		if abs(d.x) >= abs(d.y):
+			dir = "est" if d.x > 0 else "ovest"
+		else:
+			dir = "nord" if d.y > 0 else "sud"
+		r.append({"id": "m:%d,%d" % [c.x, c.y], "testo": "%s (%d %s, %s)" % [nome_stanza(c), mov[c], "casella" if mov[c] == 1 else "caselle", dir], "gruppo": "Muoviti"})
+	for g in nodi:
+		var n: Dictionary = nodi[g]
+		if nodo_visibile(n) and n["clic"] and vicino_al_nodo(inv, g):
+			r.append({"id": "n:" + g, "testo": _nome_nodo(g, n), "gruppo": "Segnalini"})
+	var dist := distanze(inv["cella"], 3)
+	for mo in mostri:
+		var armi := [{}]
+		for o in inv["oggetti"]:
+			if o.get("tipo", "") in ["pesante", "taglio", "fuoco"] or (o.get("tipo", "") == "incantesimo" and o.get("attacco", "") != ""):
+				armi.append(o)
+		for a in armi:
+			var mischia: bool = a.is_empty() or a.get("tipo", "") in ["pesante", "taglio"] or a.get("attacco", "") == "mischia"
+			if (mischia and mo["cella"] == inv["cella"]) or (not mischia and dist.has(mo["cella"])):
+				r.append({"id": "a:%d:%d" % [mo["id"], inv["oggetti"].find(a)], "testo": "%s con %s" % [mo["nome"], a.get("nome", "le mani nude")], "gruppo": "Attacca"})
+	for i in inv["oggetti"].size():
+		if azioni_oggetto(inv["oggetti"][i]):
+			r.append({"id": "o:%d" % i, "testo": inv["oggetti"][i]["nome"], "gruppo": "Usa una carta"})
+	if inv["dati"]["capacita"].begins_with("az_") and not inv["usi_round"].has("capacita"):
+		r.append({"id": "c", "testo": inv["dati"]["testo"], "gruppo": "Capacità"})
+	if incendi.has(inv["cella"]):
+		r.append({"id": "f", "testo": "Spegni l'incendio", "gruppo": "Altro"})
+	r.append({"id": "fine", "testo": "Fine turno", "gruppo": "Altro"})
+	return r
+
+func _nome_nodo(g: String, n: Dictionary) -> String:
+	var nome := g.get_slice("/", g.get_slice_count("/") - 1)
+	var tipo := nome.get_slice(" ", 0).to_upper()
+	var resto := nome.substr(tipo.length()).strip_edges()
+	var t: String = {"SEARCH": "Cerca", "EXPLORE": "Esplora", "INTERACT": "Interagisci", "PERSON": "Parla con",
+		"SIGHT": "Guarda", "REVEAL": "Guarda", "DOOR": "Porta", "REDIRECT": "Esplora"}.get(tipo, "Usa")
+	var s := str(n["sprite"]).to_lower()
+	if s.find("search") >= 0:
+		t = "Cerca"
+	elif s.find("explore") >= 0:
+		t = "Esplora"
+	elif s.find("sight") >= 0:
+		t = "Guarda"
+	elif s.find("person") >= 0:
+		t = "Parla con"
+	return "%s: %s" % [t, resto if resto != "" else nome_stanza(cella_di(n["x"], n["y"]))]
+
+## Esegue un'azione scelta da elenco (telefono)
+func esegui_azione(inv: Dictionary, id: String) -> void:
+	var p := id.split(":", true, 1)
+	match p[0]:
+		"m":
+			var xy := p[1].split(",")
+			await muovi(inv, Vector2i(int(xy[0]), int(xy[1])))
+		"n":
+			await usa_nodo(inv, p[1])
+		"a":
+			var q := p[1].split(":")
+			for mo in mostri:
+				if mo["id"] == int(q[0]):
+					var k := int(q[1])
+					await attacca(inv, mo, inv["oggetti"][k] if k >= 0 and k < inv["oggetti"].size() else {})
+					break
+		"o":
+			var k2 := int(p[1])
+			if k2 < inv["oggetti"].size():
+				await usa_oggetto(inv, inv["oggetti"][k2])
+		"c":
+			usa_capacita(inv, inv)
+		"f":
+			await spegni_incendio(inv)
+		"fine":
+			fine_turno(inv)

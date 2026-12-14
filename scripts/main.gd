@@ -37,6 +37,16 @@ var lettura_auto := true
 var _tutorial: Array = []
 var _passo_tutorial := -1
 var tutorial = null
+var rete: Rete
+var posti: Dictionary = {}       # posto del telefono -> nome del giocatore
+var online = false
+var _salvata = ""
+var _seq = 0
+var _richiesta: Dictionary = {}
+var _pubblica_presto = false
+var _tiro_ctx: Dictionary = {}
+var _in_menu = false
+var _stanza_box: VBoxContainer
 
 func _ready() -> void:
 	tema = _crea_tema()
@@ -46,6 +56,10 @@ func _ready() -> void:
 	sfondo.set_anchors_preset(Control.PRESET_FULL_RECT)
 	sfondo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(sfondo)
+	rete = Rete.new()
+	add_child(rete)
+	rete.evento.connect(_evento_rete)
+	rete.cerca_partita()
 	menu_principale()
 
 # ------------------------------------------------------------------ tema
@@ -157,6 +171,7 @@ func menu_principale() -> void:
 		tutorial.queue_free()
 	tutorial = null
 	_svuota()
+	_in_menu = true
 	var v := VBoxContainer.new()
 	v.set_anchors_preset(Control.PRESET_CENTER)
 	v.grow_horizontal = Control.GROW_DIRECTION_BOTH
@@ -172,6 +187,14 @@ func menu_principale() -> void:
 	v.add_child(img)
 	v.add_child(_titolo("Le Case della Follia", 72))
 	v.add_child(_titolo("Seconda Edizione  ·  il Custode digitale", 26, CARTA_SCURA))
+	if _salvata != "":
+		var info_s = JSON.parse_string(_salvata)
+		var etich = "Continua l'indagine"
+		if info_s is Dictionary and info_s.has("scenario"):
+			for voce in Dati.catalogo:
+				if voce["nome"] == info_s["scenario"]:
+					etich = "Continua: %s (round %d)" % [voce["titolo"], int(info_s.get("round", 1))]
+		v.add_child(_bottone(etich, riprendi_partita, 420))
 	v.add_child(_bottone("Nuova indagine", scelta_scenario, 420))
 	v.add_child(_bottone("Tutorial guidato", avvia_tutorial, 420))
 	v.add_child(_bottone("Regolamento", regolamento, 420))
@@ -180,6 +203,7 @@ func menu_principale() -> void:
 
 func scelta_scenario() -> void:
 	_svuota()
+	_in_menu = false
 	var h := HBoxContainer.new()
 	h.set_anchors_preset(Control.PRESET_FULL_RECT)
 	h.offset_left = 24
@@ -313,6 +337,17 @@ func scelta_investigatori() -> void:
 		griglia.add_child(b)
 	sv.add_child(riepilogo)
 	aggiorna_riepilogo.call()
+	_stanza_box = VBoxContainer.new()
+	_stanza_box.add_theme_constant_override("separation", 6)
+	sv.add_child(_stanza_box)
+	if rete.web:
+		var bt = _bottone("Investigatori dal telefono", func():
+			online = true
+			rete.avvia(rete.codice)
+			_disegna_stanza(), 360)
+		_stanza_box.add_child(bt)
+	if online:
+		_disegna_stanza()
 	var piede := HBoxContainer.new()
 	piede.alignment = BoxContainer.ALIGNMENT_CENTER
 	piede.add_theme_constant_override("separation", 20)
@@ -330,8 +365,9 @@ func scelta_investigatori() -> void:
 
 # ------------------------------------------------------------------ partita
 
-func avvia_partita(voce: Dictionary, var_id: String, sc: Array, seme := 0) -> void:
+func _nuovo_motore(voce: Dictionary) -> void:
 	_svuota()
+	_in_menu = false
 	if m:
 		m.queue_free()
 	m = Motore.new()
@@ -342,8 +378,30 @@ func avvia_partita(voce: Dictionary, var_id: String, sc: Array, seme := 0) -> vo
 	m.diario.connect(_al_diario)
 	m.camera.connect(func(p, z): if tavolo: tavolo.centra(p, -1.0))
 	m.fine_partita.connect(_fine)
+	m.salvabile.connect(func():
+		if not m.finita and tutorial == null:
+			var d = m.serializza()
+			_salvata = JSON.stringify(d)
+			rete.salva_partita(d))
 	_costruisci_tavolo(voce)
 	sel = 0
+
+func riprendi_partita() -> void:
+	var d = JSON.parse_string(_salvata)
+	if not d is Dictionary:
+		return
+	var voce = {}
+	for v in Dati.catalogo:
+		if v["nome"] == d["scenario"]:
+			voce = v
+	_nuovo_motore(voce)
+	await m.ripristina(d)
+	tavolo.inquadra_tutto()
+	_aggiorna()
+	_ciclo()
+
+func avvia_partita(voce: Dictionary, var_id: String, sc: Array, seme := 0) -> void:
+	_nuovo_motore(voce)
 	await m.avvia(voce, var_id, sc, seme)
 	tavolo.inquadra_tutto()
 	_aggiorna()
@@ -448,6 +506,7 @@ func _aggiorna() -> void:
 			if mo["cella"] == inv["cella"] or (arma.get("tipo", "") == "fuoco" or arma.get("attacco", "") == "distanza") and d.has(mo["cella"]):
 				tavolo.mostri_evidenziati.append(mo)
 	tavolo.ridisegna()
+	_pubblica_presto = true
 	_pannello_investigatori()
 	_pannello_azioni()
 	_mano()
@@ -787,6 +846,8 @@ func _ciclo() -> void:
 		_aggiorna()
 
 func _fine(v: bool) -> void:
+	_salvata = ""
+	rete.salva_partita({})
 	await get_tree().create_timer(0.4).timeout
 	_info("[center][b]%s[/b][/center]\n\nL'indagine è terminata dopo %d round." % ["Vittoria!" if v else "Sconfitta…", m.round_n], "Fine dell'indagine")
 	_aggiorna()
@@ -855,6 +916,11 @@ func messaggio(t: String, pulsanti: Array, opz: Dictionary = {}) -> int:
 	bh.add_theme_constant_override("v_separation", 10)
 	v.add_child(bh)
 	_risposta = -1
+	_seq += 1
+	if chi >= 0 and m and chi < m.investigatori.size():
+		_richiesta = {"n": _seq, "tipo": "msg", "inv": chi, "chi": m.investigatori[chi]["nome"], "titolo": Dati.pulisci(opz.get("titolo", "")),
+			"testo": _html(t), "pulsanti": pulsanti.map(func(x): return Dati.pulisci(str(x))), "annulla": int(opz.get("annulla", -1))}
+		_pubblica()
 	var scelta_ia := -1
 	if ia_risponde:
 		scelta_ia = ia.scegli(t, pulsanti, opz)
@@ -880,6 +946,8 @@ func messaggio(t: String, pulsanti: Array, opz: Dictionary = {}) -> int:
 	while _risposta < 0:
 		await get_tree().process_frame
 	var r := _risposta
+	_richiesta = {}
+	_pubblica_presto = true
 	_chiudi_finestra()
 	if ia_risponde and r != scelta_ia and scelta_ia >= 0:
 		pass
@@ -931,6 +999,8 @@ func _mostra_dadi(inv: Dictionary, info: Dictionary, dadi: Array, interattivo: b
 	v.add_child(bh)
 	var fatto := [false]
 	var ridisegna := func(): pass
+	_seq += 1
+	var n_tiro = _seq
 	ridisegna = func():
 		for c in riga.get_children():
 			c.queue_free()
@@ -950,6 +1020,11 @@ func _mostra_dadi(inv: Dictionary, info: Dictionary, dadi: Array, interattivo: b
 					ridisegna.call())
 			riga.add_child(b)
 		var s := Regole.successi(dadi)
+		if interattivo:
+			_richiesta = {"n": n_tiro, "tipo": "tiro", "inv": inv["i"], "chi": inv["nome"], "titolo": "%s — prova di %s" % [inv["nome"], nome_ab],
+				"dadi": dadi, "soglia": info["soglia"], "usabili": info.get("indizi_usabili", true)}
+			_tiro_ctx = {"dadi": dadi, "inv": inv, "ridisegna": ridisegna, "fatto": fatto, "usabili": info.get("indizi_usabili", true)}
+			_pubblica()
 		stato.text = "[center]Successi: [b]%d[/b]   ·   Indizi: %d   ·   Concentrazione: %d%s[/center]" % [s, inv["indizi"], inv["concentrato"], "" if info.get("indizi_usabili", true) else "   ·   [i]oscurità: niente indizi[/i]"]
 		for c in bh.get_children():
 			c.queue_free()
@@ -965,6 +1040,9 @@ func _mostra_dadi(inv: Dictionary, info: Dictionary, dadi: Array, interattivo: b
 	if interattivo:
 		while not fatto[0]:
 			await get_tree().process_frame
+		_richiesta = {}
+		_tiro_ctx = {}
+		_pubblica_presto = true
 	else:
 		var t0 := Time.get_ticks_msec()
 		var vai := [false]
@@ -1099,3 +1177,143 @@ func avvia_tutorial() -> void:
 	var tut = load("res://scripts/tutorial.gd").new()
 	add_child(tut)
 	tut.avvia(self)
+
+
+# ------------------------------------------------------------------ telefoni e salvataggi
+
+func _process(_d: float) -> void:
+	if _pubblica_presto:
+		_pubblica_presto = false
+		_pubblica()
+
+func _evento_rete(e: Dictionary) -> void:
+	match e.get("e", ""):
+		"salvata":
+			_salvata = str(e.get("stato", ""))
+			if _in_menu:
+				menu_principale()
+		"stanza":
+			_disegna_stanza()
+		"posto":
+			posti[int(e["i"])] = str(e.get("nome", ""))
+			_disegna_stanza()
+			_pubblica_presto = true
+			if m:
+				_aggiorna()
+		"via":
+			posti.erase(int(e["i"]))
+			_disegna_stanza()
+		"azione":
+			_azione_telefono(int(e["s"]), str(e["k"]), JSON.parse_string(str(e.get("v", "{}"))))
+
+func _disegna_stanza() -> void:
+	if _stanza_box == null or not is_instance_valid(_stanza_box) or not online:
+		return
+	for c in _stanza_box.get_children():
+		c.queue_free()
+	if rete.codice == "":
+		_stanza_box.add_child(_testo("[i]Apro la stanza…[/i]", 19))
+		return
+	var h = HBoxContainer.new()
+	h.add_theme_constant_override("separation", 12)
+	_stanza_box.add_child(h)
+	var qr = TextureRect.new()
+	qr.texture = rete.qr(rete.url)
+	qr.custom_minimum_size = Vector2(170, 170)
+	qr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	qr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	h.add_child(qr)
+	var t = "[b]Codice %s[/b]\nInquadrate il QR con il telefono: ogni giocatore umano prende il suo investigatore, nell'ordine della squadra.\n" % rete.codice
+	var k = posti.keys()
+	k.sort()
+	for i in k:
+		t += "• posto %d: %s\n" % [i + 1, posti[i]]
+	h.add_child(_testo(t, 18))
+
+func _inv_umani() -> Array:
+	var r = []
+	if m:
+		for inv in m.investigatori:
+			if inv["umano"]:
+				r.append(inv)
+	return r
+
+func _posto_di(inv: Dictionary) -> int:
+	var u = _inv_umani()
+	var i = u.find(inv)
+	return i if posti.has(i) else -1
+
+func _html(t: String) -> String:
+	var s = Dati.pulisci(t).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+	for g in Dati.ICONE:
+		s = s.replace(g, "<img class=\"ic\" src=\"icone/%s.png\" alt=\"\">" % Dati.ICONE[g])
+	for k in ["b", "i"]:
+		s = s.replace("[%s]" % k, "<%s>" % k).replace("[/%s]" % k, "</%s>" % k)
+	var re = RegEx.new()
+	re.compile("\\[/?[a-z]+[^\\]]*\\]")
+	s = re.sub(s, "", true)
+	return s.replace("\n", "<br>")
+
+func _pubblica() -> void:
+	if rete == null or rete.codice == "" or m == null:
+		return
+	var invs = []
+	for inv in m.investigatori:
+		var carte = []
+		for o in inv["oggetti"]:
+			var f = str(o.get("carta", ""))
+			if f != "":
+				carte.append({"nome": o["nome"], "file": "carte/" + f.get_file()})
+		invs.append({"i": inv["i"], "nome": inv["nome"], "posto": _posto_di(inv), "colore": "#" + inv["colore"].to_html(false),
+			"ritratto": "ritratti/" + str(inv["dati"].get("ritratto", "")).get_file(), "danni": inv["danni"], "salute": inv["dati"]["salute"],
+			"orrori": inv["orrori"], "sanita": inv["dati"]["sanita"], "indizi": inv["indizi"], "conc": inv["concentrato"],
+			"cond": inv["condizioni"], "azioni": inv["azioni"], "carte": carte})
+	var turno = -1
+	var azioni = []
+	if m.fase == "investigatori" and not _in_corso and finestra == null and sel < m.investigatori.size():
+		var x = m.investigatori[sel]
+		if x["umano"] and m.puo_agire(x):
+			turno = x["i"]
+			azioni = m.azioni_disponibili(x)
+	var diario_p = []
+	for r in _righe_diario.slice(max(0, _righe_diario.size() - 8)):
+		diario_p.append(Dati.piano(r).substr(0, 200))
+	var d = {"seq": _seq, "round": m.round_n, "fase": "Investigatori" if m.fase == "investigatori" else "Miti", "minaccia": m.minaccia,
+		"obiettivo": _html(m.obiettivo), "inv": invs, "turno": turno, "azioni": azioni, "richiesta": _richiesta, "diario": diario_p}
+	var j = JSON.stringify(d)
+	if j.length() > 19000:
+		d["diario"] = []
+		d["obiettivo"] = d["obiettivo"].substr(0, 800)
+	rete.stato(d)
+
+func _azione_telefono(s: int, k: String, v) -> void:
+	if m == null or not v is Dictionary:
+		return
+	var u = _inv_umani()
+	if s < 0 or s >= u.size():
+		return
+	var inv = u[s]
+	match k:
+		"risp":
+			if _richiesta.get("tipo", "") == "msg" and int(v.get("n", -1)) == int(_richiesta.get("n", -2)) and int(_richiesta.get("inv", -1)) == inv["i"]:
+				_risposta = int(v.get("i", 0))
+		"ind":
+			if _tiro_ctx.get("inv") == inv and inv["indizi"] > 0 and _tiro_ctx["dadi"].has("L") and _tiro_ctx.get("usabili", true):
+				inv["indizi"] -= 1
+				_tiro_ctx["dadi"][_tiro_ctx["dadi"].find("L")] = "S"
+				_tiro_ctx["ridisegna"].call()
+		"conc":
+			var i = int(v.get("i", -1))
+			if _tiro_ctx.get("inv") == inv and inv["concentrato"] > 0 and i >= 0 and i < _tiro_ctx["dadi"].size() and _tiro_ctx["dadi"][i] != "S":
+				inv["concentrato"] -= 1
+				_tiro_ctx["dadi"][i] = Regole.tira_dado(m.rng)
+				_tiro_ctx["ridisegna"].call()
+		"ok":
+			if _tiro_ctx.get("inv") == inv:
+				_tiro_ctx["fatto"][0] = true
+		"az":
+			if _in_corso or finestra != null or not m.puo_agire(inv) or m.fase != "investigatori":
+				return
+			sel = inv["i"]
+			var id = str(v.get("id", ""))
+			_esegui(func(): await m.esegui_azione(inv, id))

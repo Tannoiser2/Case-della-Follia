@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#100c0b">
+<title>Le Case della Follia</title>
+<style>
+@font-face { font-family: 'Fell'; src: url('font/fell.ttf'); }
+@font-face { font-family: 'Garamond'; src: url('font/garamond.ttf'); }
+html, body, #canvas { margin: 0; padding: 0; border: 0; }
+body { color: #e9dcc0; background: #100c0b; overflow: hidden; touch-action: none; font-family: 'Garamond', serif; }
+#canvas { display: block; width: 100vw; height: 100vh; }
+#canvas:focus { outline: none; }
+#avvio { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  background: radial-gradient(circle at 50% 30%, #2e1f17 0, #100c0b 70%); z-index: 10; text-align: center; padding: 20px; }
+#avvio h1 { font-family: 'Fell', serif; font-weight: normal; font-size: min(11vw, 120px); line-height: 1; margin: 0; color: #c9a45c; text-shadow: 0 6px 0 rgba(0,0,0,.6); }
+#avvio .box { background: #e9dcc0; color: #2a1d14; border: 4px solid #6b4a2a; border-radius: 6px; padding: 18px 30px; max-width: 720px; box-shadow: 0 10px 30px rgba(0,0,0,.6); }
+#avvio p { font-size: 24px; margin: 8px 0; }
+#avvio button { font-family: 'Fell', serif; font-size: 36px; color: #e9dcc0; background: #7d1a12; border: 3px solid #c9a45c;
+  border-radius: 8px; padding: 8px 36px; cursor: pointer; white-space: nowrap; }
+#avvio .piccolo { font-size: 19px; color: #6b5a40; }
+#avvio a { color: #7d1a12; }
+#stato { font-size: 22px; min-height: 30px; }
+#stato progress { width: 360px; height: 18px; }
+</style>
+$GODOT_HEAD_INCLUDE
+</head>
+<body>
+<canvas id="canvas">Il tuo browser non supporta i canvas.</canvas>
+<div id="avvio">
+  <h1>Le Case della Follia</h1>
+  <div class="box">
+    <p>Il <b>Custode digitale</b>: l'indagine si gioca da qui (o sulla TV, con i telefoni per gli investigatori).</p>
+    <button id="apri">Entra nella casa</button>
+    <p class="piccolo">Hai il telefono? <a href="telefono.html">Entra come investigatore</a> con il codice del tavolo.</p>
+  </div>
+  <div id="stato"></div>
+</div>
+<script src="js/vendor/qrcode.js"></script>
+<div id="versione" style="position:fixed;right:8px;bottom:2px;color:#6b5a40;font-size:12px;z-index:11">versione __VERSIONE__</div>
+<script src="$GODOT_URL?v=__VERSIONE__"></script>
+<script type="module">
+import './js/ponte.js?v=__VERSIONE__';
+const GODOT_CONFIG = $GODOT_CONFIG;
+GODOT_CONFIG.mainPack = (GODOT_CONFIG.mainPack || 'index.pck') + '?v=__VERSIONE__';
+const engine = new Engine(GODOT_CONFIG);
+const stato = document.getElementById('stato');
+const q = new URLSearchParams(location.search);
+async function schermoAcceso() { try { if ('wakeLock' in navigator) await navigator.wakeLock.request('screen'); } catch (e) { /* ok */ } }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') schermoAcceso(); });
+let partito = false;
+async function parti() {
+  if (partito) return;
+  partito = true;
+  schermoAcceso();
+  const missing = Engine.getMissingFeatures({ threads: false });
+  if (missing.length) { stato.textContent = 'Questo browser non riesce ad aprire il gioco: ' + missing.join(', '); return; }
+  stato.innerHTML = 'Le porte cigolano... <progress id="pr"></progress>';
+  const pr = document.getElementById('pr');
+  try {
+    await engine.startGame({ onProgress(cur, tot) { if (cur > 0 && tot > 0) { pr.value = cur; pr.max = tot; } } });
+    document.getElementById('avvio').remove();
+    document.getElementById('versione').remove();
+  } catch (e) { console.error(e); stato.textContent = 'Errore: ' + (e?.message || e); }
+}
+document.getElementById('apri').addEventListener('click', parti);
+if (q.has('auto')) parti();
+</script>
+</body>
+</html>

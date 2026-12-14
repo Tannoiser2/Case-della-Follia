@@ -1,0 +1,45 @@
+@font-face { font-family: 'Fell'; src: url('../font/fell.ttf'); }
+@font-face { font-family: 'Garamond'; src: url('../font/garamond.ttf'); }
+@font-face { font-family: 'Garamond'; src: url('../font/garamond-corsivo.ttf'); font-style: italic; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; height: 100%; }
+body { background: #100c0b radial-gradient(circle at 50% 0, #2e1f17 0, #100c0b 70%); color: #2a1d14; font-family: 'Garamond', Georgia, serif; overflow: hidden; touch-action: manipulation; }
+#app { height: 100dvh; display: flex; flex-direction: column; padding: max(6px, env(safe-area-inset-top)) 8px max(6px, env(safe-area-inset-bottom)); gap: 6px; }
+button { font-family: 'Fell', serif; cursor: pointer; }
+.logo { font-family: 'Fell', serif; color: #c9a45c; font-size: 46px; text-align: center; margin-top: 4vh; text-shadow: 0 4px 0 #000; line-height: 1; }
+.motto { text-align: center; color: #e9dcc0; font-style: italic; font-size: 18px; margin: 6px 0 14px; }
+.foglio { background: #e9dcc0; border: 3px solid #6b4a2a; border-radius: 6px; padding: 12px 14px; box-shadow: 0 6px 16px rgba(0,0,0,.6); font-size: 19px; line-height: 1.35; }
+.campo { width: 100%; font-family: 'Garamond', serif; font-size: 22px; padding: 10px 12px; margin: 6px 0; border: 2px solid #6b4a2a; border-radius: 6px; background: #fff8e6; color: #2a1d14; }
+.campo.codice { text-transform: uppercase; letter-spacing: 8px; text-align: center; font-family: 'Fell', serif; font-size: 30px; }
+.bottone { border: 2px solid #c9a45c; border-radius: 8px; color: #e9dcc0; font-size: 20px; padding: 10px 12px; background: #3a2a1e; box-shadow: 0 3px 0 rgba(0,0,0,.5); min-height: 48px; }
+.bottone:active { transform: translateY(2px); box-shadow: none; }
+.bottone.rosso { background: #7d1a12; }
+.bottone.verde { background: #2f4a33; }
+.bottone.largo { width: 100%; margin-top: 8px; }
+.errore { color: #7d1a12; font-weight: 700; min-height: 22px; margin-top: 6px; }
+.piccolo { font-size: 15px; color: #6b5a40; font-style: italic; }
+.attesa { color: #e9dcc0; text-align: center; font-size: 19px; font-style: italic; }
+.testa { display: flex; align-items: center; gap: 10px; background: #2a1f18; border: 2px solid #6b4a2a; border-radius: 8px; padding: 6px 8px; color: #e9dcc0; }
+.testa img { width: 58px; height: 58px; border-radius: 50%; border: 3px solid var(--col, #c9a45c); }
+.testa .nome { font-family: 'Fell', serif; font-size: 22px; color: #c9a45c; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.testa .dati { flex: 1 1 auto; min-width: 0; }
+.barre { display: flex; gap: 10px; font-size: 16px; align-items: center; flex-wrap: wrap; }
+.barre img { width: 20px; height: 20px; vertical-align: middle; }
+.fase { font-family: 'Fell', serif; color: #c9a45c; font-size: 19px; text-align: center; }
+.schede { display: flex; gap: 6px; }
+.schede button { flex: 1 1 0; min-width: 0; font-size: 17px; padding: 7px 4px; border-radius: 8px; border: 2px solid #6b4a2a; background: #2a1f18; color: #e9dcc0; }
+.schede button.su { background: #c9a45c; color: #2a1d14; }
+.corpo { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+.titolo { font-family: 'Fell', serif; color: #7d1a12; font-size: 22px; margin-bottom: 6px; }
+.pulsanti { display: flex; flex-direction: column; gap: 8px; }
+.gruppo { color: #c9a45c; font-family: 'Fell', serif; font-size: 18px; margin-top: 4px; }
+.azioni { display: flex; flex-wrap: wrap; gap: 6px; }
+.azioni .bottone { flex: 1 1 46%; font-size: 17px; text-align: left; white-space: normal; }
+.dadi { display: flex; gap: 10px; justify-content: center; margin: 10px 0; flex-wrap: wrap; }
+.dadi img { width: 64px; height: 64px; }
+img.ic { width: 22px; height: 22px; vertical-align: -4px; }
+.carte { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.carte img { width: 100%; border-radius: 6px; }
+.grande { position: fixed; inset: 0; background: rgba(0,0,0,.88); display: flex; align-items: center; justify-content: center; z-index: 5; }
+.grande img { max-width: 94vw; max-height: 90dvh; border-radius: 8px; }
+.diario { color: #cbb994; font-size: 15px; line-height: 1.3; }

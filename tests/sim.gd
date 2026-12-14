@@ -65,7 +65,23 @@ func _via() -> void:
 				if m.tessere[g]["visibile"]:
 					visibili += 1
 			var r = 0
+			var salvata = false
 			while not m.finita and m.round_n <= max_round:
+				if args.has("salva") and not salvata and m.round_n == 3:
+					# salva, butta via il motore e riprende da JSON (come dopo una chiusura del browser)
+					salvata = true
+					var testo_salv = JSON.stringify(m.serializza())
+					var m2 = Motore.new()
+					add_child(m2)
+					m2.ui = ui
+					m2.velocita = 0.0
+					await m2.ripristina(JSON.parse_string(testo_salv))
+					m.queue_free()
+					m = m2
+					ia = IA.new(m)
+					ui.ia = ia
+					ui.m = m
+					print("   ripresa da salvataggio di %d caratteri, round %d, macchine %d" % [testo_salv.length(), m.round_n, m.macchine.size()])
 				for inv in m.investigatori:
 					if m.finita:
 						break
