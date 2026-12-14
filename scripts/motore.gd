@@ -2435,7 +2435,21 @@ func _nome_nodo(g: String, n: Dictionary) -> String:
 		t = "Guarda"
 	elif s.find("person") >= 0:
 		t = "Parla con"
-	return "%s: %s" % [t, resto if resto != "" else nome_stanza(cella_di(n["x"], n["y"]))]
+	if t == "Parla con" and resto != "":
+		return "%s %s" % [t, resto]
+	# nomi italiani: la stanza e il lato in cui si trova il segnalino
+	var c = cella_di(n["x"], n["y"])
+	var d = Vector2(n["x"], n["y"]) - centro(c)
+	var lato = ""
+	if d.length() > 0.28:
+		if abs(d.x) > abs(d.y):
+			lato = "lato est" if d.x > 0 else "lato ovest"
+		else:
+			lato = "lato nord" if d.y > 0 else "lato sud"
+	var stanza = nome_stanza(c)
+	if stanza == "":
+		stanza = resto
+	return "%s: %s%s" % [t, stanza, (" (" + lato + ")") if lato != "" else ""]
 
 ## Esegue un'azione scelta da elenco (telefono)
 func esegui_azione(inv: Dictionary, id: String) -> void:

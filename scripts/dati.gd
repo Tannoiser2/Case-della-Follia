@@ -187,6 +187,7 @@ func immagine_mostro(modello: String) -> Texture2D:
 	var nome: String = mostro_da_modello.get(modello, mostro_da_modello.get(_base_unico(modello), ""))
 	for c2 in carte_tts:
 		if c2["gruppo"] == "Mostri" and c2["tipo"] == "Custom_Tile" and str(c2["nome"]).to_lower().replace("_", " ") == nome.to_lower():
-			return immagine("res://assets/tts/" + c2["file"])
+			var g = "res://assets/gettoni/" + c2["file"]
+			return immagine(g) if ResourceLoader.exists(g) else immagine("res://assets/tts/" + c2["file"])
 	var img: String = modelli.get("mostri", {}).get(modello, {}).get("img", "")
 	return immagine("res://assets/mostri/" + img.to_lower() + ".webp")

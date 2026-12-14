@@ -111,6 +111,9 @@ func _via() -> void:
 	main.modo = "muovi"
 	main._aggiorna()
 	await _foto("05_movimento")
+	main.m._genera_mostro(main.m.macchine[0], {"Monster": "MONSTER_DEEP_ONE_HYBRID", "SpawnPoint": ""})
+	main._aggiorna()
+	await _foto("05a_mostro")
 	main.m.subisci(main.m.investigatori[0], 1, 1)
 	for k in 20:
 		await get_tree().process_frame
