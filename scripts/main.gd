@@ -279,6 +279,8 @@ func scelta_investigatori() -> void:
 	corpo.add_child(scheda)
 	var sv := VBoxContainer.new()
 	scheda.add_child(sv)
+	var carta_box := VBoxContainer.new()
+	sv.add_child(carta_box)
 	var riepilogo := _testo("", 22)
 	var aggiorna_riepilogo := func():
 		var t := "[b]Squadra[/b]\n"
@@ -288,15 +290,14 @@ func scelta_investigatori() -> void:
 			t += "[i]nessuno[/i]"
 		riepilogo.text = t
 	var mostra := func(d: Dictionary):
-		for c in sv.get_children():
+		for c in carta_box.get_children():
 			c.queue_free()
 		var tr := TextureRect.new()
 		tr.texture = Dati.immagine("res://assets/tts/" + d["carta"])
 		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		tr.custom_minimum_size = Vector2(0, 300)
-		sv.add_child(tr)
-		sv.add_child(riepilogo)
+		tr.custom_minimum_size = Vector2(0, 260)
+		carta_box.add_child(tr)
 	for d in Dati.investigatori:
 		var b := TextureButton.new()
 		b.texture_normal = Dati.immagine(d.get("ritratto", ""))
