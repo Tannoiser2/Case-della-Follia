@@ -1081,6 +1081,8 @@ func rompicapo(d: Dictionary) -> Dictionary:
 		return {"risolto": ok, "indizi_usati": 0}
 	while finestra != null:
 		await get_tree().process_frame
+	if d["tipo"] in ["lock", "slide"]:
+		return await _rompicapo_mosse(d)
 	var lung: int = clamp(int(d.get("lunghezza", 4)), 3, 5)
 	var nsimb: int = clamp(int(d.get("simboli", 4)), 3, 6)
 	var simboli := ["forza", "agilita", "osservazione", "sapienza", "influenza", "volonta"].slice(0, nsimb)
@@ -1392,3 +1394,83 @@ func _scorri_ferite() -> void:
 		await tw.finished
 		strato.queue_free()
 	_ferita_box = null
+
+
+# ------------------------------------------------------------------ rompicapo a mosse (lucchetto, scorrevole)
+
+var _banca_lucchetti = null
+
+func _rompicapo_mosse(d: Dictionary) -> Dictionary:
+	var inv: Dictionary = m.investigatori[d["inv"]]
+	var lucchetto: bool = d["tipo"] == "lock"
+	var w = Control.new()
+	w.set_script(load("res://scripts/rompicapi.gd"))
+	var stato = d.get("stato", null)
+	if stato is Dictionary and stato.get("tipo", "") == ("lucchetto" if lucchetto else "scorrevole"):
+		if lucchetto:
+			w.imposta_lucchetto(stato["blocchi"], stato["pos"])
+		else:
+			w.imposta_scorrevole(int(stato["n"]), stato["ordine"], _immagine_rompicapo())
+	elif lucchetto:
+		if _banca_lucchetti == null:
+			_banca_lucchetti = JSON.parse_string(FileAccess.get_file_as_string("res://data/lucchetti.json"))
+		var diff: int = clamp(m.rng.randi_range(int(d["difficolta"]), max(int(d["difficolta"]), int(d.get("difficolta_max", d["difficolta"])))), 2, 14)
+		while not _banca_lucchetti.has(str(diff)) and diff > 2:
+			diff -= 1
+		var l: Array = _banca_lucchetti[str(diff)]
+		var scelto: Dictionary = l[m.rng.randi() % l.size()]
+		w.imposta_lucchetto(scelto["blocchi"].duplicate(true), scelto["pos"].duplicate(true))
+	else:
+		var lato = 3 if int(d.get("dim", 0)) == 0 else 4
+		var diff2: int = max(3, m.rng.randi_range(int(d["difficolta"]), max(int(d["difficolta"]), int(d.get("difficolta_max", d["difficolta"])))))
+		w.imposta_scorrevole(lato, w.mescola_scorrevole(lato, diff2, m.rng), _immagine_rompicapo())
+	var passi = [int(d["passi"])]
+	var usati_ind = [0]
+	var v := _apri_finestra(900)
+	v.add_child(_titolo("Il lucchetto" if lucchetto else "Il puzzle", 34, SANGUE))
+	var spieg = "Fai scorrere i blocchi lungo la loro direzione per liberare la strada: porta il [b]blocco dorato[/b] fino all'uscita a destra." if lucchetto else "Ricomponi l'immagine: tocca una tessera accanto allo spazio vuoto per farla scorrere."
+	v.add_child(_testo("[center]%s Ogni mossa costa un passo: hai [b]%d[/b] passi (la tua %s); ogni indizio speso ne aggiunge uno. Se finisci i passi puoi riprovare più tardi: il rompicapo resta com'è.[/center]" % [spieg, passi[0], Dati.NOMI_ABILITA.get(d["abilita"], "")], 20, INCHIOSTRO))
+	var lato_w: float = clampf(get_viewport_rect().size.y - 400.0, 260.0, 460.0)
+	var area := CenterContainer.new()
+	area.custom_minimum_size = Vector2(0, lato_w + 10)
+	v.add_child(area)
+	w.custom_minimum_size = Vector2(lato_w + 40, lato_w)
+	area.add_child(w)
+	var info := _testo("", 22, INCHIOSTRO)
+	v.add_child(info)
+	var bh := HBoxContainer.new()
+	bh.alignment = BoxContainer.ALIGNMENT_CENTER
+	bh.add_theme_constant_override("separation", 12)
+	v.add_child(bh)
+	var esito = [0]
+	var b_ind := _bottone("Spendi 1 indizio: +1 passo", func():
+		if inv["indizi"] - usati_ind[0] > 0:
+			usati_ind[0] += 1
+			passi[0] += 1, 320)
+	bh.add_child(b_ind)
+	bh.add_child(_bottone("Fermati", func(): esito[0] = 2, 180))
+	w.mossa.connect(func():
+		passi[0] -= 1
+		if passi[0] <= 0 and not w.completo():
+			w.bloccato = true
+			esito[0] = 3)
+	w.risolto.connect(func(): esito[0] = 1)
+	while esito[0] == 0:
+		if not is_instance_valid(info):
+			return {"risolto": false, "indizi_usati": usati_ind[0], "stato": w.stato() if is_instance_valid(w) else null}
+		info.text = "[center]Passi rimasti: [b]%d[/b]     Indizi: %d[/center]" % [passi[0], inv["indizi"] - usati_ind[0]]
+		b_ind.disabled = inv["indizi"] - usati_ind[0] <= 0
+		await get_tree().process_frame
+	info.text = "[center][b]%s[/b][/center]" % ("Risolto!" if esito[0] == 1 else ("Hai finito i passi." if esito[0] == 3 else "Ti fermi per ora."))
+	await get_tree().create_timer(1.0).timeout
+	_chiudi_finestra()
+	return {"risolto": esito[0] == 1, "indizi_usati": usati_ind[0], "stato": null if esito[0] == 1 else w.stato()}
+
+func _immagine_rompicapo() -> Texture2D:
+	for g in m.tessere:
+		var t: Dictionary = m.tessere[g]
+		if m.tessera_visibile(t) and int(t["w"]) == 2 and int(t["h"]) == 2:
+			var tx = Dati.immagine("res://assets/tessere/" + str(t["modello"]).to_lower() + ".webp")
+			if tx:
+				return tx
+	return Dati.immagine("res://ludoteca/copertina.webp") if ResourceLoader.exists("res://ludoteca/copertina.webp") else null

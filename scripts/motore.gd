@@ -1646,6 +1646,8 @@ func _rompicapo(m: Macchina, nome: String, p: Dictionary) -> String:
 	var dati = {"tipo": nome.replace("Display", "").replace("Puzzle", "").to_lower(), "abilita": ab, "passi": passi,
 		"indizi": inv["indizi"], "inv": inv["i"], "stato": rompicapo_progressi.get(chiave, null),
 		"difficolta": int(_val(p.get("DifficultyMin", p.get("Difficulty", 2)), m)),
+		"difficolta_max": int(_val(p.get("DifficultyMax", p.get("Difficulty", 2)), m)),
+		"dim": int(p.get("Size", 0)),
 		"lunghezza": int(p.get("SolutionSize", 4)), "simboli": int(p.get("SymbolSize", 4))}
 	var r: Dictionary
 	if ui != null:

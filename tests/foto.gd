@@ -79,6 +79,24 @@ func _via() -> void:
 			if ok:
 				break
 	await _foto("04_tavolo")
+	if args.has("rompicapo"):
+		main.lettura_auto = true
+		for tp in ["lock", "slide"]:
+			for k in 300:
+				if main.finestra == null and not main._in_corso:
+					break
+				main._risposta = 0
+				await get_tree().process_frame
+			main.m.ui = null
+			main.rompicapo({"tipo": tp, "inv": 0, "passi": 5, "abilita": "osservazione", "difficolta": 6, "difficolta_max": 7, "dim": 0, "indizi": 1, "stato": null})
+			for k in 10:
+				await get_tree().process_frame
+			await _foto("10_" + tp)
+			main._chiudi_finestra()
+			for k in 5:
+				await get_tree().process_frame
+		get_tree().quit()
+		return
 	if args.has("muri"):
 		for g in main.m.tessere:
 			main.m.tessere[g]["visibile"] = true
