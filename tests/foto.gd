@@ -81,7 +81,7 @@ func _via() -> void:
 	await _foto("04_tavolo")
 	if args.has("rompicapo"):
 		main.lettura_auto = true
-		for tp in ["lock", "slide"]:
+		for tp in ["lock", "slide", "pipe", "rotate", "tower"]:
 			for k in 300:
 				if main.finestra == null and not main._in_corso:
 					break

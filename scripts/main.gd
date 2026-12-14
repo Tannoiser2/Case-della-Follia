@@ -1081,7 +1081,7 @@ func rompicapo(d: Dictionary) -> Dictionary:
 		return {"risolto": ok, "indizi_usati": 0}
 	while finestra != null:
 		await get_tree().process_frame
-	if d["tipo"] in ["lock", "slide"]:
+	if d["tipo"] in ["lock", "slide", "pipe", "rotate", "tower"]:
 		return await _rompicapo_mosse(d)
 	var lung: int = clamp(int(d.get("lunghezza", 4)), 3, 5)
 	var nsimb: int = clamp(int(d.get("simboli", 4)), 3, 6)
@@ -1403,14 +1403,31 @@ var _banca_lucchetti = null
 func _rompicapo_mosse(d: Dictionary) -> Dictionary:
 	var inv: Dictionary = m.investigatori[d["inv"]]
 	var lucchetto: bool = d["tipo"] == "lock"
+	var nomi_t = {"lock": "lucchetto", "slide": "scorrevole", "pipe": "tubi", "rotate": "quadranti", "tower": "torre"}
 	var w = Control.new()
 	w.set_script(load("res://scripts/rompicapi.gd"))
 	var stato = d.get("stato", null)
-	if stato is Dictionary and stato.get("tipo", "") == ("lucchetto" if lucchetto else "scorrevole"):
-		if lucchetto:
-			w.imposta_lucchetto(stato["blocchi"], stato["pos"])
-		else:
-			w.imposta_scorrevole(int(stato["n"]), stato["ordine"], _immagine_rompicapo())
+	var diffr: int = max(2, m.rng.randi_range(int(d["difficolta"]), max(int(d["difficolta"]), int(d.get("difficolta_max", d["difficolta"])))))
+	if stato is Dictionary and stato.get("tipo", "") == nomi_t[d["tipo"]]:
+		w.ripristina(stato, _immagine_rompicapo())
+	elif d["tipo"] == "pipe":
+		var gt = w.genera_tubi(5 if diffr <= 5 else 6, 4 if diffr <= 5 else 5, diffr, m.rng)
+		w.tipo = "tubi"
+		w.tw = 5 if diffr <= 5 else 6
+		w.th = 4 if diffr <= 5 else 5
+		w.tubi = gt["tubi"]
+		w.ingresso = gt["ingresso"]
+		w.uscita = gt["uscita"]
+	elif d["tipo"] == "rotate":
+		var gq = w.genera_quadranti(3, clampi(int(d.get("simboli", 4)), 3, 6), diffr, m.rng)
+		w.tipo = "quadranti"
+		w.anelli = gq["anelli"]
+		w.obiettivo = gq["obiettivo"]
+	elif d["tipo"] == "tower":
+		var ncol = 3 + clampi(int(d.get("dim", 1)), 0, 2)
+		w.tipo = "torre"
+		w.colonne = w.genera_torre(ncol, 4, diffr, m.rng)
+		w.immagine = _immagine_rompicapo()
 	elif lucchetto:
 		if _banca_lucchetti == null:
 			_banca_lucchetti = JSON.parse_string(FileAccess.get_file_as_string("res://data/lucchetti.json"))
@@ -1427,8 +1444,14 @@ func _rompicapo_mosse(d: Dictionary) -> Dictionary:
 	var passi = [int(d["passi"])]
 	var usati_ind = [0]
 	var v := _apri_finestra(900)
-	v.add_child(_titolo("Il lucchetto" if lucchetto else "Il puzzle", 34, SANGUE))
-	var spieg = "Fai scorrere i blocchi lungo la loro direzione per liberare la strada: porta il [b]blocco dorato[/b] fino all'uscita a destra." if lucchetto else "Ricomponi l'immagine: tocca una tessera accanto allo spazio vuoto per farla scorrere."
+	var titoli = {"lock": "Il lucchetto", "slide": "Il puzzle", "pipe": "Le condutture", "rotate": "I quadranti", "tower": "La torre"}
+	var spiegazioni = {"lock": "Fai scorrere i blocchi lungo la loro direzione per liberare la strada: porta il [b]blocco dorato[/b] fino all'uscita a destra.",
+		"slide": "Ricomponi l'immagine: tocca una tessera accanto allo spazio vuoto per farla scorrere.",
+		"pipe": "Tocca un pezzo per ruotarlo: collega l'ingresso a sinistra all'uscita a destra. Il tratto collegato si illumina d'oro.",
+		"rotate": "Tocca un anello per ruotarlo: ruota anche l'anello subito più interno. Porta in alto, sotto l'indicatore, i simboli indicati a destra (dall'anello esterno a quello interno).",
+		"tower": "Tocca una colonna per far scendere di un posto i suoi pezzi (quello in fondo torna in cima): ricomponi l'immagine."}
+	v.add_child(_titolo(titoli[d["tipo"]], 34, SANGUE))
+	var spieg = spiegazioni[d["tipo"]]
 	v.add_child(_testo("[center]%s Ogni mossa costa un passo: hai [b]%d[/b] passi (la tua %s); ogni indizio speso ne aggiunge uno. Se finisci i passi puoi riprovare più tardi: il rompicapo resta com'è.[/center]" % [spieg, passi[0], Dati.NOMI_ABILITA.get(d["abilita"], "")], 20, INCHIOSTRO))
 	var lato_w: float = clampf(get_viewport_rect().size.y - 400.0, 260.0, 460.0)
 	var area := CenterContainer.new()
