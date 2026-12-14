@@ -19,6 +19,22 @@ var _press := Vector2.ZERO
 var _press_t := 0
 var _ruota := false
 var _anim_dest = null
+var vista3d = null   # SubViewportContainer della vista 3D, quando è attiva
+
+func imposta_3d(attiva: bool) -> void:
+	if attiva and vista3d == null:
+		vista3d = SubViewportContainer.new()
+		vista3d.set_script(load("res://scripts/tavolo3d.gd"))
+		vista3d.tavolo = self
+		vista3d.set_anchors_preset(Control.PRESET_FULL_RECT)
+		add_child(vista3d)
+		mondo.visible = false
+		vista3d.ricostruisci()
+		vista3d.inquadra_tutto.call_deferred()
+	elif not attiva and vista3d != null:
+		vista3d.queue_free()
+		vista3d = null
+		mondo.visible = true
 
 func _ready() -> void:
 	clip_contents = true
@@ -42,21 +58,32 @@ func tex(p: String) -> Texture2D:
 
 func ridisegna() -> void:
 	disegno.queue_redraw()
+	if vista3d:
+		vista3d.ricostruisci()
 
 func g(x: float, y: float) -> Vector2:
 	return Vector2(x * U, -y * U)
 
 func a_unita(schermo: Vector2) -> Vector2:
+	if vista3d:
+		var u = vista3d.a_unita(schermo)
+		return u if u != null else Vector2(-9999, -9999)
 	var w: Vector2 = mondo.get_global_transform().affine_inverse() * (get_global_transform() * schermo)
 	return Vector2(w.x / U, -w.y / U)
 
 func centra(pos_unita: Vector2, zoom := -1.0) -> void:
+	if vista3d:
+		vista3d.centra(pos_unita)
+		return
 	if zoom > 0:
 		mondo.scale = Vector2.ONE * clampf(zoom * 0.6, 0.2, 2.5)
 	var w: Vector2 = g(pos_unita.x, pos_unita.y)
 	_anim_dest = size / 2.0 - (mondo.transform.basis_xform(w))
 
 func inquadra_tutto() -> void:
+	if vista3d:
+		vista3d.inquadra_tutto()
+		return
 	if m == null or m.celle.is_empty():
 		return
 	var mn := Vector2(1e9, 1e9)
@@ -77,13 +104,25 @@ func _process(d: float) -> void:
 		if mondo.position.distance_to(_anim_dest) < 1.0:
 			_anim_dest = null
 
+func _sposta(d: Vector2) -> void:
+	if vista3d:
+		vista3d.pan(d)
+	else:
+		mondo.position += d
+
 func _zoom_a(p: Vector2, f: float) -> void:
+	if vista3d:
+		vista3d.zoom_a(p, f)
+		return
 	var prima: Vector2 = mondo.get_transform().affine_inverse() * p
 	var s: float = clampf(mondo.scale.x * f, 0.12, 3.0)
 	mondo.scale = Vector2(s, s)
 	mondo.position += p - mondo.get_transform() * prima
 
 func _ruota_a(p: Vector2, ang: float) -> void:
+	if vista3d:
+		vista3d.ruota(ang)
+		return
 	var prima: Vector2 = mondo.get_transform().affine_inverse() * p
 	mondo.rotation += ang
 	mondo.position += p - mondo.get_transform() * prima
@@ -110,14 +149,16 @@ func _gui_input(ev: InputEvent) -> void:
 		if ev.button_mask & MOUSE_BUTTON_MASK_LEFT:
 			if _trascina or ev.position.distance_to(_press) > 8:
 				_trascina = true
-				mondo.position += ev.relative
+				_sposta(ev.relative)
 				_anim_dest = null
 		elif ev.button_mask & MOUSE_BUTTON_MASK_RIGHT:
 			_ruota_a(size / 2.0, ev.relative.x * 0.006)
+			if vista3d:
+				vista3d.inclina(ev.relative.y)
 	elif ev is InputEventMagnifyGesture:
 		_zoom_a(ev.position, ev.factor)
 	elif ev is InputEventPanGesture:
-		mondo.position -= ev.delta * 8.0
+		_sposta(-ev.delta * 8.0)
 	elif ev is InputEventScreenTouch:
 		if ev.pressed:
 			_tocchi[ev.index] = ev.position
@@ -142,7 +183,7 @@ func _gui_input(ev: InputEvent) -> void:
 				if not _trascina:
 					_trascina = true
 					return
-				mondo.position += ev.position - prima
+				_sposta(ev.position - prima)
 		elif _tocchi.size() >= 2:
 			_trascina = true
 			var k: Array = _tocchi.keys()
@@ -154,7 +195,12 @@ func _gui_input(ev: InputEvent) -> void:
 			if _base.is_empty():
 				_base = {"mid": mid, "dist": dist, "ang": ang}
 				return
-			mondo.position += mid - _base["mid"]
+			if vista3d:
+				# due dita insieme in su o in giù inclinano la mappa
+				var dm: Vector2 = mid - _base["mid"]
+				vista3d.inclina(dm.y)
+			else:
+				mondo.position += mid - _base["mid"]
 			if _base["dist"] > 10:
 				_zoom_a(mid, dist / _base["dist"])
 			_ruota_a(mid, angle_difference(_base["ang"], ang))

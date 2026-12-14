@@ -82,6 +82,24 @@ func _via() -> void:
 	main.modo = "muovi"
 	main._aggiorna()
 	await _foto("05_movimento")
+	main.tavolo.imposta_3d(true)
+	main._aggiorna()
+	for k in 12:
+		if main.finestra == null:
+			break
+		main._risposta = 0
+		for f in 4:
+			await get_tree().process_frame
+	for k in 5:
+		await get_tree().process_frame
+	await _foto("07_3d")
+	main.tavolo.vista3d.ruota(0.6)
+	main.tavolo.vista3d.inclina(-60)
+	main.tavolo.vista3d.zoom_a(Vector2.ZERO, 1.3)
+	await _foto("08_3d_ruotata")
+	var u = main.tavolo.a_unita(main.tavolo.size / 2.0)
+	print("centro 3D in unità: ", u)
+	main.tavolo.imposta_3d(false)
 	main.modo = ""
 	# un tiro di dadi di prova
 	var inv = main.m.investigatori[0]

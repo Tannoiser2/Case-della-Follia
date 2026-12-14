@@ -429,6 +429,12 @@ func _costruisci_tavolo(voce: Dictionary) -> void:
 	etichetta_stato.custom_minimum_size.x = 300
 	barra.add_child(etichetta_stato)
 	barra.add_child(_bottone("Obiettivo", func(): _info(m.obiettivo if m.obiettivo != "" else "Nessun obiettivo ancora.", "Obiettivo"), 150))
+	var b3d := _bottone("Vista 3D", func(): pass, 140)
+	b3d.pressed.connect(func():
+		var su = tavolo.vista3d == null
+		tavolo.imposta_3d(su)
+		b3d.text = "Vista 2D" if su else "Vista 3D")
+	barra.add_child(b3d)
 	barra.add_child(_bottone("Regole", regolamento_in_partita, 120))
 	barra.add_child(_bottone("Esci", func(): _conferma("Abbandonare l'indagine?", menu_principale), 100))
 	# corpo
