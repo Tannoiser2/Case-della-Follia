@@ -1,0 +1,1101 @@
+extends Control
+## Le Case della Follia: menu, scelta di scenario e investigatori, tavolo di gioco, messaggi del Custode,
+## tiri di dado, rompicapo, regolamento e tutorial.
+
+const CARTA = Color("e9dcc0")
+const CARTA_SCURA = Color("cbb994")
+const INCHIOSTRO = Color("2a1d14")
+const SANGUE = Color("7d1a12")
+const ORO = Color("c9a45c")
+const NOTTE = Color("100c0b")
+const VERDE = Color("2f4a33")
+const COLORI_INV = [Color("b8432f"), Color("3f7cac"), Color("5d9a4e"), Color("c08a2e"), Color("8a5cae")]
+
+var m: Motore
+var ia: IA
+var tema: Theme
+var schermo: Control
+var tavolo
+var pannello_inv: VBoxContainer
+var pannello_azioni: VBoxContainer
+var mano: HBoxContainer
+var barra: HBoxContainer
+var etichetta_stato: Label
+var diario: RichTextLabel
+var velo: ColorRect
+var finestra: PanelContainer
+var sel := 0
+var modo := ""
+var arma: Dictionary = {}
+var _coda_msg := 0
+var _risposta := -1
+var _in_corso := false
+var _scelto_scenario: Dictionary = {}
+var _scelti_inv: Array = []
+var _umani: Dictionary = {}
+var lettura_auto := true
+var _tutorial: Array = []
+var _passo_tutorial := -1
+var tutorial = null
+
+func _ready() -> void:
+	tema = _crea_tema()
+	theme = tema
+	var sfondo := ColorRect.new()
+	sfondo.color = NOTTE
+	sfondo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	sfondo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(sfondo)
+	menu_principale()
+
+# ------------------------------------------------------------------ tema
+
+func _crea_tema() -> Theme:
+	var t := Theme.new()
+	t.default_font = Dati.font_testo
+	t.default_font_size = 22
+	var pul := StyleBoxFlat.new()
+	pul.bg_color = Color("3a2a1e")
+	pul.border_color = ORO
+	pul.set_border_width_all(2)
+	pul.set_corner_radius_all(6)
+	pul.content_margin_left = 14
+	pul.content_margin_right = 14
+	pul.content_margin_top = 6
+	pul.content_margin_bottom = 6
+	var pul_h := pul.duplicate()
+	pul_h.bg_color = Color("5a3d24")
+	var pul_p := pul.duplicate()
+	pul_p.bg_color = SANGUE
+	var pul_d := pul.duplicate()
+	pul_d.bg_color = Color("241a14")
+	pul_d.border_color = Color("6b5a40")
+	t.set_stylebox("normal", "Button", pul)
+	t.set_stylebox("hover", "Button", pul_h)
+	t.set_stylebox("pressed", "Button", pul_p)
+	t.set_stylebox("disabled", "Button", pul_d)
+	t.set_stylebox("focus", "Button", StyleBoxEmpty.new())
+	t.set_color("font_color", "Button", CARTA)
+	t.set_color("font_hover_color", "Button", Color("fff2d0"))
+	t.set_color("font_disabled_color", "Button", Color("7d6a50"))
+	t.set_font("font", "Button", Dati.font_titoli)
+	t.set_font_size("font_size", "Button", 22)
+	t.set_color("font_color", "Label", CARTA)
+	var pan := StyleBoxFlat.new()
+	pan.bg_color = Color("1c1512")
+	pan.border_color = Color("5c4630")
+	pan.set_border_width_all(2)
+	pan.set_corner_radius_all(8)
+	pan.content_margin_left = 10
+	pan.content_margin_right = 10
+	pan.content_margin_top = 8
+	pan.content_margin_bottom = 8
+	t.set_stylebox("panel", "PanelContainer", pan)
+	t.set_color("default_color", "RichTextLabel", CARTA)
+	t.set_font("normal_font", "RichTextLabel", Dati.font_testo)
+	t.set_font("italics_font", "RichTextLabel", Dati.font_corsivo)
+	t.set_font("bold_font", "RichTextLabel", Dati.font_titoli)
+	return t
+
+func _pergamena() -> StyleBoxFlat:
+	var s := StyleBoxFlat.new()
+	s.bg_color = CARTA
+	s.border_color = Color("6b4a2a")
+	s.set_border_width_all(4)
+	s.set_corner_radius_all(4)
+	s.shadow_color = Color(0, 0, 0, 0.6)
+	s.shadow_size = 18
+	s.content_margin_left = 34
+	s.content_margin_right = 34
+	s.content_margin_top = 24
+	s.content_margin_bottom = 24
+	return s
+
+func _titolo(t: String, dim := 40, col := ORO) -> Label:
+	var l := Label.new()
+	l.text = t
+	l.add_theme_font_override("font", Dati.font_titoli)
+	l.add_theme_font_size_override("font_size", dim)
+	l.add_theme_color_override("font_color", col)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	return l
+
+func _testo(t: String, dim := 22, col := CARTA) -> RichTextLabel:
+	var r := RichTextLabel.new()
+	r.bbcode_enabled = true
+	r.fit_content = true
+	r.scroll_active = false
+	r.text = t
+	r.add_theme_font_size_override("normal_font_size", dim)
+	r.add_theme_font_size_override("italics_font_size", dim)
+	r.add_theme_font_size_override("bold_font_size", dim)
+	r.add_theme_color_override("default_color", col)
+	r.custom_minimum_size.x = 200
+	r.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	return r
+
+func _bottone(t: String, f: Callable, minx := 160) -> Button:
+	var b := Button.new()
+	b.text = t
+	b.custom_minimum_size = Vector2(minx, 48)
+	b.pressed.connect(f)
+	return b
+
+func _svuota() -> void:
+	if schermo:
+		schermo.queue_free()
+	schermo = Control.new()
+	schermo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(schermo)
+	velo = null
+	finestra = null
+
+# ------------------------------------------------------------------ menu
+
+func menu_principale() -> void:
+	if tutorial and is_instance_valid(tutorial):
+		tutorial.queue_free()
+	tutorial = null
+	_svuota()
+	var v := VBoxContainer.new()
+	v.set_anchors_preset(Control.PRESET_CENTER)
+	v.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	v.grow_vertical = Control.GROW_DIRECTION_BOTH
+	v.custom_minimum_size = Vector2(640, 0)
+	v.add_theme_constant_override("separation", 18)
+	schermo.add_child(v)
+	var img := TextureRect.new()
+	img.texture = Dati.immagine("res://assets/ritratti/oval_investigator_agatha_crane.webp")
+	img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	img.custom_minimum_size = Vector2(0, 220)
+	v.add_child(img)
+	v.add_child(_titolo("Le Case della Follia", 72))
+	v.add_child(_titolo("Seconda Edizione  ·  il Custode digitale", 26, CARTA_SCURA))
+	v.add_child(_bottone("Nuova indagine", scelta_scenario, 420))
+	v.add_child(_bottone("Tutorial guidato", avvia_tutorial, 420))
+	v.add_child(_bottone("Regolamento", regolamento, 420))
+	var nota := _testo("[center][i]Le avventure, i testi e le carte sono quelli dell'app e del gioco ufficiale in italiano. I posti non occupati da giocatori li prendono gli investigatori guidati dall'IA.[/i][/center]", 18, CARTA_SCURA)
+	v.add_child(nota)
+
+func scelta_scenario() -> void:
+	_svuota()
+	var h := HBoxContainer.new()
+	h.set_anchors_preset(Control.PRESET_FULL_RECT)
+	h.offset_left = 24
+	h.offset_right = -24
+	h.offset_top = 20
+	h.offset_bottom = -20
+	h.add_theme_constant_override("separation", 20)
+	schermo.add_child(h)
+	var sx := VBoxContainer.new()
+	sx.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sx.size_flags_stretch_ratio = 1.3
+	h.add_child(sx)
+	sx.add_child(_titolo("Scegli l'indagine", 44))
+	var griglia := GridContainer.new()
+	griglia.columns = 3
+	griglia.add_theme_constant_override("h_separation", 10)
+	griglia.add_theme_constant_override("v_separation", 8)
+	griglia.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sx.add_child(griglia)
+	var dx := VBoxContainer.new()
+	dx.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	dx.add_theme_constant_override("separation", 12)
+	h.add_child(dx)
+	var dettaglio := PanelContainer.new()
+	dettaglio.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	dx.add_child(dettaglio)
+	var dv := VBoxContainer.new()
+	dettaglio.add_child(dv)
+	for voce in Dati.catalogo:
+		var b := Button.new()
+		b.text = voce["titolo"]
+		b.custom_minimum_size = Vector2(250, 52)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.clip_text = true
+		b.tooltip_text = voce["espansione"]
+		b.pressed.connect(func():
+			_scelto_scenario = voce
+			for c in dv.get_children():
+				c.queue_free()
+			dv.add_child(_titolo(voce["titolo"], 36))
+			dv.add_child(_titolo(voce["espansione"], 20, CARTA_SCURA))
+			dv.add_child(_testo(Dati.bb(voce["descrizione"]), 21))
+			dv.add_child(_testo("[i]%d varianti: a ogni partita l'app ne sceglie una a caso, come nell'originale.[/i]" % voce["varianti"].size(), 18, CARTA_SCURA))
+			dv.add_child(_bottone("Scegli gli investigatori", scelta_investigatori, 360)))
+		griglia.add_child(b)
+	dv.add_child(_testo("[i]Scegli un'indagine a sinistra.[/i]", 22, CARTA_SCURA))
+	dx.add_child(_bottone("Indietro", menu_principale))
+
+func scelta_investigatori() -> void:
+	_svuota()
+	_scelti_inv = []
+	var v := VBoxContainer.new()
+	v.set_anchors_preset(Control.PRESET_FULL_RECT)
+	v.offset_left = 24
+	v.offset_right = -24
+	v.offset_top = 16
+	v.offset_bottom = -16
+	v.add_theme_constant_override("separation", 10)
+	schermo.add_child(v)
+	v.add_child(_titolo("Gli investigatori  —  " + str(_scelto_scenario["titolo"]), 38))
+	v.add_child(_testo("[center]Scegli da 1 a 5 investigatori. Tocca di nuovo un ritratto per passare da [b]giocatore[/b] a [b]IA[/b] e per toglierlo.[/center]", 20, CARTA_SCURA))
+	var corpo := HBoxContainer.new()
+	corpo.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	corpo.add_theme_constant_override("separation", 16)
+	v.add_child(corpo)
+	var griglia := GridContainer.new()
+	griglia.columns = 8
+	griglia.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	griglia.size_flags_stretch_ratio = 2.2
+	corpo.add_child(griglia)
+	var scheda := PanelContainer.new()
+	scheda.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	corpo.add_child(scheda)
+	var sv := VBoxContainer.new()
+	scheda.add_child(sv)
+	var riepilogo := _testo("", 22)
+	var aggiorna_riepilogo := func():
+		var t := "[b]Squadra[/b]\n"
+		for d in _scelti_inv:
+			t += "• %s  [i](%s)[/i]\n" % [d["nome"], "giocatore" if _umani.get(d["id"], true) else "IA"]
+		if _scelti_inv.is_empty():
+			t += "[i]nessuno[/i]"
+		riepilogo.text = t
+	var mostra := func(d: Dictionary):
+		for c in sv.get_children():
+			c.queue_free()
+		var tr := TextureRect.new()
+		tr.texture = Dati.immagine("res://assets/tts/" + d["carta"])
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		tr.custom_minimum_size = Vector2(0, 300)
+		sv.add_child(tr)
+		sv.add_child(riepilogo)
+	for d in Dati.investigatori:
+		var b := TextureButton.new()
+		b.texture_normal = Dati.immagine(d.get("ritratto", ""))
+		b.ignore_texture_size = true
+		b.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+		b.custom_minimum_size = Vector2(118, 118)
+		b.tooltip_text = d["nome"] + " — " + d["titolo"]
+		var cornice := ColorRect.new()
+		cornice.color = Color(0, 0, 0, 0)
+		cornice.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cornice.set_anchors_preset(Control.PRESET_FULL_RECT)
+		b.add_child(cornice)
+		var et := Label.new()
+		et.add_theme_font_size_override("font_size", 16)
+		et.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+		et.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		et.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(et)
+		b.pressed.connect(func():
+			mostra.call(d)
+			if not _scelti_inv.has(d):
+				if _scelti_inv.size() >= 5:
+					return
+				_scelti_inv.append(d)
+				_umani[d["id"]] = _scelti_inv.size() == 1
+			elif _umani.get(d["id"], true) and _scelti_inv.size() > 0:
+				_umani[d["id"]] = false
+			else:
+				_scelti_inv.erase(d)
+			for x in griglia.get_children():
+				pass
+			cornice.color = Color(0, 0, 0, 0)
+			et.text = ""
+			if _scelti_inv.has(d):
+				et.text = "GIOCATORE" if _umani[d["id"]] else "IA"
+				cornice.color = Color(0.8, 0.65, 0.3, 0.25) if _umani[d["id"]] else Color(0.3, 0.5, 0.8, 0.25)
+			aggiorna_riepilogo.call())
+		griglia.add_child(b)
+	sv.add_child(riepilogo)
+	aggiorna_riepilogo.call()
+	var piede := HBoxContainer.new()
+	piede.alignment = BoxContainer.ALIGNMENT_CENTER
+	piede.add_theme_constant_override("separation", 20)
+	v.add_child(piede)
+	piede.add_child(_bottone("Indietro", scelta_scenario))
+	piede.add_child(_bottone("Inizia l'indagine", func():
+		if _scelti_inv.is_empty():
+			return
+		var sc := []
+		for i in _scelti_inv.size():
+			var d = _scelti_inv[i]
+			sc.append({"dati": d, "umano": _umani.get(d["id"], true), "colore": COLORI_INV[i]})
+		var var_id: String = _scelto_scenario["varianti"][randi() % _scelto_scenario["varianti"].size()]
+		avvia_partita(_scelto_scenario, var_id, sc), 360))
+
+# ------------------------------------------------------------------ partita
+
+func avvia_partita(voce: Dictionary, var_id: String, sc: Array, seme := 0) -> void:
+	_svuota()
+	if m:
+		m.queue_free()
+	m = Motore.new()
+	add_child(m)
+	ia = IA.new(m)
+	m.ui = self
+	m.aggiorna.connect(_aggiorna)
+	m.diario.connect(_al_diario)
+	m.camera.connect(func(p, z): if tavolo: tavolo.centra(p, -1.0))
+	m.fine_partita.connect(_fine)
+	_costruisci_tavolo(voce)
+	sel = 0
+	await m.avvia(voce, var_id, sc, seme)
+	tavolo.inquadra_tutto()
+	_aggiorna()
+	_ciclo()
+
+func _costruisci_tavolo(voce: Dictionary) -> void:
+	var radice := VBoxContainer.new()
+	radice.set_anchors_preset(Control.PRESET_FULL_RECT)
+	radice.add_theme_constant_override("separation", 0)
+	schermo.add_child(radice)
+	# barra in alto
+	var bp := PanelContainer.new()
+	radice.add_child(bp)
+	barra = HBoxContainer.new()
+	barra.add_theme_constant_override("separation", 18)
+	bp.add_child(barra)
+	var tit := _titolo(voce["titolo"], 30)
+	tit.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	tit.custom_minimum_size.x = 380
+	barra.add_child(tit)
+	etichetta_stato = Label.new()
+	etichetta_stato.add_theme_font_override("font", Dati.font_titoli)
+	etichetta_stato.add_theme_font_size_override("font_size", 24)
+	etichetta_stato.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	etichetta_stato.custom_minimum_size.x = 300
+	barra.add_child(etichetta_stato)
+	barra.add_child(_bottone("Obiettivo", func(): _info(m.obiettivo if m.obiettivo != "" else "Nessun obiettivo ancora.", "Obiettivo"), 150))
+	barra.add_child(_bottone("Regole", regolamento_in_partita, 120))
+	barra.add_child(_bottone("Esci", func(): _conferma("Abbandonare l'indagine?", menu_principale), 100))
+	# corpo
+	var corpo := HBoxContainer.new()
+	corpo.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	corpo.add_theme_constant_override("separation", 0)
+	radice.add_child(corpo)
+	var sp := PanelContainer.new()
+	sp.custom_minimum_size.x = 330
+	corpo.add_child(sp)
+	pannello_inv = VBoxContainer.new()
+	pannello_inv.add_theme_constant_override("separation", 6)
+	sp.add_child(pannello_inv)
+	tavolo = Control.new()
+	tavolo.set_script(load("res://scripts/tavolo.gd"))
+	tavolo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tavolo.m = m
+	corpo.add_child(tavolo)
+	tavolo.tocco.connect(_tocco_tavolo)
+	var dp := PanelContainer.new()
+	dp.custom_minimum_size.x = 320
+	corpo.add_child(dp)
+	var dv := VBoxContainer.new()
+	dv.add_theme_constant_override("separation", 8)
+	dp.add_child(dv)
+	pannello_azioni = VBoxContainer.new()
+	pannello_azioni.add_theme_constant_override("separation", 8)
+	dv.add_child(pannello_azioni)
+	diario = RichTextLabel.new()
+	diario.bbcode_enabled = true
+	diario.scroll_active = false
+	diario.scroll_following = true
+	diario.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	diario.custom_minimum_size = Vector2(280, 120)
+	diario.add_theme_font_size_override("normal_font_size", 17)
+	diario.add_theme_color_override("default_color", CARTA_SCURA)
+	diario.clip_contents = true
+	dv.add_child(diario)
+	# mano: le carte dell'investigatore selezionato sono i comandi
+	var mp := PanelContainer.new()
+	radice.add_child(mp)
+	mano = HBoxContainer.new()
+	mano.add_theme_constant_override("separation", 8)
+	mp.add_child(mano)
+
+var _righe_diario: Array = []
+
+func _al_diario(t: String) -> void:
+	_righe_diario.append(t)
+	if _righe_diario.size() > 9:
+		_righe_diario.pop_front()
+	if diario:
+		var s := ""
+		for r in _righe_diario:
+			s += "• " + Dati.piano(r).substr(0, 150) + ("…" if r.length() > 150 else "") + "\n"
+		diario.text = s
+
+func _inv_sel() -> Dictionary:
+	return m.investigatori[clamp(sel, 0, m.investigatori.size() - 1)]
+
+func _aggiorna() -> void:
+	if m == null or tavolo == null or not is_instance_valid(tavolo):
+		return
+	var fase_t := "Fase degli investigatori" if m.fase == "investigatori" else "Fase dei Miti"
+	etichetta_stato.text = "Round %d   ·   %s   ·   Minaccia %d" % [m.round_n, fase_t, m.minaccia]
+	tavolo.selezionato = sel
+	tavolo.celle_evidenziate = {}
+	tavolo.mostri_evidenziati = []
+	var inv := _inv_sel()
+	if modo == "muovi" and m.puo_agire(inv):
+		tavolo.celle_evidenziate = m.celle_movimento(inv)
+	elif modo == "attacca":
+		var d := m.distanze(inv["cella"], 3)
+		for mo in m.mostri:
+			if mo["cella"] == inv["cella"] or (arma.get("tipo", "") == "fuoco" or arma.get("attacco", "") == "distanza") and d.has(mo["cella"]):
+				tavolo.mostri_evidenziati.append(mo)
+	tavolo.ridisegna()
+	_pannello_investigatori()
+	_pannello_azioni()
+	_mano()
+
+func _barra_valore(icona: String, val: int, mx: int, col: Color) -> HBoxContainer:
+	var h := HBoxContainer.new()
+	var ic := TextureRect.new()
+	ic.texture = Dati.immagine("res://assets/icone/%s.png" % icona)
+	ic.custom_minimum_size = Vector2(24, 24)
+	ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	h.add_child(ic)
+	var pb := ProgressBar.new()
+	pb.max_value = mx
+	pb.value = mx - val
+	pb.show_percentage = false
+	pb.custom_minimum_size = Vector2(110, 14)
+	pb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = col
+	pb.add_theme_stylebox_override("fill", sb)
+	h.add_child(pb)
+	var l := Label.new()
+	l.text = "%d/%d" % [mx - val, mx]
+	l.add_theme_font_size_override("font_size", 16)
+	l.custom_minimum_size.x = 44
+	h.add_child(l)
+	return h
+
+func _pannello_investigatori() -> void:
+	for c in pannello_inv.get_children():
+		c.queue_free()
+	for inv in m.investigatori:
+		var p := PanelContainer.new()
+		var st := StyleBoxFlat.new()
+		st.bg_color = Color("2a1f18") if inv["i"] != sel else Color("4a3520")
+		st.border_color = inv["colore"]
+		st.set_border_width_all(3 if inv["i"] == sel else 1)
+		st.set_corner_radius_all(6)
+		st.content_margin_left = 6
+		st.content_margin_right = 6
+		st.content_margin_top = 4
+		st.content_margin_bottom = 4
+		p.add_theme_stylebox_override("panel", st)
+		p.gui_input.connect(func(ev):
+			if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT or ev is InputEventScreenTouch and ev.pressed:
+				sel = inv["i"]
+				modo = ""
+				_aggiorna())
+		pannello_inv.add_child(p)
+		var h := HBoxContainer.new()
+		h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		p.add_child(h)
+		var r := TextureRect.new()
+		r.texture = Dati.immagine(inv["dati"].get("ritratto", ""))
+		r.custom_minimum_size = Vector2(64, 64)
+		r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		h.add_child(r)
+		var v := VBoxContainer.new()
+		v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		v.add_theme_constant_override("separation", 0)
+		h.add_child(v)
+		var n := Label.new()
+		var stato := ""
+		if inv["eliminato"]:
+			stato = "  · eliminato"
+		elif m.fase == "investigatori":
+			stato = "  · fatto" if inv["fatto"] else ("  · %d azioni" % inv["azioni"])
+		n.text = inv["nome"] + ("" if inv["umano"] else " (IA)") + stato
+		n.add_theme_font_override("font", Dati.font_titoli)
+		n.add_theme_font_size_override("font_size", 18)
+		n.clip_text = true
+		n.custom_minimum_size.x = 200
+		v.add_child(n)
+		v.add_child(_barra_valore("danno", inv["danni"], inv["dati"]["salute"], Color("9e2a1d")))
+		v.add_child(_barra_valore("orrore", inv["orrori"], inv["dati"]["sanita"], Color("4b7fa8")))
+		var info := Label.new()
+		var cond: Array = inv["condizioni"].duplicate()
+		if inv["concentrato"] > 0:
+			cond.append("Concentrato x%d" % inv["concentrato"])
+		info.text = "Indizi %d   %s" % [inv["indizi"], ", ".join(cond)]
+		info.add_theme_font_size_override("font_size", 15)
+		info.clip_text = true
+		info.custom_minimum_size.x = 200
+		v.add_child(info)
+
+func _pannello_azioni() -> void:
+	for c in pannello_azioni.get_children():
+		c.queue_free()
+	var inv := _inv_sel()
+	pannello_azioni.add_child(_titolo(inv["nome"], 26))
+	var abil := ""
+	for k in Regole.ABILITA:
+		abil += "[img=22]res://assets/icone/%s.png[/img] %d  " % [k, m.valore(inv, k)]
+	pannello_azioni.add_child(_testo("[center]" + abil + "[/center]", 19))
+	if m.finita:
+		pannello_azioni.add_child(_bottone("Torna al menu", menu_principale, 280))
+		return
+	if m.fase != "investigatori":
+		pannello_azioni.add_child(_testo("[center][i]Fase dei Miti in corso…[/i][/center]", 20, CARTA_SCURA))
+		return
+	var umano: bool = inv["umano"]
+	if not umano:
+		pannello_azioni.add_child(_testo("[center][i]Investigatore guidato dall'IA.[/i][/center]", 19, CARTA_SCURA))
+	elif m.puo_agire(inv):
+		pannello_azioni.add_child(_testo("[center]Azioni rimaste: [b]%d[/b][/center]" % inv["azioni"], 20))
+		var bm := _bottone("Muovi (fino a 2 caselle)", func():
+			modo = "" if modo == "muovi" else "muovi"
+			_aggiorna(), 280)
+		pannello_azioni.add_child(bm)
+		if m.mostri.size() > 0:
+			pannello_azioni.add_child(_bottone("Attacca senza armi", func():
+				arma = {}
+				modo = "attacca"
+				_aggiorna(), 280))
+		if inv["dati"]["capacita"].begins_with("az_") and not inv["usi_round"].has("capacita"):
+			pannello_azioni.add_child(_bottone("Capacità speciale", func(): _usa_capacita(inv), 280))
+		if m.incendi.has(inv["cella"]):
+			pannello_azioni.add_child(_bottone("Spegni l'incendio", func(): _esegui(func(): await m.spegni_incendio(inv)), 280))
+		var compagni := []
+		for x in m.investigatori:
+			if x != inv and x["cella"] == inv["cella"] and not x["eliminato"]:
+				compagni.append(x)
+		if compagni.size() > 0 and inv["oggetti"].size() > 0:
+			pannello_azioni.add_child(_bottone("Scambia oggetti", func(): _scambio(inv, compagni), 280))
+		pannello_azioni.add_child(_testo("[center][i]Tocca un segnalino nella tua casella (o la porta accanto) per cercare, esplorare, interagire. Tocca una carta qui sotto per usarla.[/i][/center]", 17, CARTA_SCURA))
+		pannello_azioni.add_child(_bottone("Fine turno", func():
+			modo = ""
+			m.fine_turno(inv)
+			_ciclo(), 280))
+	else:
+		pannello_azioni.add_child(_testo("[center][i]Turno concluso.[/i][/center]", 19, CARTA_SCURA))
+	if m.tutti_fatti():
+		pannello_azioni.add_child(_bottone("Fase dei Miti", func(): _esegui(func():
+			if tutorial:
+				await tutorial.evento("miti")
+			await m.fine_fase_investigatori()), 280))
+
+func _mano() -> void:
+	for c in mano.get_children():
+		c.queue_free()
+	var inv := _inv_sel()
+	if inv["oggetti"].is_empty():
+		var l := _testo("[i]%s non possiede oggetti né incantesimi.[/i]" % inv["nome"], 19, CARTA_SCURA)
+		mano.add_child(l)
+		return
+	for ob in inv["oggetti"]:
+		var b := TextureButton.new()
+		var p: String = ob.get("carta", "")
+		b.texture_normal = Dati.immagine(p) if p != "" else Dati.immagine(ob.get("immagine", ""))
+		b.ignore_texture_size = true
+		b.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+		b.custom_minimum_size = Vector2(112, 168)
+		b.tooltip_text = ob["nome"]
+		if b.texture_normal == null:
+			var l2 := Label.new()
+			l2.text = ob["nome"]
+			l2.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			l2.custom_minimum_size = Vector2(108, 0)
+			b.add_child(l2)
+		b.pressed.connect(func(): _usa_carta(inv, ob))
+		mano.add_child(b)
+
+func _usa_carta(inv: Dictionary, ob: Dictionary) -> void:
+	if not inv["umano"] or not m.puo_agire(inv):
+		_info_carta(ob)
+		return
+	var t: String = ob.get("tipo", "")
+	var attacco: bool = t in ["pesante", "taglio", "fuoco"] or (t == "incantesimo" and ob.get("attacco", "") != "")
+	var opzioni := []
+	if attacco and m.mostri.size() > 0:
+		opzioni.append("Attacca con questa carta")
+	if m.azioni_oggetto(ob):
+		opzioni.append("Usa (1 azione)")
+	opzioni.append("Guarda la carta")
+	opzioni.append("Chiudi")
+	var r: int = await messaggio("[b]%s[/b]" % ob["nome"], opzioni, {"img": Dati.immagine(ob.get("carta", ob.get("immagine", ""))), "grande": true, "locale": true})
+	match opzioni[r]:
+		"Attacca con questa carta":
+			arma = ob
+			modo = "attacca"
+			_aggiorna()
+		"Usa (1 azione)":
+			var b := inv
+			var cosa := str(ob.get("effetti", []))
+			if cosa.find("gittata") >= 0:
+				b = await _scegli_compagno(inv, "Su chi?")
+			_esegui(func(): await m.usa_oggetto(inv, ob, b))
+		"Guarda la carta":
+			_info_carta(ob)
+
+func _info_carta(ob: Dictionary) -> void:
+	var img = Dati.immagine(ob.get("carta", ob.get("immagine", "")))
+	var t := "[b]%s[/b]" % ob["nome"]
+	if ob.has("carta_retro"):
+		await messaggio(t + "\n[i]Fronte[/i]", ["Retro", "Chiudi"], {"img": img, "grande": true, "locale": true})
+		await messaggio(t + "\n[i]Retro (quando la giri)[/i]", ["Chiudi"], {"img": Dati.immagine(ob["carta_retro"]), "grande": true, "locale": true})
+	else:
+		await messaggio(t, ["Chiudi"], {"img": img, "grande": true, "locale": true})
+
+func _scegli_compagno(inv: Dictionary, domanda: String) -> Dictionary:
+	var d := m.distanze(inv["cella"], 3)
+	var lista := []
+	var nomi := []
+	for x in m.investigatori:
+		if not x["eliminato"] and d.has(x["cella"]):
+			lista.append(x)
+			nomi.append(x["nome"])
+	var r: int = await messaggio(domanda, nomi, {"locale": true})
+	return lista[r]
+
+func _usa_capacita(inv: Dictionary) -> void:
+	var b := inv
+	if inv["dati"]["capacita"] in ["az_concentra_altro", "az_azione_altro", "az_cura_orrore", "az_cura_danno", "az_indizio_altro"]:
+		b = await _scegli_compagno(inv, inv["dati"]["testo"] + "\n\nSu chi?")
+	m.usa_capacita(inv, b)
+
+func _scambio(inv: Dictionary, compagni: Array) -> void:
+	var nomi := []
+	for o in inv["oggetti"]:
+		nomi.append(o["nome"])
+	nomi.append("Annulla")
+	var r: int = await messaggio("Quale oggetto vuoi dare?", nomi, {"locale": true})
+	if r >= inv["oggetti"].size():
+		return
+	var ob = inv["oggetti"][r]
+	var n2 := []
+	for x in compagni:
+		n2.append(x["nome"])
+	var r2: int = await messaggio("A chi?", n2, {"locale": true})
+	m.scambia(inv, compagni[r2], ob)
+
+func _esegui(f: Callable) -> void:
+	if _in_corso:
+		return
+	_in_corso = true
+	await f.call()
+	_in_corso = false
+	modo = ""
+	_aggiorna()
+	_ciclo()
+
+func _tocco_tavolo(p: Vector2) -> void:
+	if m == null or _in_corso or finestra != null:
+		return
+	var inv := _inv_sel()
+	# investigatore toccato: lo seleziona
+	for x in m.investigatori:
+		if x["in_gioco"] and not x["eliminato"] and m.cella_di(p.x, p.y) == x["cella"] and modo == "" and x["i"] != sel:
+			var vicino := false
+			for g2 in m.nodi:
+				var n0: Dictionary = m.nodi[g2]
+				if m.nodo_visibile(n0) and n0["clic"] and Vector2(n0["x"], n0["y"]).distance_to(p) < 0.22:
+					vicino = true
+			if not vicino:
+				sel = x["i"]
+				_aggiorna()
+				return
+	if modo == "attacca":
+		for mo in tavolo.mostri_evidenziati:
+			if m.cella_di(p.x, p.y) == mo["cella"]:
+				var a := arma
+				_esegui(func(): await m.attacca(inv, mo, a))
+				return
+		modo = ""
+		_aggiorna()
+		return
+	if not inv["umano"]:
+		return
+	# segnalini
+	var best := ""
+	var bd := 0.3
+	for g2 in m.nodi:
+		var n: Dictionary = m.nodi[g2]
+		if not m.nodo_visibile(n) or not n["clic"]:
+			continue
+		var d := Vector2(n["x"], n["y"]).distance_to(p)
+		if d < bd:
+			bd = d
+			best = g2
+	if best != "":
+		if not m.vicino_al_nodo(inv, best):
+			_info("Devi trovarti nella casella del segnalino (o accanto alla porta) per usarlo.", "Troppo lontano")
+			return
+		modo = ""
+		_esegui(func(): await m.usa_nodo(inv, best))
+		return
+	if modo == "muovi":
+		var c := m.cella_di(p.x, p.y)
+		if tavolo.celle_evidenziate.has(c):
+			_esegui(func(): await m.muovi(inv, c))
+			return
+		modo = ""
+		_aggiorna()
+		return
+	# mostro toccato: scheda
+	for mo in m.mostri:
+		if m.cella_di(p.x, p.y) == mo["cella"]:
+			var st: Dictionary = mo["stat"]
+			_info("[b]%s[/b]\nSalute %d/%d · Consapevolezza %d · Orrore %d · Forza %d %s" % [mo["nome"], mo["salute"] - mo["danni"], mo["salute"], st["consapevolezza"], st["orrore"], st["forza"], ("· " + st["tratto"]) if st["tratto"] != "" else ""], mo["nome"])
+			return
+
+## Fa giocare gli investigatori dell'IA e passa la selezione al prossimo giocatore
+func _ciclo() -> void:
+	if m == null or m.finita or _in_corso:
+		return
+	if m.fase != "investigatori":
+		return
+	for inv in m.investigatori:
+		if not inv["fatto"] and not inv["eliminato"] and not inv["umano"]:
+			_in_corso = true
+			sel = inv["i"]
+			_aggiorna()
+			await ia.turno(inv)
+			_in_corso = false
+			_aggiorna()
+			_ciclo()
+			return
+	for inv in m.investigatori:
+		if not inv["fatto"] and not inv["eliminato"] and inv["umano"]:
+			if _inv_sel()["fatto"] or not _inv_sel()["umano"]:
+				sel = inv["i"]
+			_aggiorna()
+			return
+	# tutti hanno giocato: la fase dei Miti parte da sola se non ci sono giocatori umani
+	var umani := false
+	for inv in m.investigatori:
+		if inv["umano"]:
+			umani = true
+	if not umani:
+		await get_tree().create_timer(0.5).timeout
+		_esegui(func(): await m.fine_fase_investigatori())
+	else:
+		_aggiorna()
+
+func _fine(v: bool) -> void:
+	await get_tree().create_timer(0.4).timeout
+	_info("[center][b]%s[/b][/center]\n\nL'indagine è terminata dopo %d round." % ["Vittoria!" if v else "Sconfitta…", m.round_n], "Fine dell'indagine")
+	_aggiorna()
+
+# ------------------------------------------------------------------ finestre (interfaccia del Custode)
+
+func automatico() -> bool:
+	return false
+
+func _apri_finestra(larghezza := 980) -> VBoxContainer:
+	velo = ColorRect.new()
+	velo.color = Color(0, 0, 0, 0.55)
+	velo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	velo.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(velo)
+	finestra = PanelContainer.new()
+	finestra.add_theme_stylebox_override("panel", _pergamena())
+	finestra.custom_minimum_size = Vector2(larghezza, 0)
+	velo.add_child(finestra)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 14)
+	finestra.add_child(v)
+	_centra_finestra.call_deferred()
+	return v
+
+func _centra_finestra() -> void:
+	if finestra:
+		finestra.reset_size()
+		var dim: Vector2 = get_viewport_rect().size
+		finestra.size.x = min(finestra.custom_minimum_size.x, dim.x - 40)
+		finestra.position = (dim - finestra.size) / 2.0
+
+func _chiudi_finestra() -> void:
+	if velo:
+		velo.queue_free()
+	velo = null
+	finestra = null
+
+## Messaggio con pulsanti; ritorna l'indice scelto. I messaggi sono in coda: uno alla volta.
+func messaggio(t: String, pulsanti: Array, opz: Dictionary = {}) -> int:
+	_coda_msg += 1
+	while finestra != null:
+		await get_tree().process_frame
+	_coda_msg -= 1
+	var chi: int = int(opz.get("inv", -1))
+	var ia_risponde: bool = chi >= 0 and chi < m.investigatori.size() and not m.investigatori[chi]["umano"] and not opz.get("locale", false) if m else false
+	var v := _apri_finestra(1100 if opz.get("img") else 900)
+	if opz.get("titolo", "") != "":
+		v.add_child(_titolo(Dati.pulisci(opz["titolo"]), 30, SANGUE))
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 20)
+	v.add_child(h)
+	if opz.get("img") != null:
+		var tr := TextureRect.new()
+		tr.texture = opz["img"]
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		tr.custom_minimum_size = Vector2(340, 480) if opz.get("grande", false) else Vector2(220, 220)
+		h.add_child(tr)
+	var rt := _testo(Dati.bb(t, 26), 25, INCHIOSTRO)
+	rt.custom_minimum_size.x = 560
+	h.add_child(rt)
+	var bh := HFlowContainer.new()
+	bh.alignment = FlowContainer.ALIGNMENT_CENTER
+	bh.add_theme_constant_override("h_separation", 12)
+	bh.add_theme_constant_override("v_separation", 10)
+	v.add_child(bh)
+	_risposta = -1
+	var scelta_ia := -1
+	if ia_risponde:
+		scelta_ia = ia.scegli(t, pulsanti, opz)
+	for i in pulsanti.size():
+		var b := Button.new()
+		b.text = Dati.pulisci(str(pulsanti[i]))
+		b.custom_minimum_size = Vector2(220, 52)
+		b.add_theme_font_size_override("font_size", 22)
+		if i == scelta_ia:
+			b.add_theme_color_override("font_color", Color("ffe08a"))
+			b.text = "IA: " + b.text
+		var k := i
+		b.pressed.connect(func(): _risposta = k)
+		bh.add_child(b)
+	_centra_finestra.call_deferred()
+	if ia_risponde and lettura_auto:
+		var attesa: float = clampf(1.5 + t.length() / 60.0, 2.0, 9.0)
+		var t0 := Time.get_ticks_msec()
+		while _risposta < 0 and Time.get_ticks_msec() - t0 < attesa * 1000:
+			await get_tree().process_frame
+		if _risposta < 0:
+			_risposta = scelta_ia
+	while _risposta < 0:
+		await get_tree().process_frame
+	var r := _risposta
+	_chiudi_finestra()
+	if ia_risponde and r != scelta_ia and scelta_ia >= 0:
+		pass
+	return r
+
+func _info(t: String, titolo := "") -> void:
+	await messaggio(t, ["Chiudi"], {"titolo": titolo, "locale": true})
+
+func _conferma(t: String, f: Callable) -> void:
+	var r: int = await messaggio(t, ["Sì", "No"], {"locale": true})
+	if r == 0:
+		f.call()
+
+func scegli_investigatore(lista: Array, t: String) -> int:
+	var nomi := []
+	for x in lista:
+		nomi.append(x["nome"])
+	return await messaggio(t + "\n\n[i]Chi effettua la prova?[/i]", nomi, {"locale": true})
+
+## Tiro dei dadi: l'investigatore umano può spendere indizi e concentrazione
+func tiro(info: Dictionary) -> Array:
+	var inv: Dictionary = m.investigatori[info["inv"]]
+	if tutorial and inv["umano"]:
+		await tutorial.evento("tiro")
+	var dadi: Array = info["dadi"].duplicate()
+	if not inv["umano"]:
+		dadi = m._tiro_automatico(inv, info)
+		await _mostra_dadi(inv, info, dadi, false)
+		return dadi
+	return await _mostra_dadi(inv, info, dadi, true)
+
+func _mostra_dadi(inv: Dictionary, info: Dictionary, dadi: Array, interattivo: bool) -> Array:
+	while finestra != null:
+		await get_tree().process_frame
+	var v := _apri_finestra(980)
+	var nome_ab: String = Dati.NOMI_ABILITA.get(info["abilita"], info["abilita"])
+	v.add_child(_titolo("%s — prova di %s" % [inv["nome"], nome_ab], 30, SANGUE))
+	if info["soglia"] > 0:
+		v.add_child(_testo("[center]Servono [b]%d[/b] successi.[/center]" % info["soglia"], 22, INCHIOSTRO))
+	var riga := HBoxContainer.new()
+	riga.alignment = BoxContainer.ALIGNMENT_CENTER
+	riga.add_theme_constant_override("separation", 10)
+	v.add_child(riga)
+	var stato := _testo("", 22, INCHIOSTRO)
+	v.add_child(stato)
+	var bh := HBoxContainer.new()
+	bh.alignment = BoxContainer.ALIGNMENT_CENTER
+	bh.add_theme_constant_override("separation", 14)
+	v.add_child(bh)
+	var fatto := [false]
+	var ridisegna := func(): pass
+	ridisegna = func():
+		for c in riga.get_children():
+			c.queue_free()
+		for i in dadi.size():
+			var b := TextureButton.new()
+			var f: String = dadi[i]
+			b.texture_normal = Dati.immagine("res://assets/icone/successo.png" if f == "S" else ("res://assets/icone/lente.png" if f == "L" else "res://assets/icone/dado_vuoto.png"))
+			b.ignore_texture_size = true
+			b.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+			b.custom_minimum_size = Vector2(80, 80)
+			b.tooltip_text = "Tocca per ritirare (spende 1 concentrazione)"
+			var k := i
+			b.pressed.connect(func():
+				if interattivo and inv["concentrato"] > 0 and dadi[k] != "S":
+					inv["concentrato"] -= 1
+					dadi[k] = Regole.tira_dado(m.rng)
+					ridisegna.call())
+			riga.add_child(b)
+		var s := Regole.successi(dadi)
+		stato.text = "[center]Successi: [b]%d[/b]   ·   Indizi: %d   ·   Concentrazione: %d%s[/center]" % [s, inv["indizi"], inv["concentrato"], "" if info.get("indizi_usabili", true) else "   ·   [i]oscurità: niente indizi[/i]"]
+		for c in bh.get_children():
+			c.queue_free()
+		if interattivo:
+			if inv["indizi"] > 0 and dadi.has("L") and info.get("indizi_usabili", true):
+				bh.add_child(_bottone("Spendi 1 indizio: lente in successo", func():
+					inv["indizi"] -= 1
+					dadi[dadi.find("L")] = "S"
+					ridisegna.call(), 420))
+			bh.add_child(_bottone("Conferma", func(): fatto[0] = true, 200))
+		_centra_finestra.call_deferred()
+	ridisegna.call()
+	if interattivo:
+		while not fatto[0]:
+			await get_tree().process_frame
+	else:
+		var t0 := Time.get_ticks_msec()
+		var vai := [false]
+		bh.add_child(_bottone("Continua", func(): vai[0] = true, 200))
+		while not vai[0] and Time.get_ticks_msec() - t0 < 2200:
+			await get_tree().process_frame
+	_chiudi_finestra()
+	_aggiorna()
+	return dadi
+
+## Rompicapo: codice (mastermind con simboli). Ogni tentativo costa un passo; gli indizi aggiungono passi.
+func rompicapo(d: Dictionary) -> Dictionary:
+	var inv: Dictionary = m.investigatori[d["inv"]]
+	if not inv["umano"]:
+		var p := clampf(0.25 + 0.08 * d["passi"], 0.2, 0.9)
+		var ok := m.rng.randf() < p
+		await messaggio("%s tenta di risolvere il rompicapo… %s" % [inv["nome"], "riuscito!" if ok else "non ce la fa, per ora."], ["Continua"], {"inv": inv["i"]})
+		return {"risolto": ok, "indizi_usati": 0}
+	while finestra != null:
+		await get_tree().process_frame
+	var lung: int = clamp(int(d.get("lunghezza", 4)), 3, 5)
+	var nsimb: int = clamp(int(d.get("simboli", 4)), 3, 6)
+	var simboli := ["forza", "agilita", "osservazione", "sapienza", "influenza", "volonta"].slice(0, nsimb)
+	var stato = d.get("stato", null)
+	var soluzione: Array = []
+	var tentativi: Array = []
+	if stato is Dictionary:
+		soluzione = stato["soluzione"]
+		tentativi = stato["tentativi"]
+	else:
+		for i in lung:
+			soluzione.append(m.rng.randi() % nsimb)
+	var passi: int = d["passi"]
+	var usati_ind := 0
+	var v := _apri_finestra(1000)
+	v.add_child(_titolo("Rompicapo", 34, SANGUE))
+	v.add_child(_testo("[center]Trova la sequenza segreta di %d simboli. Dopo ogni tentativo: [b]oro[/b] = simbolo giusto al posto giusto, [b]bianco[/b] = simbolo giusto al posto sbagliato. Hai [b]%d[/b] tentativi (la tua %s); ogni indizio speso ne aggiunge uno.[/center]" % [lung, passi, Dati.NOMI_ABILITA.get(d["abilita"], "")], 20, INCHIOSTRO))
+	var storia := VBoxContainer.new()
+	v.add_child(storia)
+	var cur: Array = []
+	for i in lung:
+		cur.append(0)
+	var riga := HBoxContainer.new()
+	riga.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_child(riga)
+	var info := _testo("", 21, INCHIOSTRO)
+	v.add_child(info)
+	var bh := HBoxContainer.new()
+	bh.alignment = BoxContainer.ALIGNMENT_CENTER
+	bh.add_theme_constant_override("separation", 12)
+	v.add_child(bh)
+	var esito := [0]
+	var aggiorna_r := func(): pass
+	aggiorna_r = func():
+		for c in riga.get_children():
+			c.queue_free()
+		for i in lung:
+			var b := TextureButton.new()
+			b.texture_normal = Dati.immagine("res://assets/icone/%s.png" % simboli[cur[i]])
+			b.ignore_texture_size = true
+			b.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+			b.custom_minimum_size = Vector2(76, 76)
+			var k := i
+			b.pressed.connect(func():
+				cur[k] = (cur[k] + 1) % nsimb
+				aggiorna_r.call())
+			riga.add_child(b)
+		for c in storia.get_children():
+			c.queue_free()
+		for tt in tentativi:
+			var h := HBoxContainer.new()
+			h.alignment = BoxContainer.ALIGNMENT_CENTER
+			for s in tt["seq"]:
+				var ic := TextureRect.new()
+				ic.texture = Dati.immagine("res://assets/icone/%s.png" % simboli[s])
+				ic.custom_minimum_size = Vector2(36, 36)
+				ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+				h.add_child(ic)
+			var l := Label.new()
+			l.text = "   oro %d   bianco %d" % [tt["oro"], tt["bianco"]]
+			l.add_theme_color_override("font_color", INCHIOSTRO)
+			h.add_child(l)
+			storia.add_child(h)
+		info.text = "[center]Tentativi rimasti: [b]%d[/b]   ·   Indizi: %d[/center]" % [passi, inv["indizi"] - usati_ind]
+		_centra_finestra.call_deferred()
+	aggiorna_r.call()
+	bh.add_child(_bottone("Prova la sequenza", func():
+		if passi <= 0:
+			return
+		passi -= 1
+		var oro := 0
+		var bianco := 0
+		var cs := {}
+		var cg := {}
+		for i in lung:
+			if cur[i] == soluzione[i]:
+				oro += 1
+			else:
+				cs[soluzione[i]] = cs.get(soluzione[i], 0) + 1
+				cg[cur[i]] = cg.get(cur[i], 0) + 1
+		for k in cg:
+			bianco += min(cg[k], cs.get(k, 0))
+		tentativi.append({"seq": cur.duplicate(), "oro": oro, "bianco": bianco})
+		if oro == lung:
+			esito[0] = 1
+		elif passi <= 0:
+			esito[0] = 2
+		aggiorna_r.call(), 300))
+	bh.add_child(_bottone("Spendi un indizio (+1 tentativo)", func():
+		if inv["indizi"] - usati_ind > 0:
+			usati_ind += 1
+			passi += 1
+			aggiorna_r.call(), 380))
+	bh.add_child(_bottone("Chiudi (riprendi più tardi)", func(): esito[0] = 2, 320))
+	while esito[0] == 0:
+		await get_tree().process_frame
+	_chiudi_finestra()
+	return {"risolto": esito[0] == 1, "indizi_usati": usati_ind, "stato": {"soluzione": soluzione, "tentativi": tentativi}}
+
+# ------------------------------------------------------------------ regolamento e tutorial
+
+func regolamento() -> void:
+	_svuota()
+	var r = load("res://scripts/regolamento.gd").new()
+	r.costruisci(self, schermo, menu_principale)
+
+func regolamento_in_partita() -> void:
+	var r = load("res://scripts/regolamento.gd").new()
+	await r.finestra(self)
+
+func avvia_tutorial() -> void:
+	var tut = load("res://scripts/tutorial.gd").new()
+	add_child(tut)
+	tut.avvia(self)

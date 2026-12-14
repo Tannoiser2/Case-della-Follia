@@ -1,0 +1,1014 @@
+[
+{
+"nome": "Pistola di Segnalazione (usata)",
+"tipo": "equip",
+"danno": 0,
+"effetti": [],
+"retro": true,
+"carta": "0047.webp"
+},
+{
+"nome": "Bastone Animato (girato)",
+"tipo": "taglio",
+"danno": 2,
+"effetti": [
+"converti_attacco:1"
+],
+"retro": true,
+"carta": "0048.webp"
+},
+{
+"nome": "2x4 (barricata)",
+"tipo": "equip",
+"danno": 0,
+"effetti": [
+"barricata"
+],
+"retro": true,
+"carta": "0049.webp"
+},
+{
+"nome": "Dinamite (accesa)",
+"tipo": "equip",
+"danno": 0,
+"effetti": [
+"esplosione"
+],
+"retro": true,
+"carta": "0050.webp"
+},
+{
+"nome": "Thermos (vuoto)",
+"tipo": "pesante",
+"danno": 1,
+"effetti": [],
+"retro": true,
+"carta": "0051.webp"
+},
+{
+"nome": "Abiti Eleganti",
+"tipo": "equip",
+"danno": 0,
+"effetti": [
+"dado:influenza"
+],
+"retro": false,
+"carta": "0052.webp"
+},
+{
+"nome": "Fiammifero Acceso",
+"tipo": "luce",
+"danno": 0,
+"effetti": [
+"luce"
+],
+"retro": true,
+"carta": "0053.webp"
+},
+{
+"nome": "Bottiglia Rotta",
+"tipo": "taglio",
+"danno": 1,
+"effetti": [],
+"retro": true,
+"carta": "0054.webp"
+},
+{
+"nome": "Siero Rinvigorente",
+"tipo": "equip",
+"danno": 0,
+"effetti": [
+"azione:potenzia:forza",
+"consumabile"
+],
+"retro": false,
+"carta": "0668.webp"
+},
+{
+"nome": "Dadi Truccati",
+"tipo": "equip",
+"danno": 0,
+"effetti": [
+"ritira_lente_round"
+],
+"retro": false,
+"carta": "0669.webp"
+},
+{
+"nome": "Giubbotto Antiproiettile",
+"tipo": "equip",
+"danno": 0,
+"effetti": [
+"riduci_danni"
+],
+"retro": false,
+"carta": "0670.webp"
+},
+{
+"nome": "Bisturi",
+"tipo": "taglio",
+"danno": 1,
+"effetti": [
+"danno_extra_attacco:1"
+],
+"retro": false,
+"carta": "0671.webp"
+},
+{
+"nome": "Pozione Lunare",
+"tipo": "equip",
+"danno": 0,
+"effetti": [
+"azione:potenzia:influenza",
+"consumabile"
+],
+"retro": false,
+"carta": "0672.webp"
+},
+{
+"nome": "Revolver a Canna Corta",
+"tipo": "fuoco",
+"danno": 2,
+"effetti": [],
+"retro": false,
+"carta": "0673.webp"
+},
+{
+"nome": "Estratto Oculare",
+"tipo": "equip",
+"danno": 0,
+"effetti": [
+"azione:potenzia:osservazione",
+"consumabile"
+],
+"retro": false,
+"carta": "0674.webp"
+},
+{
+"nome": "Succo Mutageno",
+"tipo": "equip",
+"danno": 0,
+"effetti": [
+"azione:potenzia:agilita",
+"consumabile"
+],
+"retro": false,
+"carta": "0675.webp"
+},
+{
+"nome": "Stimolante Mentale",
+"tipo": "equip",
+"danno": 0,
+"effetti": [
+"azione:potenzia:sapienza",
+"consumabile"
+],
+"retro": false,
+"carta": "0676.webp"
+},
+{
+"nome": "Fiaschetta",
+"tipo": "equip",
+"danno": 0,
+"effetti": [
+"azione:potenzia:volonta",
+"consumabile"
+],
+"retro": false,
+"carta": "0677.webp"
+},
+{
+"nome": "Thermos",
+"tipo": "equip",
+"danno": 0,
+"effetti": [
+"azione:cura_danno:1",
+"concentrato",
+"gira"
+],
+"retro": false,
+"carta": "0678.webp"
+},
+{
+"nome": "Tomo degli Orrori",
+"tipo": "tomo",
+"danno": 0,
+"effetti": [
+"orrore_indizio"
+],
+"retro": false,
+"carta": "0679.webp"
+},
+{
+"nome": "Rasoio",
+"tipo": "taglio",
+"danno": 1,
+"effetti": [
+"converti_attacco:1"
+],
+"retro": false,
+"carta": "0680.webp"
+},
+{
+"nome": "Lama Incantata",
+"tipo": "taglio",
+"danno": 3,
+"effetti": [],
+"retro": false,
+"carta": "0681.webp"
+},
+{
+"nome": "Automatica .25",
+"tipo": "fuoco",
+"danno": 2,
+"effetti": [
+"converti_attacco:1"
+],
+"retro": false,
+"carta": "0682.webp"
+},
+{
+"nome": "Manganello",
+"tipo": "pesante",
+"danno": 2,
+"effetti": [],
+"retro": false,
+"carta": "0683.webp"
+},
+{
+"nome": "Diario dello Scriba",
+"tipo": "tomo",
+"danno": 0,
+"effetti": [
+"indizi_protetti"
+],
+"retro": false,
+"carta": "0684.webp"
+},
+{
+"nome": "Tomo dei Segreti",
+"tipo": "tomo",
+"danno": 0,
+"effetti": [
+"converti_tutti_prova"
+],
+"retro": false,
+"carta": "0685.webp"
+},
+{
+"nome": "Abiti Eleganti",
+"tipo": "equip",
+"danno": 0,
+"effetti": [
+"dado:influenza"
+],
+"retro": false,
+"carta": "0686.webp"
+},
+{
+"nome": "Derringer .41",
+"tipo": "fuoco",
+"danno": 3,
+"effetti": [
+"danno_extra_stessa_casella:1"
+],
+"retro": false,
+"carta": "0687.webp"
+},
+{
+"nome": "Salvagente",
+"tipo": "pesante",
+"danno": 2,
+"effetti": [
+"ignora_acqua"
+],
+"retro": false,
+"carta": "0688.webp"
+},
+{
+"nome": "Valigia Robusta",
+"tipo": "pesante",
+"danno": 2,
+"effetti": [],
+"retro": false,
+"carta": "0689.webp"
+},
+{
+"nome": "Sestante Mistico",
+"tipo": "equip",
+"danno": 0,
+"effetti": [],
+"retro": false,
+"carta": "0690.webp"
+},
+{
+"nome": "Manuale di Astronomia",
+"tipo": "tomo",
+"danno": 0,
+"effetti": [
+"ignora_varchi"
+],
+"retro": false,
+"carta": "0691.webp"
+},
+{
+"nome": "Berretto da Capitano",
+"tipo": "equip",
+"danno": 0,
+"effetti": [
+"converti_prova:influenza:1"
+],
+"retro": false,
+"carta": "0692.webp"
+},
+{
+"nome": "Pala da Carbone",
+"tipo": "pesante",
+"danno": 3,
+"effetti": [],
+"retro": false,
+"carta": "0693.webp"
+},
+{
+"nome": "Casco da Palombaro",
+"tipo": "equip",
+"danno": 0,
+"effetti": [
+"ignora_acqua",
+"immune:frastornato",
+"immune:stordito"
+],
+"retro": false,
+"carta": "0694.webp"
+},
+{
+"nome": "Diario del Palombaro",
+"tipo": "tomo",
+"danno": 0,
+"effetti": [
+"ignora_acqua"
+],
+"retro": false,
+"carta": "0695.webp"
+},
+{
+"nome": "Scrigno del Portale",
+"tipo": "equip",
+"danno": 0,
+"effetti": [],
+"retro": false,
+"carta": "0696.webp"
+},
+{
+"nome": "Mitragliatrice Gatling",
+"tipo": "fuoco",
+"danno": 0,
+"effetti": [
+"danno_pari_successi"
+],
+"retro": false,
+"carta": "0697.webp"
+},
+{
+"nome": "Mappa delle Linee Temporanee",
+"tipo": "equip",
+"danno": 0,
+"effetti": [],
+"retro": false,
+"carta": "0698.webp"
+},
+{
+"nome": "Arpione",
+"tipo": "taglio",
+"danno": 3,
+"effetti": [],
+"retro": false,
+"carta": "0699.webp"
+},
+{
+"nome": "Estintore",
+"tipo": "pesante",
+"danno": 2,
+"effetti": [
+"azione:spegni_incendi"
+],
+"retro": false,
+"carta": "0700.webp"
+},
+{
+"nome": "Torcia",
+"tipo": "pesante",
+"danno": 1,
+"effetti": [
+"luce"
+],
+"retro": false,
+"carta": "0701.webp"
+},
+{
+"nome": "Mitragliatrice",
+"tipo": "fuoco",
+"danno": 4,
+"effetti": [
+"ritira_attacco_round"
+],
+"retro": false,
+"carta": "0702.webp"
+},
+{
+"nome": "Machete",
+"tipo": "taglio",
+"danno": 2,
+"effetti": [],
+"retro": false,
+"carta": "0703.webp"
+},
+{
+"nome": "Mannaia",
+"tipo": "taglio",
+"danno": 2,
+"effetti": [
+"converti_tutti_attacco_orrori:2"
+],
+"retro": false,
+"carta": "0704.webp"
+},
+{
+"nome": "Ascia",
+"tipo": "pesante",
+"danno": 2,
+"effetti": [
+"converti_tutti_attacco_orrori:2"
+],
+"retro": false,
+"carta": "0705.webp"
+},
+{
+"nome": "Lente di Ingrandimento",
+"tipo": "equip",
+"danno": 0,
+"effetti": [
+"dado:osservazione"
+],
+"retro": false,
+"carta": "0706.webp"
+},
+{
+"nome": "Protezione degli Antichi",
+"tipo": "equip",
+"danno": 0,
+"effetti": [
+"dado_difesa"
+],
+"retro": false,
+"carta": "0707.webp"
+},
+{
+"nome": "Candele",
+"tipo": "luce",
+"danno": 0,
+"effetti": [
+"luce",
+"converti_incantesimo"
+],
+"retro": false,
+"carta": "0708.webp"
+},
+{
+"nome": "Automatica .45",
+"tipo": "fuoco",
+"danno": 4,
+"effetti": [],
+"retro": false,
+"carta": "0709.webp"
+},
+{
+"nome": "Lanterna Schermata",
+"tipo": "luce",
+"danno": 0,
+"effetti": [
+"luce"
+],
+"retro": false,
+"carta": "0710.webp"
+},
+{
+"nome": "Tirapugni in Ottone",
+"tipo": "equip",
+"danno": 0,
+"effetti": [
+"dado_disarmato:2"
+],
+"retro": false,
+"carta": "0711.webp"
+},
+{
+"nome": "Bibbia di Re Giacomo",
+"tipo": "tomo",
+"danno": 0,
+"effetti": [
+"azione:cura_orrore:1"
+],
+"retro": false,
+"carta": "0712.webp"
+},
+{
+"nome": "Acquasanta",
+"tipo": "equip",
+"danno": 0,
+"effetti": [
+"azione:cura_orrore:1",
+"concentrato",
+"consumabile"
+],
+"retro": false,
+"carta": "0713.webp"
+},
+{
+"nome": "Badile",
+"tipo": "pesante",
+"danno": 1,
+"effetti": [],
+"retro": false,
+"carta": "0714.webp"
+},
+{
+"nome": "Manoscritto Arcano",
+"tipo": "tomo",
+"danno": 0,
+"effetti": [
+"dado:sapienza"
+],
+"retro": false,
+"carta": "0715.webp"
+},
+{
+"nome": "Coltello",
+"tipo": "taglio",
+"danno": 1,
+"effetti": [],
+"retro": false,
+"carta": "0716.webp"
+},
+{
+"nome": "Piccone",
+"tipo": "pesante",
+"danno": 3,
+"effetti": [],
+"retro": false,
+"carta": "0717.webp"
+},
+{
+"nome": "Lanterna a Kerosene",
+"tipo": "luce",
+"danno": 0,
+"effetti": [
+"luce"
+],
+"retro": false,
+"carta": "0718.webp"
+},
+{
+"nome": "Chiave Inglese",
+"tipo": "pesante",
+"danno": 1,
+"effetti": [],
+"retro": false,
+"carta": "0719.webp"
+},
+{
+"nome": "Portasigarette Fortunato",
+"tipo": "equip",
+"danno": 0,
+"effetti": [
+"converti_round:1"
+],
+"retro": false,
+"carta": "0720.webp"
+},
+{
+"nome": "Revolver .38",
+"tipo": "fuoco",
+"danno": 3,
+"effetti": [],
+"retro": false,
+"carta": "0721.webp"
+},
+{
+"nome": "Orologio da Taschino",
+"tipo": "equip",
+"danno": 0,
+"effetti": [
+"rompicapo:1"
+],
+"retro": false,
+"carta": "0722.webp"
+},
+{
+"nome": "Sedativo",
+"tipo": "equip",
+"danno": 0,
+"effetti": [
+"azione:cura_danno:3",
+"azione:cura_orrore:3",
+"consumabile"
+],
+"retro": false,
+"carta": "0723.webp"
+},
+{
+"nome": "Croce Benedetta",
+"tipo": "equip",
+"danno": 0,
+"effetti": [
+"dado:volonta"
+],
+"retro": false,
+"carta": "0724.webp"
+},
+{
+"nome": "Libro di Medicina",
+"tipo": "equip",
+"danno": 0,
+"effetti": [
+"azione:cura_danno:1"
+],
+"retro": false,
+"carta": "0725.webp"
+},
+{
+"nome": "Derringer .18",
+"tipo": "fuoco",
+"danno": 2,
+"effetti": [],
+"retro": false,
+"carta": "0726.webp"
+},
+{
+"nome": "Piede di Porco",
+"tipo": "pesante",
+"danno": 2,
+"effetti": [],
+"retro": false,
+"carta": "0727.webp"
+},
+{
+"nome": "Zampa di Coniglio",
+"tipo": "equip",
+"danno": 0,
+"effetti": [
+"ritira_1_round"
+],
+"retro": false,
+"carta": "0728.webp"
+},
+{
+"nome": "Maglio",
+"tipo": "pesante",
+"danno": 2,
+"effetti": [
+"converti_tutti_attacco_danni:2"
+],
+"retro": false,
+"carta": "0729.webp"
+},
+{
+"nome": "Pendente degli Antichi",
+"tipo": "equip",
+"danno": 0,
+"effetti": [
+"dado_eludere"
+],
+"retro": false,
+"carta": "0730.webp"
+},
+{
+"nome": "Pugnale Rituale",
+"tipo": "taglio",
+"danno": 1,
+"effetti": [
+"dado_incantesimo"
+],
+"retro": false,
+"carta": "0731.webp"
+},
+{
+"nome": "Fucile a Pompa",
+"tipo": "fuoco",
+"danno": 6,
+"effetti": [
+"max_distanza:1"
+],
+"retro": false,
+"carta": "0732.webp"
+},
+{
+"nome": "Carabina",
+"tipo": "fuoco",
+"danno": 5,
+"effetti": [
+"min_distanza:1"
+],
+"retro": false,
+"carta": "0733.webp"
+},
+{
+"nome": "Bende",
+"tipo": "equip",
+"danno": 0,
+"effetti": [
+"azione:cura_danno:2",
+"consumabile"
+],
+"retro": false,
+"carta": "0734.webp"
+},
+{
+"nome": "Tubo di Piombo",
+"tipo": "pesante",
+"danno": 1,
+"effetti": [],
+"retro": false,
+"carta": "0735.webp"
+},
+{
+"nome": "2x4",
+"tipo": "pesante",
+"danno": 2,
+"effetti": [],
+"retro": false,
+"carta": "0736.webp"
+},
+{
+"nome": "Whisky",
+"tipo": "equip",
+"danno": 0,
+"effetti": [
+"azione:cura_orrore:2",
+"gira"
+],
+"retro": false,
+"carta": "0737.webp"
+},
+{
+"nome": "Dinamite",
+"tipo": "equip",
+"danno": 0,
+"effetti": [
+"azione:dinamite"
+],
+"retro": false,
+"carta": "0738.webp"
+},
+{
+"nome": "Pistola di Segnalazione",
+"tipo": "equip",
+"danno": 0,
+"effetti": [
+"azione:razzo"
+],
+"retro": false,
+"carta": "0739.webp"
+},
+{
+"nome": "Disco di Itzamna",
+"tipo": "equip",
+"danno": 0,
+"effetti": [
+"dado_mito"
+],
+"retro": false,
+"carta": "0740.webp"
+},
+{
+"nome": "Antitossina",
+"tipo": "equip",
+"danno": 0,
+"effetti": [
+"immune:avvelenato"
+],
+"retro": false,
+"carta": "0741.webp"
+},
+{
+"nome": "Diario della Spedizione",
+"tipo": "tomo",
+"danno": 0,
+"effetti": [
+"azione:indizi:2",
+"consumabile"
+],
+"retro": false,
+"carta": "0742.webp"
+},
+{
+"nome": "Cesoie",
+"tipo": "taglio",
+"danno": 3,
+"effetti": [],
+"retro": false,
+"carta": "0743.webp"
+},
+{
+"nome": "Torcia",
+"tipo": "pesante",
+"danno": 1,
+"effetti": [
+"luce"
+],
+"retro": false,
+"carta": "0744.webp"
+},
+{
+"nome": "Torcia",
+"tipo": "pesante",
+"danno": 1,
+"effetti": [
+"luce"
+],
+"retro": false,
+"carta": "0745.webp"
+},
+{
+"nome": "Zaino da Sopravvivenza",
+"tipo": "pesante",
+"danno": 2,
+"effetti": [
+"dado_esterno_round"
+],
+"retro": false,
+"carta": "0746.webp"
+},
+{
+"nome": "Coltello da Sopravvivenza",
+"tipo": "taglio",
+"danno": 2,
+"effetti": [],
+"retro": false,
+"carta": "0747.webp"
+},
+{
+"nome": "Bussola Ultraterrena",
+"tipo": "equip",
+"danno": 0,
+"effetti": [],
+"retro": false,
+"carta": "0748.webp"
+},
+{
+"nome": "Bandana Portafortuna",
+"tipo": "equip",
+"danno": 0,
+"effetti": [
+"converti_tutti_prova:osservazione"
+],
+"retro": false,
+"carta": "0749.webp"
+},
+{
+"nome": "Teschio Ingioiellato",
+"tipo": "equip",
+"danno": 0,
+"effetti": [],
+"retro": false,
+"carta": "0750.webp"
+},
+{
+"nome": "Torcia",
+"tipo": "pesante",
+"danno": 1,
+"effetti": [
+"luce"
+],
+"retro": false,
+"carta": "0751.webp"
+},
+{
+"nome": "Brando Consunto",
+"tipo": "taglio",
+"danno": 4,
+"effetti": [],
+"retro": false,
+"carta": "0752.webp"
+},
+{
+"nome": "Casco Coloniale",
+"tipo": "equip",
+"danno": 0,
+"effetti": [
+"converti_esterno:1"
+],
+"retro": false,
+"carta": "0753.webp"
+},
+{
+"nome": "Braccialetto del Serpente",
+"tipo": "equip",
+"danno": 0,
+"effetti": [],
+"retro": false,
+"carta": "0754.webp"
+},
+{
+"nome": "Fischietto Antisommossa",
+"tipo": "equip",
+"danno": 0,
+"effetti": [],
+"retro": false,
+"carta": "0755.webp"
+},
+{
+"nome": "Pugnale del Crepuscolo d'Argento",
+"tipo": "taglio",
+"danno": 1,
+"effetti": [
+"danno_extra_incantesimo:1"
+],
+"retro": false,
+"carta": "0756.webp"
+},
+{
+"nome": "Anello Portafortuna",
+"tipo": "equip",
+"danno": 0,
+"effetti": [
+"ritira_tutti_round"
+],
+"retro": false,
+"carta": "0757.webp"
+},
+{
+"nome": "Borsa",
+"tipo": "equip",
+"danno": 0,
+"effetti": [],
+"retro": false,
+"carta": "0758.webp"
+},
+{
+"nome": "Scarpe da Pista",
+"tipo": "equip",
+"danno": 0,
+"effetti": [
+"movimento_extra"
+],
+"retro": false,
+"carta": "0759.webp"
+},
+{
+"nome": "Polvere Vincolante",
+"tipo": "equip",
+"danno": 0,
+"effetti": [],
+"retro": false,
+"carta": "0760.webp"
+},
+{
+"nome": "Antidolorifici",
+"tipo": "equip",
+"danno": 0,
+"effetti": [
+"azione:cura_danno:1",
+"azione:cura_orrore:1",
+"consumabile"
+],
+"retro": false,
+"carta": "0761.webp"
+},
+{
+"nome": "Scarpe Comode",
+"tipo": "equip",
+"danno": 0,
+"effetti": [
+"dado:agilita"
+],
+"retro": false,
+"carta": "0762.webp"
+},
+{
+"nome": "Manichino Convincente",
+"tipo": "equip",
+"danno": 0,
+"effetti": [],
+"retro": false,
+"carta": "0763.webp"
+},
+{
+"nome": "Bastone Animato",
+"tipo": "taglio",
+"danno": 2,
+"effetti": [
+"converti_attacco:1"
+],
+"retro": false,
+"carta": "0764.webp"
+},
+{
+"nome": "Fiammiferi",
+"tipo": "equip",
+"danno": 0,
+"effetti": [],
+"retro": false,
+"carta": "0765.webp"
+}
+]

@@ -1,0 +1,2759 @@
+{
+"oggetti": {
+"COMMON_ITEM_DYNAMITE": {
+"nome": "COMMON_ITEM_DYNAMITE",
+"tipo": 0,
+"tratti": 8705,
+"img": "CommonItem_Dynamite"
+},
+"COMMON_ITEM_FLARE_GUN": {
+"nome": "COMMON_ITEM_FLARE_GUN",
+"tipo": 0,
+"tratti": 9280,
+"img": "CommonItem_FlareGun"
+},
+"COMMON_ITEM_POCKET_WATCH": {
+"nome": "COMMON_ITEM_POCKET_WATCH",
+"tipo": 0,
+"tratti": 75008,
+"img": "CommonItem_PocketWatch"
+},
+"COMMON_ITEM_SURVIVAL_PACK": {
+"nome": "COMMON_ITEM_SURVIVAL_PACK",
+"tipo": 0,
+"tratti": 16384,
+"img": "CommonItem_SurvivalPack"
+},
+"COMMON_ITEM_TORCH": {
+"nome": "COMMON_ITEM_TORCH",
+"tipo": 0,
+"tratti": 33923,
+"img": "CommonItem_Torch"
+},
+"UNIQUE_ITEM_CIRCUMSTANTIAL_EVIDENCE": {
+"nome": "UNIQUE_ITEM_CIRCUMSTANTIAL_EVIDENCE",
+"tipo": 2,
+"tratti": 0,
+"img": "UniqueItem_CircumstantialEvidence"
+},
+"UNIQUE_ITEM_CONCLUSIVE_EVIDENCE": {
+"nome": "UNIQUE_ITEM_CONCLUSIVE_EVIDENCE",
+"tipo": 2,
+"tratti": 0,
+"img": "UniqueItem_ConclusiveEvidence"
+},
+"UNIQUE_ITEM_INCRIMINATING_EVIDENCE": {
+"nome": "UNIQUE_ITEM_INCRIMINATING_EVIDENCE",
+"tipo": 2,
+"tratti": 0,
+"img": "UniqueItem_IncriminatingEvidence"
+},
+"UNIQUE_ITEM_MISSING_LINK": {
+"nome": "UNIQUE_ITEM_MISSING_LINK",
+"tipo": 2,
+"tratti": 0,
+"img": "UniqueItem_MissingLink"
+},
+"UNIQUE_ITEM_OLD_JOURNAL": {
+"nome": "UNIQUE_ITEM_OLD_JOURNAL",
+"tipo": 2,
+"tratti": 0,
+"img": "UniqueItem_OldJournal"
+},
+"COMMON_ITEM_45_AUTOMATIC": {
+"nome": "COMMON_ITEM_45_AUTOMATIC",
+"tipo": 0,
+"tratti": 9,
+"img": "CommonItem_45Automatics"
+},
+"COMMON_ITEM_ARCANE_MANUSCRIPT": {
+"nome": "COMMON_ITEM_ARCANE_MANUSCRIPT",
+"tipo": 0,
+"tratti": 8224,
+"img": "CommonItem_ArcaneManuscript"
+},
+"COMMON_ITEM_CARBINE_RIFLE": {
+"nome": "COMMON_ITEM_CARBINE_RIFLE",
+"tipo": 0,
+"tratti": 16905,
+"img": "CommonItem_CarbineRifle"
+},
+"COMMON_ITEM_MEAT_CLEAVER": {
+"nome": "COMMON_ITEM_MEAT_CLEAVER",
+"tipo": 0,
+"tratti": 66053,
+"img": "CommonItem_MeatCleaver"
+},
+"COMMON_ITEM_SHOTGUN": {
+"nome": "COMMON_ITEM_SHOTGUN",
+"tipo": 0,
+"tratti": 49673,
+"img": "CommonItem_Shotgun"
+},
+"SPELL_WRACK": {
+"nome": "SPELL_WRACK",
+"tipo": 1,
+"tratti": 4609,
+"img": "Spell_Wrack"
+},
+"UNIQUE_ITEM_BRASS_KEY": {
+"nome": "UNIQUE_ITEM_BRASS_KEY",
+"tipo": 2,
+"tratti": 0,
+"img": "UniqueItem_BrassKey"
+},
+"UNIQUE_ITEM_GROTESQUE_STONE": {
+"nome": "UNIQUE_ITEM_GROTESQUE_STONE",
+"tipo": 2,
+"tratti": 0,
+"img": "UniqueItem_GrotesqueStone"
+},
+"COMMON_ITEM_25_AUTOMATIC": {
+"nome": "COMMON_ITEM_25_AUTOMATIC",
+"tipo": 0,
+"tratti": 521,
+"img": "CommonItem_25_Automatic"
+},
+"COMMON_ITEM_38_REVOLVER": {
+"nome": "COMMON_ITEM_38_REVOLVER",
+"tipo": 0,
+"tratti": 8201,
+"img": "CommonItem_38Revolver"
+},
+"COMMON_ITEM_41_DERRINGER": {
+"nome": "COMMON_ITEM_41_DERRINGER",
+"tipo": 0,
+"tratti": 8201,
+"img": "CommonItem_41Derringer"
+},
+"COMMON_ITEM_ANTIVENOM": {
+"nome": "COMMON_ITEM_ANTIVENOM",
+"tipo": 0,
+"tratti": 11264,
+"img": "CommonItem_Antivenom"
+},
+"COMMON_ITEM_ASTRONOMY_GUIDEBOOK": {
+"nome": "COMMON_ITEM_ASTRONOMY_GUIDEBOOK",
+"tipo": 0,
+"tratti": 1056,
+"img": "CommonItem_AstronomyGuideback"
+},
+"COMMON_ITEM_BINDING_POWDER": {
+"nome": "COMMON_ITEM_BINDING_POWDER",
+"tipo": 0,
+"tratti": 8192,
+"img": "CommonItem_BindingPowder"
+},
+"COMMON_ITEM_BLACKJACK": {
+"nome": "COMMON_ITEM_BLACKJACK",
+"tipo": 0,
+"tratti": 132099,
+"img": "CommonItem_Blackjack"
+},
+"COMMON_ITEM_BULLETPROOF_VEST": {
+"nome": "COMMON_ITEM_BULLETPROOF_VEST",
+"tipo": 0,
+"tratti": 2576,
+"img": "CommonItem_BulletproofVest"
+},
+"COMMON_ITEM_CAPTAINS_HAT": {
+"nome": "COMMON_ITEM_CAPTAINS_HAT",
+"tipo": 0,
+"tratti": 2304,
+"img": "CommonItem_CaptainsHat"
+},
+"COMMON_ITEM_COAL_SHOVEL": {
+"nome": "COMMON_ITEM_COAL_SHOVEL",
+"tipo": 0,
+"tratti": 16450,
+"img": "CommonItem_CoalShovel"
+},
+"COMMON_ITEM_CONVINCING_DUMMY": {
+"nome": "COMMON_ITEM_CONVINCING_DUMMY",
+"tipo": 0,
+"tratti": 16384,
+"img": "CommonItem_ConvincingDummy"
+},
+"COMMON_ITEM_DISC_OF_ITZAMNA": {
+"nome": "COMMON_ITEM_DISC_OF_ITZAMNA",
+"tipo": 0,
+"tratti": 11008,
+"img": "CommonItem_AncientTalisman"
+},
+"COMMON_ITEM_DIVERS_HELM": {
+"nome": "COMMON_ITEM_DIVERS_HELM",
+"tipo": 0,
+"tratti": 19456,
+"img": "CommonItem_DiversHelm"
+},
+"COMMON_ITEM_DIVERS_JOURNAL": {
+"nome": "COMMON_ITEM_DIVERS_JOURNAL",
+"tipo": 0,
+"tratti": 1056,
+"img": "CommonItem_DiversJournal"
+},
+"COMMON_ITEM_ENCHANTED_BLADE": {
+"nome": "COMMON_ITEM_ENCHANTED_BLADE",
+"tipo": 0,
+"tratti": 16901,
+"img": "CommonItem_EnchantedBlade"
+},
+"COMMON_ITEM_ENHANCING_SERUM": {
+"nome": "COMMON_ITEM_ENHANCING_SERUM",
+"tipo": 0,
+"tratti": 10240,
+"img": "CommonItem_EnhancingSerum"
+},
+"COMMON_ITEM_EXPEDITION_LOG": {
+"nome": "COMMON_ITEM_EXPEDITION_LOG",
+"tipo": 0,
+"tratti": 32,
+"img": "CommonItem_ExpeditionLog"
+},
+"COMMON_ITEM_FINE_CLOTHES": {
+"nome": "COMMON_ITEM_FINE_CLOTHES",
+"tipo": 0,
+"tratti": 67584,
+"img": "CommonItem_FineClothes"
+},
+"COMMON_ITEM_FLASK": {
+"nome": "COMMON_ITEM_FLASK",
+"tipo": 0,
+"tratti": 206848,
+"img": "CommonItem_Flask"
+},
+"COMMON_ITEM_GAMBLERS_DICE": {
+"nome": "COMMON_ITEM_GAMBLERS_DICE",
+"tipo": 0,
+"tratti": 141568,
+"img": "CommonItem_GamblersDice"
+},
+"COMMON_ITEM_GATE_BOX": {
+"nome": "COMMON_ITEM_GATE_BOX",
+"tipo": 0,
+"tratti": 10240,
+"img": "CommonItem_GateBox"
+},
+"COMMON_ITEM_GATLING_GUN": {
+"nome": "COMMON_ITEM_GATLING_GUN",
+"tipo": 0,
+"tratti": 16905,
+"img": "CommonItem_GatlingGun"
+},
+"COMMON_ITEM_HARPOON": {
+"nome": "COMMON_ITEM_HARPOON",
+"tipo": 0,
+"tratti": 16901,
+"img": "CommonItem_Harpoon"
+},
+"COMMON_ITEM_HEDGE_SHEARS": {
+"nome": "COMMON_ITEM_HEDGE_SHEARS",
+"tipo": 0,
+"tratti": 32837,
+"img": "CommonItem_HedgeShears"
+},
+"COMMON_ITEM_HOLY_CROSS": {
+"nome": "COMMON_ITEM_HOLY_CROSS",
+"tipo": 0,
+"tratti": 10496,
+"img": "CommonItem_Crucifix"
+},
+"COMMON_ITEM_JEWELED_SKULL": {
+"nome": "COMMON_ITEM_JEWELED_SKULL",
+"tipo": 0,
+"tratti": 2048,
+"img": "CommonItem_JeweledSkull"
+},
+"COMMON_ITEM_KNIFE": {
+"nome": "COMMON_ITEM_KNIFE",
+"tipo": 0,
+"tratti": 9221,
+"img": "CommonItem_Knife"
+},
+"COMMON_ITEM_LIFE_PRESERVER": {
+"nome": "COMMON_ITEM_LIFE_PRESERVER",
+"tipo": 0,
+"tratti": 32771,
+"img": "CommonItem_LifePreserver"
+},
+"COMMON_ITEM_LUCKY_BANDANA": {
+"nome": "COMMON_ITEM_LUCKY_BANDANA",
+"tipo": 0,
+"tratti": 11264,
+"img": "CommonItem_LuckyBandana"
+},
+"COMMON_ITEM_LUCKY_RABBITS_FOOT": {
+"nome": "COMMON_ITEM_LUCKY_RABBITS_FOOT",
+"tipo": 0,
+"tratti": 9472,
+"img": "CommonItem_LuckyRabbitsFoot"
+},
+"COMMON_ITEM_LUCKY_RING": {
+"nome": "COMMON_ITEM_LUCKY_RING",
+"tipo": 0,
+"tratti": 8960,
+"img": "CommonItem_LuckyRing"
+},
+"COMMON_ITEM_MAP_OF_THE_LEY_LINES": {
+"nome": "COMMON_ITEM_MAP_OF_THE_LEY_LINES",
+"tipo": 0,
+"tratti": 10272,
+"img": "CommonItem_MapoftheLeyLines"
+},
+"COMMON_ITEM_MATCHES": {
+"nome": "COMMON_ITEM_MATCHES",
+"tipo": 0,
+"tratti": 3072,
+"img": "CommonItem_Matches"
+},
+"COMMON_ITEM_MEDICAL_TEXTBOOK": {
+"nome": "COMMON_ITEM_MEDICAL_TEXTBOOK",
+"tipo": 0,
+"tratti": 48,
+"img": "CommonItem_MedicalTextbook"
+},
+"COMMON_ITEM_MENTAL_STIMULANT": {
+"nome": "COMMON_ITEM_MENTAL_STIMULANT",
+"tipo": 0,
+"tratti": 141312,
+"img": "CommonItem_MentalStimulant"
+},
+"COMMON_ITEM_MOON_POTION": {
+"nome": "COMMON_ITEM_MOON_POTION",
+"tipo": 0,
+"tratti": 10240,
+"img": "CommonItem_MoonPotion"
+},
+"COMMON_ITEM_MUTATION_JUICE": {
+"nome": "COMMON_ITEM_MUTATION_JUICE",
+"tipo": 0,
+"tratti": 10240,
+"img": "CommonItem_MutationJuice"
+},
+"COMMON_ITEM_MYSTIC_SEXTON": {
+"nome": "COMMON_ITEM_MYSTIC_SEXTON",
+"tipo": 0,
+"tratti": 2048,
+"img": "CommonItem_MysticSextant"
+},
+"COMMON_ITEM_OCULAR_EXTRACT": {
+"nome": "COMMON_ITEM_OCULAR_EXTRACT",
+"tipo": 0,
+"tratti": 141312,
+"img": "CommonItem_OcularExtract"
+},
+"COMMON_ITEM_OTHERWORLDLY_COMPASS": {
+"nome": "COMMON_ITEM_OTHERWORLDLY_COMPASS",
+"tipo": 0,
+"tratti": 11008,
+"img": "CommonItem_OtherworldlyCompass"
+},
+"COMMON_ITEM_PAINKILLERS": {
+"nome": "COMMON_ITEM_PAINKILLERS",
+"tipo": 0,
+"tratti": 73744,
+"img": "CommonItem_Aspirin"
+},
+"COMMON_ITEM_PITH_HELMET": {
+"nome": "COMMON_ITEM_PITH_HELMET",
+"tipo": 0,
+"tratti": 2048,
+"img": "CommonItem_PithHelmet"
+},
+"COMMON_ITEM_RAZOR": {
+"nome": "COMMON_ITEM_RAZOR",
+"tipo": 0,
+"tratti": 66565,
+"img": "CommonItem_Razor"
+},
+"COMMON_ITEM_RIOT_WHISTLE": {
+"nome": "COMMON_ITEM_RIOT_WHISTLE",
+"tipo": 0,
+"tratti": 8448,
+"img": "CommonItem_RiotWhistle"
+},
+"COMMON_ITEM_SCALPEL": {
+"nome": "COMMON_ITEM_SCALPEL",
+"tipo": 0,
+"tratti": 9221,
+"img": "CommonItem_Scalpel"
+},
+"COMMON_ITEM_SCRIBES_JOURNAL": {
+"nome": "COMMON_ITEM_SCRIBES_JOURNAL",
+"tipo": 0,
+"tratti": 8224,
+"img": "CommonItem_ScribesJournal"
+},
+"COMMON_ITEM_SENSIBLE_SHOES": {
+"nome": "COMMON_ITEM_SENSIBLE_SHOES",
+"tipo": 0,
+"tratti": 68608,
+"img": "CommonItem_SensibleShoes"
+},
+"COMMON_ITEM_SERPENT_BRACELET": {
+"nome": "COMMON_ITEM_SERPENT_BRACELET",
+"tipo": 0,
+"tratti": 8448,
+"img": "CommonItem_SerpentBracelet"
+},
+"COMMON_ITEM_SILVER_TWILIGHT_DAGGER": {
+"nome": "COMMON_ITEM_SILVER_TWILIGHT_DAGGER",
+"tipo": 0,
+"tratti": 8197,
+"img": "CommonItem_SilverTwilightDagger"
+},
+"COMMON_ITEM_SNUBNOSE_REVOLVER": {
+"nome": "COMMON_ITEM_SNUBNOSE_REVOLVER",
+"tipo": 0,
+"tratti": 9225,
+"img": "CommonItem_SnubnoseRevolver"
+},
+"COMMON_ITEM_STURDY_LUGGAGE": {
+"nome": "COMMON_ITEM_STURDY_LUGGAGE",
+"tipo": 0,
+"tratti": 16386,
+"img": "CommonItem_SturdyLuggage"
+},
+"COMMON_ITEM_SURVIVAL_KNIFE": {
+"nome": "COMMON_ITEM_SURVIVAL_KNIFE",
+"tipo": 0,
+"tratti": 32773,
+"img": "CommonItem_SurvivalKnife"
+},
+"COMMON_ITEM_SWORD_CANE": {
+"nome": "COMMON_ITEM_SWORD_CANE",
+"tipo": 0,
+"tratti": 82439,
+"img": "CommonItem_SwordCane"
+},
+"COMMON_ITEM_THERMOS": {
+"nome": "COMMON_ITEM_THERMOS",
+"tipo": 0,
+"tratti": 66576,
+"img": "CommonItem_Thermos"
+},
+"COMMON_ITEM_TIMEWORN_BRAND": {
+"nome": "COMMON_ITEM_TIMEWORN_BRAND",
+"tipo": 0,
+"tratti": 16900,
+"img": "CommonItem_TimeswornBrand"
+},
+"COMMON_ITEM_TOME_OF_HORRORS": {
+"nome": "COMMON_ITEM_TOME_OF_HORRORS",
+"tipo": 0,
+"tratti": 8224,
+"img": "CommonItem_TomeofHorrors"
+},
+"COMMON_ITEM_TOME_OF_SECRETS": {
+"nome": "COMMON_ITEM_TOME_OF_SECRETS",
+"tipo": 0,
+"tratti": 8224,
+"img": "CommonItem_TomeofSecrets"
+},
+"COMMON_ITEM_TOTE_BAG": {
+"nome": "COMMON_ITEM_TOTE_BAG",
+"tipo": 0,
+"tratti": 67584,
+"img": "CommonItem_ToteBag"
+},
+"COMMON_ITEM_TRACK_SHOES": {
+"nome": "COMMON_ITEM_TRACK_SHOES",
+"tipo": 0,
+"tratti": 2560,
+"img": "CommonItem_TrackShoes"
+},
+"SPELL_ARCANE_INSIGHT": {
+"nome": "SPELL_ARCANE_INSIGHT",
+"tipo": 1,
+"tratti": 2560,
+"img": "Spell_ArcaneInsight"
+},
+"SPELL_AZURE_FLAME": {
+"nome": "SPELL_AZURE_FLAME",
+"tipo": 1,
+"tratti": 5249,
+"img": "Spell_AzureFlame"
+},
+"SPELL_BANISHMENT": {
+"nome": "SPELL_BANISHMENT",
+"tipo": 1,
+"tratti": 512,
+"img": "Spell_Banishing"
+},
+"SPELL_BINDING": {
+"nome": "SPELL_BINDING",
+"tipo": 1,
+"tratti": 512,
+"img": "Spell_Binding"
+},
+"SPELL_CALL_THE_STORM": {
+"nome": "SPELL_CALL_THE_STORM",
+"tipo": 1,
+"tratti": 4608,
+"img": "Spell_CalltheStorm"
+},
+"SPELL_FORCED_LEARNING": {
+"nome": "SPELL_FORCED_LEARNING",
+"tipo": 1,
+"tratti": 2560,
+"img": "Spell_ForcedLearning"
+},
+"SPELL_IMPLANT_SUGGESTION": {
+"nome": "SPELL_IMPLANT_SUGGESTION",
+"tipo": 1,
+"tratti": 2048,
+"img": "Spell_ImplantSuggestion"
+},
+"SPELL_MISTS_OF_RLYEH": {
+"nome": "SPELL_MISTS_OF_RLYEH",
+"tipo": 1,
+"tratti": 2048,
+"img": "Spell_MistsofRlyeh"
+},
+"SPELL_PLUMBING_THE_VOID": {
+"nome": "SPELL_PLUMBING_THE_VOID",
+"tipo": 1,
+"tratti": 2560,
+"img": "Spell_PlumbingtheVoid"
+},
+"SPELL_POISON_MIST": {
+"nome": "SPELL_POISON_MIST",
+"tipo": 1,
+"tratti": 4097,
+"img": "Spell_PoisonMist"
+},
+"SPELL_SPECTRAL_RAZOR": {
+"nome": "SPELL_SPECTRAL_RAZOR",
+"tipo": 1,
+"tratti": 5120,
+"img": "Spell_SpectralRazor"
+},
+"SPELL_STORM_OF_SPIRITS": {
+"nome": "SPELL_STORM_OF_SPIRITS",
+"tipo": 1,
+"tratti": 4608,
+"img": "Spell_StormofSpirits"
+},
+"SPELL_SUMMONING": {
+"nome": "SPELL_SUMMONING",
+"tipo": 1,
+"tratti": 0,
+"img": "Spell_Summoning"
+},
+"UNIQUE_ITEM_BECKY": {
+"nome": "UNIQUE_ITEM_BECKY",
+"tipo": 2,
+"tratti": 0,
+"img": "UniqueItem_Becky"
+},
+"UNIQUE_ITEM_BONE_PIPES": {
+"nome": "UNIQUE_ITEM_BONE_PIPES",
+"tipo": 2,
+"tratti": 0,
+"img": "UniqueItem_BonePipes"
+},
+"UNIQUE_ITEM_CITRINE_SNAKE": {
+"nome": "UNIQUE_ITEM_CITRINE_SNAKE",
+"tipo": 2,
+"tratti": 0,
+"img": "UniqueItem_CitrineSnake"
+},
+"UNIQUE_ITEM_CULTISTS_JOURNAL": {
+"nome": "UNIQUE_ITEM_CULTISTS_JOURNAL",
+"tipo": 2,
+"tratti": 8224,
+"img": "UniqueItem_CultistsJournal"
+},
+"UNIQUE_ITEM_CULT_SIGIL": {
+"nome": "UNIQUE_ITEM_CULT_SIGIL",
+"tipo": 2,
+"tratti": 0,
+"img": "UniqueItem_CultSigil"
+},
+"UNIQUE_ITEM_DE_VERMIS_MYSTERIIS": {
+"nome": "UNIQUE_ITEM_DE_VERMIS_MYSTERIIS",
+"tipo": 2,
+"tratti": 0,
+"img": "UniqueItem_DeVermisMysteris"
+},
+"UNIQUE_ITEM_DUKE_THE_DOG": {
+"nome": "UNIQUE_ITEM_DUKE_THE_DOG",
+"tipo": 2,
+"tratti": 0,
+"img": "UniqueItem_DukeTheDog"
+},
+"UNIQUE_ITEM_ELIXIR": {
+"nome": "UNIQUE_ITEM_ELIXIR",
+"tipo": 2,
+"tratti": 0,
+"img": "UniqueItem_Elixir"
+},
+"UNIQUE_ITEM_FISHING_NET": {
+"nome": "UNIQUE_ITEM_FISHING_NET",
+"tipo": 2,
+"tratti": 0,
+"img": "UniqueItem_FishingNet"
+},
+"UNIQUE_ITEM_FLUX_STABILIZER": {
+"nome": "UNIQUE_ITEM_FLUX_STABILIZER",
+"tipo": 2,
+"tratti": 0,
+"img": "UniqueItem_FluxStabilizer"
+},
+"UNIQUE_ITEM_FUEL": {
+"nome": "UNIQUE_ITEM_FUEL",
+"tipo": 2,
+"tratti": 0,
+"img": "UniqueItem_Fuel"
+},
+"UNIQUE_ITEM_GOLDEN_TRUMPET": {
+"nome": "UNIQUE_ITEM_GOLDEN_TRUMPET",
+"tipo": 2,
+"tratti": 0,
+"img": "UniqueItem_GoldenTrumpet"
+},
+"UNIQUE_ITEM_JADE_CROCODILE": {
+"nome": "UNIQUE_ITEM_JADE_CROCODILE",
+"tipo": 2,
+"tratti": 0,
+"img": "UniqueItem_JadeCrocodile"
+},
+"UNIQUE_ITEM_LEDGER": {
+"nome": "UNIQUE_ITEM_LEDGER",
+"tipo": 2,
+"tratti": 0,
+"img": "UniqueItem_Ledger"
+},
+"UNIQUE_ITEM_MEMBERSHIP_RING": {
+"nome": "UNIQUE_ITEM_MEMBERSHIP_RING",
+"tipo": 2,
+"tratti": 0,
+"img": "UniqueItem_MembershipRing"
+},
+"UNIQUE_ITEM_MYSTERIOUS_IDOL": {
+"nome": "UNIQUE_ITEM_MYSTERIOUS_IDOL",
+"tipo": 2,
+"tratti": 0,
+"img": "UniqueItem_MysteriousIdol"
+},
+"UNIQUE_ITEM_OBSIDIAN_JAGUAR": {
+"nome": "UNIQUE_ITEM_OBSIDIAN_JAGUAR",
+"tipo": 2,
+"tratti": 0,
+"img": "UniqueItem_ObsidianJaguar"
+},
+"UNIQUE_ITEM_OLD_MAP": {
+"nome": "UNIQUE_ITEM_OLD_MAP",
+"tipo": 2,
+"tratti": 0,
+"img": "UniqueItem_OldMap"
+},
+"UNIQUE_ITEM_RITUAL_COMPONENTS": {
+"nome": "UNIQUE_ITEM_RITUAL_COMPONENTS",
+"tipo": 2,
+"tratti": 0,
+"img": "UniqueItem_RitualComponents"
+},
+"UNIQUE_ITEM_SATCHEL_OF_THE_VOID": {
+"nome": "UNIQUE_ITEM_SATCHEL_OF_THE_VOID",
+"tipo": 2,
+"tratti": 0,
+"img": "UniqueItem_SatcheloftheVoid"
+},
+"UNIQUE_ITEM_STAR_CALENDAR": {
+"nome": "UNIQUE_ITEM_STAR_CALENDAR",
+"tipo": 2,
+"tratti": 0,
+"img": "UniqueItem_StarCalendar"
+},
+"UNIQUE_ITEM_STONE_CHEST": {
+"nome": "UNIQUE_ITEM_STONE_CHEST",
+"tipo": 2,
+"tratti": 0,
+"img": "UniqueItem_StoneChest"
+},
+"UNIQUE_ITEM_STRANGE_TABLET": {
+"nome": "UNIQUE_ITEM_STRANGE_TABLET",
+"tipo": 2,
+"tratti": 0,
+"img": "UniqueItem_StrangeTablet"
+},
+"UNIQUE_ITEM_TICKET": {
+"nome": "UNIQUE_ITEM_TICKET",
+"tipo": 2,
+"tratti": 0,
+"img": "UniqueItem_Ticket"
+},
+"UNIQUE_ITEM_TURQUOISE_EAGLE": {
+"nome": "UNIQUE_ITEM_TURQUOISE_EAGLE",
+"tipo": 2,
+"tratti": 0,
+"img": "UniqueItem_TurquoiseEagle"
+},
+"UNIQUE_ITEM_TWILIGHT_DIADEM": {
+"nome": "UNIQUE_ITEM_TWILIGHT_DIADEM",
+"tipo": 2,
+"tratti": 0,
+"img": "UniqueItem_TwilightDiadem"
+},
+"COMMON_ITEM_FIRE_EXTINGUISHER": {
+"nome": "COMMON_ITEM_FIRE_EXTINGUISHER",
+"tipo": 0,
+"tratti": 18435,
+"img": "CommonItem_FireExtinguisher"
+},
+"COMMON_ITEM_RITUAL_DAGGER": {
+"nome": "COMMON_ITEM_RITUAL_DAGGER",
+"tipo": 0,
+"tratti": 8197,
+"img": "CommonItem_RitualDagger"
+},
+"COMMON_ITEM_TOMMY_GUN": {
+"nome": "COMMON_ITEM_TOMMY_GUN",
+"tipo": 0,
+"tratti": 147977,
+"img": "CommonItem_TommyGun"
+},
+"UNIQUE_ITEM_OLD_KEYS": {
+"nome": "UNIQUE_ITEM_OLD_KEYS",
+"tipo": 2,
+"tratti": 0,
+"img": "UniqueItem_OldKeys"
+},
+"UNIQUE_ITEM_PUZZLE_BOX": {
+"nome": "UNIQUE_ITEM_PUZZLE_BOX",
+"tipo": 2,
+"tratti": 0,
+"img": "UniqueItem_PuzzleBox"
+},
+"UNIQUE_ITEM_SILVER_KEY": {
+"nome": "UNIQUE_ITEM_SILVER_KEY",
+"tipo": 2,
+"tratti": 0,
+"img": "UniqueItem_SilverKey"
+},
+"COMMON_ITEM_SLEDGEHAMMER": {
+"nome": "COMMON_ITEM_SLEDGEHAMMER",
+"tipo": 0,
+"tratti": 16963,
+"img": "CommonItem_Sledgehammer"
+},
+"UNIQUE_ITEM_FORENSIC_EVIDENCE": {
+"nome": "UNIQUE_ITEM_FORENSIC_EVIDENCE",
+"tipo": 2,
+"tratti": 0,
+"img": "UniqueItem_ForensicEvidence"
+},
+"UNIQUE_ITEM_PHOTOGRAPHIC_EVIDENCE": {
+"nome": "UNIQUE_ITEM_PHOTOGRAPHIC_EVIDENCE",
+"tipo": 2,
+"tratti": 0,
+"img": "UniqueItem_PhotographicEvidence"
+},
+"COMMON_ITEM_PICKAXE": {
+"nome": "COMMON_ITEM_PICKAXE",
+"tipo": 0,
+"tratti": 49731,
+"img": "CommonItem_Pickaxe"
+},
+"UNIQUE_ITEM_GOLD_KEY": {
+"nome": "UNIQUE_ITEM_GOLD_KEY",
+"tipo": 2,
+"tratti": 0,
+"img": "UniqueItem_GoldKey"
+},
+"UNIQUE_ITEM_ROPE": {
+"nome": "UNIQUE_ITEM_ROPE",
+"tipo": 2,
+"tratti": 0,
+"img": "UniqueItem_Rope"
+},
+"COMMON_ITEM_2x4": {
+"nome": "COMMON_ITEM_2x4",
+"tipo": 0,
+"tratti": 116739,
+"img": "CommonItem_2x4"
+},
+"COMMON_ITEM_AXE": {
+"nome": "COMMON_ITEM_AXE",
+"tipo": 0,
+"tratti": 49731,
+"img": "CommonItem_Axe"
+},
+"COMMON_ITEM_KEROSENE_LANTERN": {
+"nome": "COMMON_ITEM_KEROSENE_LANTERN",
+"tipo": 0,
+"tratti": 32960,
+"img": "CommonItem_KeroseneLantern"
+},
+"COMMON_ITEM_SHOVEL": {
+"nome": "COMMON_ITEM_SHOVEL",
+"tipo": 0,
+"tratti": 50243,
+"img": "CommonItem_Shovel"
+},
+"SPELL_FEED_THE_MIND": {
+"nome": "SPELL_FEED_THE_MIND",
+"tipo": 1,
+"tratti": 2560,
+"img": "Spell_FeedTheMind"
+},
+"UNIQUE_ITEM_HANDCUFFS": {
+"nome": "UNIQUE_ITEM_HANDCUFFS",
+"tipo": 2,
+"tratti": 0,
+"img": "UniqueItem_Handcuffs"
+},
+"SPELL_FLESH_WARD": {
+"nome": "SPELL_FLESH_WARD",
+"tipo": 1,
+"tratti": 16,
+"img": "Spell_FleshWard"
+},
+"COMMON_ITEM_BULLSEYE_LANTERN": {
+"nome": "COMMON_ITEM_BULLSEYE_LANTERN",
+"tipo": 0,
+"tratti": 32960,
+"img": "CommonItem_BullseyeLantern"
+},
+"COMMON_ITEM_ELDER_WARD": {
+"nome": "COMMON_ITEM_ELDER_WARD",
+"tipo": 0,
+"tratti": 11008,
+"img": "CommonItem_ElderWard"
+},
+"COMMON_ITEM_WHISKEY": {
+"nome": "COMMON_ITEM_WHISKEY",
+"tipo": 0,
+"tratti": 131088,
+"img": "CommonItem_Whiskey"
+},
+"COMMON_ITEM_MACHETE": {
+"nome": "COMMON_ITEM_MACHETE",
+"tipo": 0,
+"tratti": 32837,
+"img": "CommonItem_Machete"
+},
+"COMMON_ITEM_LUCKY_CIGARETTE_CASE": {
+"nome": "COMMON_ITEM_LUCKY_CIGARETTE_CASE",
+"tipo": 0,
+"tratti": 205568,
+"img": "CommonItem_LuckyCigaretteCase"
+},
+"COMMON_ITEM_CROWBAR": {
+"nome": "COMMON_ITEM_CROWBAR",
+"tipo": 0,
+"tratti": 67,
+"img": "CommonItem_Crowbar"
+},
+"COMMON_ITEM_ELDER_SIGN_PENDANT": {
+"nome": "COMMON_ITEM_ELDER_SIGN_PENDANT",
+"tipo": 0,
+"tratti": 10496,
+"img": "CommonItem_ElderSignPendant"
+},
+"UNIQUE_ITEM_OIL_LAMP": {
+"nome": "UNIQUE_ITEM_OIL_LAMP",
+"tipo": 2,
+"tratti": 0,
+"img": "UniqueItem_OilLamp"
+},
+"COMMON_ITEM_SEDATIVES": {
+"nome": "COMMON_ITEM_SEDATIVES",
+"tipo": 0,
+"tratti": 139792,
+"img": "CommonItem_Sedative"
+},
+"COMMON_ITEM_BANDAGES": {
+"nome": "COMMON_ITEM_BANDAGES",
+"tipo": 0,
+"tratti": 73744,
+"img": "CommonItem_Bandages"
+},
+"COMMON_ITEM_CANDLES": {
+"nome": "COMMON_ITEM_CANDLES",
+"tipo": 0,
+"tratti": 73856,
+"img": "CommonItem_Candles"
+}
+},
+"mostri": {
+"MONSTER_ANCIENT_BASILISK": {
+"nome": "MONSTER_ANCIENT_BASILISK",
+"tipo": "Beast",
+"robustezza": 20,
+"tratti": 17303554,
+"img": "Monster_Ancient_Basilisk"
+},
+"MONSTER_FEATHERED_SERPENT": {
+"nome": "MONSTER_FEATHERED_SERPENT",
+"tipo": "Beast",
+"robustezza": 10,
+"tratti": 792586,
+"img": "Monster_Feathered_Serpent"
+},
+"UNIQUE_MONSTER_ITD_ANCIENT_BASILISK": {
+"nome": "MONSTER_ITD_ANCIENT_BASILISK",
+"tipo": "Beast",
+"robustezza": 0,
+"tratti": 4194304,
+"img": "Monster_Ancient_Basilisk"
+},
+"MONSTER_BYAKHEE": {
+"nome": "MONSTER_BYAKHEE",
+"tipo": "Beast",
+"robustezza": 8,
+"tratti": 9705474,
+"img": "Monster_Byakhee"
+},
+"MONSTER_CHILD_OF_THE_GOAT": {
+"nome": "MONSTER_CHILD_OF_THE_GOAT",
+"tipo": "Humanoid",
+"robustezza": 6,
+"tratti": 8389697,
+"img": "Monster_Child_Of_The_Goat"
+},
+"MONSTER_CRAWLING_ONE": {
+"nome": "MONSTER_CRAWLING_ONE",
+"tipo": "Beast",
+"robustezza": 15,
+"tratti": 131090,
+"img": "Monster_Crawling_One"
+},
+"MONSTER_CTHONIAN": {
+"nome": "MONSTER_CTHONIAN",
+"tipo": "Beast",
+"robustezza": 24,
+"tratti": 147490,
+"img": "Monster_Cthonian"
+},
+"MONSTER_CULTIST": {
+"nome": "MONSTER_CULTIST",
+"tipo": "Humanoid",
+"robustezza": 6,
+"tratti": 8389825,
+"img": "Monster_Cultist"
+},
+"MONSTER_DARK_DRUID": {
+"nome": "MONSTER_DARK_DRUID",
+"tipo": "Humanoid",
+"robustezza": 6,
+"tratti": 8389825,
+"img": "Monster_Dark_Druid"
+},
+"MONSTER_DARK_YOUNG": {
+"nome": "MONSTER_DARK_YOUNG",
+"tipo": "Beast",
+"robustezza": 20,
+"tratti": 19005442,
+"img": "Monster_Dark_Young"
+},
+"MONSTER_DEEP_ONE": {
+"nome": "MONSTER_DEEP_ONE",
+"tipo": "Humanoid",
+"robustezza": 8,
+"tratti": 9970689,
+"img": "Monster_Deep_One"
+},
+"MONSTER_DEEP_ONE_HYBRID": {
+"nome": "MONSTER_DEEP_ONE_HYBRID",
+"tipo": "Humanoid",
+"robustezza": 6,
+"tratti": 8389697,
+"img": "Monster_Deep_One_Hybrid"
+},
+"MONSTER_GHOST": {
+"nome": "MONSTER_GHOST",
+"tipo": "Spirit",
+"robustezza": 6,
+"tratti": 8390148,
+"img": "Monster_Ghost"
+},
+"MONSTER_GOAT_SPAWN": {
+"nome": "MONSTER_GOAT_SPAWN",
+"tipo": "Humanoid",
+"robustezza": 8,
+"tratti": 9961473,
+"img": "Monster_Goat_Spawn"
+},
+"MONSTER_HIRED_GUN": {
+"nome": "MONSTER_HIRED_GUN",
+"tipo": "Humanoid",
+"robustezza": 6,
+"tratti": 8388672,
+"img": "Monster_Hired_Gun"
+},
+"MONSTER_HOUND_OF_TINDALOS": {
+"nome": "MONSTER_HOUND_OF_TINDALOS",
+"tipo": "Beast",
+"robustezza": 10,
+"tratti": 1641490,
+"img": "Monster_Hound_Of_Tindalos"
+},
+"MONSTER_HUNTING_HORROR": {
+"nome": "MONSTER_HUNTING_HORROR",
+"tipo": "Beast",
+"robustezza": 12,
+"tratti": 1842194,
+"img": "Monster_Hunting_Horror"
+},
+"MONSTER_LLOIGOR": {
+"nome": "MONSTER_LLOIGOR",
+"tipo": "Beast",
+"robustezza": 24,
+"tratti": 1589282,
+"img": "Monster_Lloiger"
+},
+"MONSTER_MANIAC": {
+"nome": "MONSTER_MANIAC",
+"tipo": "Humanoid",
+"robustezza": 6,
+"tratti": 8389697,
+"img": "Monster_Maniac"
+},
+"MONSTER_MI_GO": {
+"nome": "MONSTER_MI_GO",
+"tipo": "Beast",
+"robustezza": 12,
+"tratti": 9704450,
+"img": "Monster_Mi_Go"
+},
+"MONSTER_NIGHTGAUNT": {
+"nome": "MONSTER_NIGHTGAUNT",
+"tipo": "Beast",
+"robustezza": 10,
+"tratti": 10228738,
+"img": "Monster_Nightgaunt"
+},
+"MONSTER_RIOT": {
+"nome": "MONSTER_RIOT",
+"tipo": "Humanoid",
+"robustezza": 18,
+"tratti": 16777281,
+"img": "Monster_Riot"
+},
+"MONSTER_SHOGGOTH": {
+"nome": "MONSTER_SHOGGOTH",
+"tipo": "Beast",
+"robustezza": 18,
+"tratti": 19005442,
+"img": "Monster_Shoggoth"
+},
+"MONSTER_SKELETON": {
+"nome": "MONSTER_SKELETON",
+"tipo": "Fleshless",
+"robustezza": 8,
+"tratti": 41968129,
+"img": "Monster_Skeleton"
+},
+"MONSTER_STAR_SPAWN": {
+"nome": "MONSTER_STAR_SPAWN",
+"tipo": "Beast",
+"robustezza": 24,
+"tratti": 1455138,
+"img": "Monster_Star_Spawn"
+},
+"MONSTER_STAR_VAMPIRE": {
+"nome": "MONSTER_STAR_VAMPIRE",
+"tipo": "Beast",
+"robustezza": 12,
+"tratti": 198674,
+"img": "Monster_Star_Vampire"
+},
+"MONSTER_WITCH": {
+"nome": "MONSTER_WITCH",
+"tipo": "Humanoid",
+"robustezza": 6,
+"tratti": 8389825,
+"img": "Monster_Witch"
+},
+"MONSTER_ZOMBIE": {
+"nome": "MONSTER_ZOMBIE",
+"tipo": "Humanoid",
+"robustezza": 8,
+"tratti": 8389121,
+"img": "Monster_Zombie"
+},
+"UNIQUE_MONSTER_MABEL": {
+"nome": "UNIQUE_MONSTER_MABEL",
+"tipo": "Spirit",
+"robustezza": 12,
+"tratti": 4194304,
+"img": "Monster_Ghost"
+},
+"UNIQUE_MONSTER_THE_CREATURE": {
+"nome": "UNIQUE_MONSTER_THE_CREATURE",
+"tipo": "Beast",
+"robustezza": 16,
+"tratti": 4194304,
+"img": "Monster_Star_Spawn"
+},
+"MONSTER_DIMENSIONAL_SHAMBLER": {
+"nome": "MONSTER_DIMENSIONAL_SHAMBLER",
+"tipo": "Humanoid",
+"robustezza": 8,
+"tratti": 8457217,
+"img": "Monster_Dimensional_Shambler"
+},
+"MONSTER_FORMLESS_SPAWN": {
+"nome": "MONSTER_FORMLESS_SPAWN",
+"tipo": "Beast",
+"robustezza": 16,
+"tratti": 16777216,
+"img": "Monster_Formless_Spawn"
+},
+"MONSTER_HUNTING_DEEP_ONE": {
+"nome": "MONSTER_HUNTING_DEEP_ONE",
+"tipo": "Beast",
+"robustezza": 10,
+"tratti": 8922114,
+"img": "Monster_Hunting_Deep_One"
+},
+"MONSTER_SERPENT_PERSON": {
+"nome": "MONSTER_SERPENT_PERSON",
+"tipo": "Snake_Person",
+"robustezza": 8,
+"tratti": 8913923,
+"img": "Monster_SerpentPerson"
+},
+"MONSTER_TEMPLE_GUARDIAN": {
+"nome": "MONSTER_TEMPLE_GUARDIAN",
+"tipo": "Fleshless",
+"robustezza": 14,
+"tratti": 33554448,
+"img": "Monster_Temple_Guard"
+},
+"MONSTER_THRALL": {
+"nome": "MONSTER_THRALL",
+"tipo": "Humanoid",
+"robustezza": 6,
+"tratti": 8389697,
+"img": "Monster_Thrall"
+},
+"MONSTER_WARLOCK": {
+"nome": "MONSTER_WARLOCK",
+"tipo": "Humanoid",
+"robustezza": 6,
+"tratti": 8389825,
+"img": "Monster_Warlock"
+},
+"MONSTER_WRAITH": {
+"nome": "MONSTER_WRAITH",
+"tipo": "Spirit",
+"robustezza": 6,
+"tratti": 8390149,
+"img": "Monster_Wraith"
+},
+"UNIQUE_MONSTER_BEAST": {
+"nome": "UNIQUE_MONSTER_DUNWICH_HORROR",
+"tipo": "Dunwich Horror",
+"robustezza": 24,
+"tratti": 4194304,
+"img": "Monster_Star_Spawn"
+},
+"UNIQUE_MONSTER_CHILD_OF_DAGON": {
+"nome": "UNIQUE_MONSTER_CHILD_OF_DAGON",
+"tipo": "Humanoid",
+"robustezza": 12,
+"tratti": 4194304,
+"img": "Monster_Child_Of_Dagon"
+},
+"UNIQUE_MONSTER_CULT_LEADER": {
+"nome": "UNIQUE_MONSTER_CULT_LEADER",
+"tipo": "Humanoid",
+"robustezza": 12,
+"tratti": 4194304,
+"img": "Monster_Cult_Leader"
+},
+"UNIQUE_MONSTER_DUNWICH_HORROR": {
+"nome": "UNIQUE_MONSTER_DUNWICH_HORROR",
+"tipo": "Dunwich Horror",
+"robustezza": 24,
+"tratti": 4194304,
+"img": "Monster_Dunwich_Horror"
+},
+"UNIQUE_MONSTER_WIZARD": {
+"nome": "UNIQUE_MONSTER_WIZARD",
+"tipo": "Humanoid",
+"robustezza": 12,
+"tratti": 4194304,
+"img": "Monster_Wizard"
+},
+"UNIQUE_MONSTER_INNSMOUTH_MOB": {
+"nome": "UNIQUE_MONSTER_INNSMOUTH_MOB",
+"tipo": "Humanoid",
+"robustezza": 12,
+"tratti": 4194304,
+"img": "Monster_Riot"
+},
+"UNIQUE_MONSTER_PRIEST_OF_DAGON": {
+"nome": "UNIQUE_MONSTER_PRIEST_OF_DAGON",
+"tipo": "Humanoid",
+"robustezza": 12,
+"tratti": 4194304,
+"img": "Monster_Priest_Of_Dagon"
+},
+"UNIQUE_MONSTER_WLW_FORMLESS_SPAWN": {
+"nome": "UNIQUE_MONSTER_WLW_FORMLESS_SPAWN",
+"tipo": "Beast",
+"robustezza": 0,
+"tratti": 4194304,
+"img": "Monster_Formless_Spawn"
+},
+"UNIQUE_MONSTER_DR_CULTIST": {
+"nome": "UNIQUE_MONSTER_DR_CULTIST",
+"tipo": "Humanoid",
+"robustezza": 5,
+"tratti": 4194304,
+"img": "Monster_Cultist"
+},
+"UNIQUE_MONSTER_DR_HUNTING_HORROR": {
+"nome": "UNIQUE_MONSTER_DR_HUNTING_HORROR",
+"tipo": "Beast",
+"robustezza": 0,
+"tratti": 4194304,
+"img": "Monster_Hunting_Horror"
+},
+"UNIQUE_MONSTER_GREAT_AUNT_SERAPHINA": {
+"nome": "UNIQUE_MONSTER_GREAT_AUNT_SERAPHINA",
+"tipo": "Humanoid",
+"robustezza": 0,
+"tratti": 4194304,
+"img": "Monster_Priest_Of_Dagon"
+},
+"UNIQUE_MONSTER_WRAITH_TD": {
+"nome": "UNIQUE_MONSTER_WRAITH_TD",
+"tipo": "Spirit",
+"robustezza": 10,
+"tratti": 4194820,
+"img": "Monster_Wraith"
+},
+"UNIQUE_MONSTER_WLW_ANCIENT_BASILISK": {
+"nome": "MONSTER_ANCIENT_BASILISK",
+"tipo": "Beast",
+"robustezza": 0,
+"tratti": 4194304,
+"img": "Monster_Ancient_Basilisk"
+},
+"UNIQUE_MONSTER_WALTER_LYNCH": {
+"nome": "UNIQUE_MONSTER_WALTER_LYNCH",
+"tipo": "Humanoid",
+"robustezza": 18,
+"tratti": 4194304,
+"img": "Monster_Maniac"
+},
+"UNIQUE_MONSTER_ZOMBIE_HORDE": {
+"nome": "UNIQUE_MONSTER_ZOMBIE_HORDE",
+"tipo": "Humanoid",
+"robustezza": 18,
+"tratti": 4194304,
+"img": "Monster_Riot"
+},
+"UNIQUE_MONSTER_PROFESSOR_SMITH": {
+"nome": "UNIQUE_MONSTER_PROFESSOR_SMITH",
+"tipo": "Humanoid",
+"robustezza": 6,
+"tratti": 12584256,
+"img": "Monster_Cultist"
+},
+"UNIQUE_MONSTER_BEAST (CTHONIAN)": {
+"nome": "UNIQUE_MONSTER_DUNWICH_HORROR",
+"tipo": "Dunwich Horror",
+"robustezza": 24,
+"tratti": 4194304,
+"img": "Monster_Cthonian"
+},
+"UNIQUE_MONSTER_BEAST (DARK YOUNG)": {
+"nome": "UNIQUE_MONSTER_DUNWICH_HORROR",
+"tipo": "Dunwich Horror",
+"robustezza": 24,
+"tratti": 4194304,
+"img": "Monster_Dark_Young"
+},
+"UNIQUE_MONSTER_BEAST (JOURNEYS)": {
+"nome": "UNIQUE_MONSTER_DUNWICH_HORROR",
+"tipo": "Dunwich Horror",
+"robustezza": 24,
+"tratti": 4194304,
+"img": "Monster_Formless_Spawn"
+},
+"UNIQUE_MONSTER_BEAST (SERPENT)": {
+"nome": "UNIQUE_MONSTER_DUNWICH_HORROR",
+"tipo": "Dunwich Horror",
+"robustezza": 24,
+"tratti": 4194304,
+"img": "Monster_Ancient_Basilisk"
+},
+"UNIQUE_MONSTER_BEAST (SHOGGOTH)": {
+"nome": "UNIQUE_MONSTER_DUNWICH_HORROR",
+"tipo": "Dunwich Horror",
+"robustezza": 24,
+"tratti": 4194304,
+"img": "Monster_Shoggoth"
+},
+"UNIQUE_MONSTER_BEAST (STREETS)": {
+"nome": "UNIQUE_MONSTER_DUNWICH_HORROR",
+"tipo": "Dunwich Horror",
+"robustezza": 24,
+"tratti": 4194304,
+"img": "Monster_Lloiger"
+},
+"UNIQUE_MONSTER_THOMAS_CARVEY": {
+"nome": "UNIQUE_MONSTER_THOMAS_CARVEY",
+"tipo": "Spirit",
+"robustezza": 12,
+"tratti": 4194304,
+"img": "Monster_Ghost"
+},
+"UNIQUE_MONSTER_WLW_DARK_YOUNG": {
+"nome": "UNIQUE_MONSTER_WLW_DARK_YOUNG",
+"tipo": "Beast",
+"robustezza": 0,
+"tratti": 4194304,
+"img": "Monster_Dark_Young"
+},
+"UNIQUE_MONSTER_THRALLSUO": {
+"nome": "UNIQUE_MONSTER_THRALLSUO",
+"tipo": "Humanoid",
+"robustezza": 20,
+"tratti": 4194304,
+"img": "Monster_Thrall"
+},
+"UNIQUE_MONSTER_MOTSM_MURDERER": {
+"nome": "UNIQUE_MONSTER_MOTSM_MURDERER",
+"tipo": "Humanoid",
+"robustezza": 0,
+"tratti": 4194304,
+"img": "Monster_Cultist"
+},
+"UNIQUE_MONSTER_WLW_STAR_SPAWN": {
+"nome": "UNIQUE_MONSTER_WLW_STAR_SPAWN",
+"tipo": "Beast",
+"robustezza": 20,
+"tratti": 4194336,
+"img": "Monster_Star_Spawn"
+},
+"UNIQUE_MONSTER_ALICE_LUXLEY": {
+"nome": "UNIQUE_MONSTER_ALICE_LUXLEY",
+"tipo": "Beast",
+"robustezza": 50,
+"tratti": 4194304,
+"img": "Monster_Lloiger"
+},
+"UNIQUE_MONSTER_BEATRICE_HAVERFORD": {
+"nome": "UNIQUE_MONSTER_BEATRICE_HAVERFORD",
+"tipo": "Beast",
+"robustezza": 30,
+"tratti": 4194304,
+"img": "Monster_Lloiger"
+},
+"UNIQUE_MONSTER_OBANNION_GANG": {
+"nome": "UNIQUE_MONSTER_OBANNION_GANG",
+"tipo": "Humanoid",
+"robustezza": 18,
+"tratti": 20971584,
+"img": "Monster_Riot"
+},
+"UNIQUE_MONSTER_SHELDON_GANG": {
+"nome": "UNIQUE_MONSTER_SHELDON_GANG",
+"tipo": "Humanoid",
+"robustezza": 18,
+"tratti": 20971584,
+"img": "Monster_Riot"
+},
+"UNIQUE_MONSTER_WLW_SHOGGOTH": {
+"nome": "UNIQUE_MONSTER_WLW_SHOGGOTH",
+"tipo": "Beast",
+"robustezza": 0,
+"tratti": 4194304,
+"img": "Monster_Shoggoth"
+}
+},
+"tessere": {
+"TILE_ABANDONED_HUT_MAD28": {
+"nome": "TILE_ABANDONED_HUT_MAD28",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_CAMPSITE_MAD28": {
+"nome": "TILE_CAMPSITE_MAD28",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_CLEARING_1_MAD28": {
+"nome": "TILE_CLEARING_1_MAD28",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_CRUMBLING_PLAZA_MAD28": {
+"nome": "TILE_CRUMBLING_PLAZA_MAD28",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_HOLLOW_GROVE_MAD28": {
+"nome": "TILE_HOLLOW_GROVE_MAD28",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_JUNGLE_RUINS_1_MAD28": {
+"nome": "TILE_JUNGLE_RUINS_1_MAD28",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_JUNGLE_RUINS_2_MAD28": {
+"nome": "TILE_JUNGLE_RUINS_2_MAD28",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_OVERGROWN_PATH_MAD28": {
+"nome": "TILE_OVERGROWN_PATH_MAD28",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_RIVER_1_MAD28": {
+"nome": "TILE_RIVER_1_MAD28",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_RIVER_2_MAD28": {
+"nome": "TILE_RIVER_2_MAD28",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_RIVER_CROSSING_MAD28": {
+"nome": "TILE_RIVER_CROSSING_MAD28",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_SHRINE_MAD28": {
+"nome": "TILE_SHRINE_MAD28",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_TEMPLE_STAIRS_MAD28": {
+"nome": "TILE_TEMPLE_STAIRS_MAD28",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_LOBBY_MAD20": {
+"nome": "TILE_LOBBY_MAD20",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_ATTIC_MAD20": {
+"nome": "TILE_ATTIC_MAD20",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_BALLROOM_MAD20": {
+"nome": "TILE_BALLROOM_MAD20",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_BASEMENT_MAD20": {
+"nome": "TILE_BASEMENT_MAD20",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_BEDROOM_2_MAD20": {
+"nome": "TILE_BEDROOM_2_MAD20",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_BEDROOM_MAD25": {
+"nome": "TILE_BEDROOM_MAD25",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_BILLIARDS_ROOM_MAD20": {
+"nome": "TILE_BILLIARDS_ROOM_MAD20",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_DINING_ROOM_MAD20": {
+"nome": "TILE_DINING_ROOM_MAD20",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_EXHIBIT_ENTRANCE_MAD25": {
+"nome": "TILE_EXHIBIT_ENTRANCE_MAD25",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_HALL_CORNER_2_MAD20": {
+"nome": "TILE_HALL_CORNER_2_MAD20",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_HALL_STAIRS_MAD20": {
+"nome": "TILE_HALL_STAIRS_MAD20",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_LIBRARY_MAD20": {
+"nome": "TILE_LIBRARY_MAD20",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_LOUNGE_MAD20": {
+"nome": "TILE_LOUNGE_MAD20",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_OFFICE_MAD20": {
+"nome": "TILE_OFFICE_MAD20",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_ALLEY_CORNER_2_MAD20": {
+"nome": "TILE_ALLEY_CORNER_2_MAD20",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_BEDROOM_1_MAD20": {
+"nome": "TILE_BEDROOM_1_MAD20",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_BELL_TOWER_MAD20": {
+"nome": "TILE_BELL_TOWER_MAD20",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_PARADE_FLOAT_1_MAD26": {
+"nome": "TILE_PARADE_FLOAT_1_MAD26",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_PARK_POND_MAD20": {
+"nome": "TILE_PARK_POND_MAD20",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_PHARMACY_MAD26": {
+"nome": "TILE_PHARMACY_MAD26",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_STORAGE_ROOM_MAD26": {
+"nome": "TILE_STORAGE_ROOM_MAD26",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_STREET_1_MAD20": {
+"nome": "TILE_STREET_1_MAD20",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_TOOL_SHED_MAD20": {
+"nome": "TILE_TOOL_SHED_MAD20",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_TOWN_SQUARE_MAD20": {
+"nome": "TILE_TOWN_SQUARE_MAD20",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_YARD_2_MAD20": {
+"nome": "TILE_YARD_2_MAD20",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_ALLEY_1_MAD20": {
+"nome": "TILE_ALLEY_1_MAD20",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_ALLEY_2_MAD20": {
+"nome": "TILE_ALLEY_2_MAD20",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_ALLEY_CORNER_1_MAD20": {
+"nome": "TILE_ALLEY_CORNER_1_MAD20",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_BATHROOM_MAD20": {
+"nome": "TILE_BATHROOM_MAD20",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_BEACH_MAD20": {
+"nome": "TILE_BEACH_MAD20",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_DOCK_2_MAD20": {
+"nome": "TILE_DOCK_2_MAD20",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_HOUSE_BOAT_MAD20": {
+"nome": "TILE_HOUSE_BOAT_MAD20",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_INTERIOR_HALL_MAD20": {
+"nome": "TILE_INTERIOR_HALL_MAD20",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_PIER_MAD20": {
+"nome": "TILE_PIER_MAD20",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_RENTAL_DOCK_MAD20": {
+"nome": "TILE_RENTAL_DOCK_MAD20",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_STOREFRONT_MAD20": {
+"nome": "TILE_STOREFRONT_MAD20",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_STREET_2_MAD20": {
+"nome": "TILE_STREET_2_MAD20",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_DINING_ROOM_MAD01": {
+"nome": "TILE_DINING_ROOM_MAD01",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_FOYER_MAD01": {
+"nome": "TILE_FOYER_MAD01",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_GARDEN_MAD01": {
+"nome": "TILE_GARDEN_MAD01",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_HALLWAY_2_MAD01": {
+"nome": "TILE_HALLWAY_2_MAD01",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_MASTER_BEDROOM_MAD01": {
+"nome": "TILE_MASTER_BEDROOM_MAD01",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_OFFICE_MAD06": {
+"nome": "TILE_OFFICE_MAD06",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_ROOFTOP_MAD06": {
+"nome": "TILE_ROOFTOP_MAD06",
+"w": 2,
+"h": 1
+},
+"TILE_CONSERVATORY_MAD20": {
+"nome": "TILE_CONSERVATORY_MAD20",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_ROOT_CELLAR_MAD20": {
+"nome": "TILE_ROOT_CELLAR_MAD20",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_HALL_CORNER_1_MAD20": {
+"nome": "TILE_HALL_CORNER_1_MAD20",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_ENTRY_HALL_MAD20": {
+"nome": "TILE_ENTRY_HALL_MAD20",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_HALL_1_MAD20": {
+"nome": "TILE_HALL_1_MAD20",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_STUDY_MAD20": {
+"nome": "TILE_STUDY_MAD20",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_YARD_1_MAD20": {
+"nome": "TILE_YARD_1_MAD20",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_BALCONY_MAD23": {
+"nome": "TILE_BALCONY_MAD23",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_DINING_ROOM_MAD23": {
+"nome": "TILE_DINING_ROOM_MAD23",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_ENTRY_HALL_MAD23": {
+"nome": "TILE_ENTRY_HALL_MAD23",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_HALL_2_MAD20": {
+"nome": "TILE_HALL_2_MAD20",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_HALL_END_MAD20": {
+"nome": "TILE_HALL_END_MAD20",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_HALL_STAIRS_MAD23": {
+"nome": "TILE_HALL_STAIRS_MAD23",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_KITCHEN_MAD23": {
+"nome": "TILE_KITCHEN_MAD23",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_LIBRARY_MAD23": {
+"nome": "TILE_LIBRARY_MAD23",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_CAFE_MAD26": {
+"nome": "TILE_CAFE_MAD26",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_DINER_MAD25": {
+"nome": "TILE_DINER_MAD25",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_LOBBY_MAD25": {
+"nome": "TILE_LOBBY_MAD25",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_LOUNGE_MAD26": {
+"nome": "TILE_LOUNGE_MAD26",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_MAGIC_SHOP_MAD25": {
+"nome": "TILE_MAGIC_SHOP_MAD25",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_PARADE_FLOAT_2_MAD26": {
+"nome": "TILE_PARADE_FLOAT_2_MAD26",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_STREET_CORNER_1_MAD20": {
+"nome": "TILE_STREET_CORNER_1_MAD20",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_STREET_CORNER_2_MAD20": {
+"nome": "TILE_STREET_CORNER_2_MAD20",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_STREET_CORNER_3_MAD20": {
+"nome": "TILE_STREET_CORNER_3_MAD20",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_VAULT_MAD26": {
+"nome": "TILE_VAULT_MAD26",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_WAREHOUSE_MAD25": {
+"nome": "TILE_WAREHOUSE_MAD25",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_SUNLIT_CHAMBER_MAD28": {
+"nome": "TILE_SUNLIT_CHAMBER_MAD28",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_CHAPEL_MAD01": {
+"nome": "TILE_CHAPEL_MAD01",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_FURNACE_ROOM_MAD01": {
+"nome": "TILE_FURNACE_ROOM_MAD01",
+"w": 2,
+"h": 1
+},
+"TILE_GRAVEYARD_MAD01": {
+"nome": "TILE_GRAVEYARD_MAD01",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_STORAGE_SHED_MAD01": {
+"nome": "TILE_STORAGE_SHED_MAD01",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_TOWER_ROOM_MAD01": {
+"nome": "TILE_TOWER_ROOM_MAD01",
+"w": 2,
+"h": 1
+},
+"TILE_CAVE_ENTRANCE_MAD09": {
+"nome": "TILE_CAVE_ENTRANCE_MAD09",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_COVERED_BRIDGE_MAD09": {
+"nome": "TILE_COVERED_BRIDGE_MAD09",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_HILLTOP_MAD09": {
+"nome": "TILE_HILLTOP_MAD09",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_MARSHLAND_MAD09": {
+"nome": "TILE_MARSHLAND_MAD09",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_OLD_FOREST_MAD09": {
+"nome": "TILE_OLD_FOREST_MAD09",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_OLD_OAK_MAD09": {
+"nome": "TILE_OLD_OAK_MAD09",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_SPRUCE_GROVE_MAD09": {
+"nome": "TILE_SPRUCE_GROVE_MAD09",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_TORTURE_CHAMBER_MAD09": {
+"nome": "TILE_TORTURE_CHAMBER_MAD09",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_CLASSROOM_3_MAD25": {
+"nome": "TILE_CLASSROOM_3_MAD25",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_LAB_MAD25": {
+"nome": "TILE_LAB_MAD25",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_LIBRARY_ARCHIVES_MAD25": {
+"nome": "TILE_LIBRARY_ARCHIVES_MAD25",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_LIBRARY_MAD25": {
+"nome": "TILE_LIBRARY_MAD25",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_LOUNGE_MAD25": {
+"nome": "TILE_LOUNGE_MAD25",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_RESEARCH_LIBRARY_MAD25": {
+"nome": "TILE_RESEARCH_LIBRARY_MAD25",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_SEWER_2_MAD25": {
+"nome": "TILE_SEWER_2_MAD25",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_YARD_1_MAD25": {
+"nome": "TILE_YARD_1_MAD25",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_YARD_2_MAD25": {
+"nome": "TILE_YARD_2_MAD25",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_WAREHOUSE_MAD20": {
+"nome": "TILE_WAREHOUSE_MAD20",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_CLASSROOM_1_MAD25": {
+"nome": "TILE_CLASSROOM_1_MAD25",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_RIVER_EDGE_MAD28": {
+"nome": "TILE_RIVER_EDGE_MAD28",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_RUINED_HUT_MAD28": {
+"nome": "TILE_RUINED_HUT_MAD28",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_BASEMENT_STORAGE_MAD23": {
+"nome": "TILE_BASEMENT_STORAGE_MAD23",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_RAVINE_MAD28": {
+"nome": "TILE_RAVINE_MAD28",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_DOCK_1_MAD20": {
+"nome": "TILE_DOCK_1_MAD20",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_ABANDONED_SHACK_MAD09": {
+"nome": "TILE_ABANDONED_SHACK_MAD09",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_GENERATOR_ROOM_MAD06": {
+"nome": "TILE_GENERATOR_ROOM_MAD06",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_MEDICAL_STORAGE_MAD06": {
+"nome": "TILE_MEDICAL_STORAGE_MAD06",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_OUTHOUSE_MAD09": {
+"nome": "TILE_OUTHOUSE_MAD09",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_RITUAL_SITE_MAD09": {
+"nome": "TILE_RITUAL_SITE_MAD09",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_ATTIC_LOFT_MAD01": {
+"nome": "TILE_ATTIC_LOFT_MAD01",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_HALLWAY_4_MAD01": {
+"nome": "TILE_HALLWAY_4_MAD01",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_LIBRARY_MAD01": {
+"nome": "TILE_LIBRARY_MAD01",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_EXHIBIT_1_MAD25": {
+"nome": "TILE_EXHIBIT_1_MAD25",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_EXHIBIT_2_MAD25": {
+"nome": "TILE_EXHIBIT_2_MAD25",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_EXHIBIT_3_MAD25": {
+"nome": "TILE_EXHIBIT_3_MAD25",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_HALL_STAIRS_MAD25": {
+"nome": "TILE_HALL_STAIRS_MAD25",
+"w": 2,
+"h": 1
+},
+"TILE_MAIN_EXHIBIT_MAD25": {
+"nome": "TILE_MAIN_EXHIBIT_MAD25",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_OFFICE_MAD25": {
+"nome": "TILE_OFFICE_MAD25",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_PORTRAIT_HALL_MAD25": {
+"nome": "TILE_PORTRAIT_HALL_MAD25",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_STUDIO_MAD25": {
+"nome": "TILE_STUDIO_MAD25",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_FLEA_MARKET_MAD20": {
+"nome": "TILE_FLEA_MARKET_MAD20",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_CHAPEL_MAD25": {
+"nome": "TILE_CHAPEL_MAD25",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_CLASSROOM_2_MAD25": {
+"nome": "TILE_CLASSROOM_2_MAD25",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_HALLWAY_5_MAD06": {
+"nome": "TILE_HALLWAY_5_MAD06",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_BASEMENT_LANDING_MAD01": {
+"nome": "TILE_BASEMENT_LANDING_MAD01",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_CEREMONY_ROOM_MAD01": {
+"nome": "TILE_CEREMONY_ROOM_MAD01",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_CRYPT_MAD01": {
+"nome": "TILE_CRYPT_MAD01",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_FRONT_PORCH_MAD01": {
+"nome": "TILE_FRONT_PORCH_MAD01",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_ROOT_CELLAR_MAD01": {
+"nome": "TILE_ROOT_CELLAR_MAD01",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_RIVER_RAPIDS_MAD09": {
+"nome": "TILE_RIVER_RAPIDS_1_MAD09",
+"w": 2,
+"h": 1
+},
+"TILE_YARD_1_MAD23": {
+"nome": "TILE_YARD_1_MAD23",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_FREIGHT_CAR_1_MAD27": {
+"nome": "TILE_FREIGHT_CAR_1_MAD27",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_SPA_MAD27": {
+"nome": "TILE_SPA_MAD27",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_TRACKS_MAD27": {
+"nome": "TILE_TRACKS_MAD27",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_VIEWING_ROOM_1_MAD27": {
+"nome": "TILE_VIEWING_ROOM_1_MAD27",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_ATTIC_STORAGE_MAD23": {
+"nome": "TILE_ATTIC_STORAGE_MAD23",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_BEDROOM_MAD23": {
+"nome": "TILE_BEDROOM_MAD23",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_HALL_CORNER_MAD23": {
+"nome": "TILE_HALL_CORNER_MAD23",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_PORCH_MAD23": {
+"nome": "TILE_PORCH_MAD23",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_BAGGAGE_CAR_MAD27": {
+"nome": "TILE_BAGGAGE_CAR_MAD27",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_CABOOSE_MAD27": {
+"nome": "TILE_CABOOSE_MAD27",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_DINING_CAR_1_MAD27": {
+"nome": "TILE_DINING_CAR_1_MAD27",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_DINING_CAR_2_MAD27": {
+"nome": "TILE_DINING_CAR_2_MAD27",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_ENGINE_MAD27": {
+"nome": "TILE_ENGINE_MAD27",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_LOUNGE_CAR_MAD27": {
+"nome": "TILE_LOUNGE_CAR_MAD27",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_OBSERVATION_CAR_MAD27": {
+"nome": "TILE_OBSERVATION_CAR_MAD27",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_PASSENGER_CAR_1_MAD27": {
+"nome": "TILE_PASSENGER_CAR_1_MAD27",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_PASSENGER_CAR_2_MAD27": {
+"nome": "TILE_PASSENGER_CAR_2_MAD27",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_STATION_MAD27": {
+"nome": "TILE_STATION_MAD27",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_ALTAR_CHAMBER_MAD28": {
+"nome": "TILE_ALTAR_CHAMBER_MAD28",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_ANTECHAMBER_MAD28": {
+"nome": "TILE_ANTECHAMBER_MAD28",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_HALL_CHAMBER_2_MAD28": {
+"nome": "TILE_HALL_CHAMBER_2_MAD28",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_ROPE_BRIDGE_MAD28": {
+"nome": "TILE_ROPE_BRIDGE_MAD28",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_THRONE_CHAMBER_MAD28": {
+"nome": "TILE_THRONE_CHAMBER_MAD28",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_CABIN_1_MAD27": {
+"nome": "TILE_CABIN_1_MAD27",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_DINING_ROOM_MAD27": {
+"nome": "TILE_DINING_ROOM_MAD27",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_VIEWING_ROOM_2_MAD27": {
+"nome": "TILE_VIEWING_ROOM_2_MAD27",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_CEREMONY_ROOM_MAD26": {
+"nome": "TILE_CEREMONY_ROOM_MAD26",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_DUNGEON_HALL_MAD26": {
+"nome": "TILE_INTERIOR_HALL_MAD26",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_INNER_SANCTUM_MAD26": {
+"nome": "TILE_INNER_SANCTUM_MAD26",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_SHIP_DECK_1_MAD27": {
+"nome": "TILE_SHIP_DECK_1_MAD27",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_SHIP_DECK_3_MAD27": {
+"nome": "TILE_SHIP_DECK_3_MAD27",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_SHIP_DECK_4_MAD27": {
+"nome": "TILE_SHIP_DECK_4_MAD27",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_ENGINE_ROOM_MAD27": {
+"nome": "TILE_ENGINE_ROOM_MAD27",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_VIEWING_ROOM_3_MAD27": {
+"nome": "TILE_VIEWING_ROOM_3_MAD27",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_STREET_CORNER_MAD25": {
+"nome": "TILE_STREET_CORNER_MAD25",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_GRAVEYARD_2_MAD06": {
+"nome": "TILE_GRAVEYARD_2_MAD06",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_HIDDEN_LABORATORY_MAD06": {
+"nome": "TILE_HIDDEN_LABORATORY_MAD06",
+"w": 2,
+"h": 1
+},
+"TILE_OLD_WELL_MAD09": {
+"nome": "TILE_OLD_WELL_MAD09",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_ROTTED_PORCH_MAD09": {
+"nome": "TILE_ROTTED_PORCH_MAD09",
+"w": 2,
+"h": 1
+},
+"TILE_FREIGHT_CAR_2_MAD27": {
+"nome": "TILE_FREIGHT_CAR_2_MAD27",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_SLEEPER_CAR_MAD27": {
+"nome": "TILE_SLEEPER_CAR_MAD27",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_CORNER_HALLWAY_1_MAD01": {
+"nome": "TILE_CORNER_HALLWAY_1_MAD01",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_GALLERY_MAD01": {
+"nome": "TILE_GALLERY_MAD01",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_GUEST_BEDROOM_MAD01": {
+"nome": "TILE_GUEST_BEDROOM_MAD01",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_ALLEY_MAD25": {
+"nome": "TILE_ALLEY_MAD25",
+"w": 2,
+"h": 1
+},
+"TILE_BANDSTAND_MAD25": {
+"nome": "TILE_BANDSTAND_MAD25",
+"w": 2,
+"h": 1
+},
+"TILE_CURIOSITY_SHOP_MAD25": {
+"nome": "TILE_CURIOSITY_SHOP_MAD25",
+"w": 2,
+"h": 1
+},
+"TILE_GENERAL_SHOP_MAD25": {
+"nome": "TILE_GENERAL_SHOP_MAD25",
+"w": 2,
+"h": 1
+},
+"TILE_PRINTING_PRESS_MAD25": {
+"nome": "TILE_PRINTING_PRESS_MAD25",
+"w": 2,
+"h": 1
+},
+"TILE_SPEAKEASY_MAD25": {
+"nome": "TILE_SPEAKEASY_MAD25",
+"w": 2,
+"h": 1
+},
+"TILE_CABIN_3_MAD27": {
+"nome": "TILE_CABIN_3_MAD27",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_CREW_BEDROOM_MAD27": {
+"nome": "TILE_CREW_BEDROOM_MAD27",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_MEDICAL_OFFICE_MAD27": {
+"nome": "TILE_MEDICAL_OFFICE_MAD27",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_STORAGE_HOLD_MAD27": {
+"nome": "TILE_STORAGE_HOLD_MAD27",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_HALLWAY_3_MAD01": {
+"nome": "TILE_HALLWAY_3_MAD01",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_NURSERY_MAD01": {
+"nome": "TILE_NURSERY_MAD01",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_BED_CHAMBER_MAD28": {
+"nome": "TILE_BED_CHAMBER_MAD28",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_BURIAL_CHAMBER_MAD28": {
+"nome": "TILE_BURIAL_CHAMBER_MAD28",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_CRACKED_CHAMBER_MAD28": {
+"nome": "TILE_CRACKED_CHAMBER_MAD28",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_HALL_CHAMBER_1_MAD28": {
+"nome": "TILE_HALL_CHAMBER_1_MAD28",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_MOSAIC_CHAMBER_MAD28": {
+"nome": "TILE_MOSAIC_CHAMBER_MAD28",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_PIT_MAD28": {
+"nome": "TILE_PIT_MAD28",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_POOL_CHAMBER_MAD28": {
+"nome": "TILE_POOL_CHAMBER_MAD28",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_RUINED_CHAMBER_MAD28": {
+"nome": "TILE_RUINED_CHAMBER_MAD28",
+"w": 2,
+"h": 1
+},
+"TILE_STATUE_CHAMBER_MAD28": {
+"nome": "TILE_STATUE_CHAMBER_MAD28",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_STORAGE_CHAMBER_MAD28": {
+"nome": "TILE_STORAGE_CHAMBER_MAD28",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_TUNNEL_MAD28": {
+"nome": "TILE_TUNNEL_MAD28",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_VERDANT_CHAMBER_MAD28": {
+"nome": "TILE_VERDANT_CHAMBER_MAD28",
+"w": 2,
+"h": 1
+},
+"TILE_BRIDGE_MAD27": {
+"nome": "TILE_BRIDGE_MAD27",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_CHART_ROOM_MAD27": {
+"nome": "TILE_CHART_ROOM_MAD27",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_LIFE_BOAT_MAD27": {
+"nome": "TILE_LIFE_BOAT_MAD27",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_POOL_MAD27": {
+"nome": "TILE_POOL_MAD27",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_PROW_MAD27": {
+"nome": "TILE_PROW_MAD27",
+"w": 2.0,
+"h": 2.0
+},
+"TILE_SHIP_DECK_2_MAD27": {
+"nome": "TILE_SHIP_DECK_2_MAD27",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_SHIP_DECK_5_MAD27": {
+"nome": "TILE_SHIP_DECK_5_MAD27",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_SHIP_DECK_6_MAD27": {
+"nome": "TILE_SHIP_DECK_6_MAD27",
+"w": 2.0,
+"h": 1.0
+},
+"TILE_BARN_MAD09": {
+"nome": "TILE_BARN_MAD09",
+"w": 2,
+"h": 1
+},
+"TILE_SCARECROW_MAD09": {
+"nome": "TILE_SCARECROW_MAD09",
+"w": 2,
+"h": 1
+},
+"TILE_WATERWHEEL_MAD09": {
+"nome": "TILE_WATERWHEEL_MAD09",
+"w": 2,
+"h": 1
+},
+"TILE_MORGUE_MAD06": {
+"nome": "TILE_MORGUE_MAD06",
+"w": 2,
+"h": 1
+}
+},
+"stanze": {
+"ROOM_ABANDONED_HUT_MAD28": "ROOM_ABANDONED_HUT_MAD28",
+"ROOM_CAMPSITE_MAD28": "ROOM_CAMPSITE_MAD28",
+"ROOM_CLEARING_1_MAD28": "ROOM_CLEARING_1_MAD28",
+"ROOM_CLEARING_2_MAD28": "ROOM_CLEARING_2_MAD28",
+"ROOM_CLEARING_3_MAD28": "ROOM_CLEARING_3_MAD28",
+"ROOM_CRUMBLING_PLAZA_MAD28": "ROOM_CRUMBLING_PLAZA_MAD28",
+"ROOM_DEAD_TREE_1_MAD28": "ROOM_DEAD_TREE_1_MAD28",
+"ROOM_DEAD_TREE_2_MAD28": "ROOM_DEAD_TREE_2_MAD28",
+"ROOM_DEAD_TREE_3_MAD28": "ROOM_DEAD_TREE_3_MAD28",
+"ROOM_HOLLOW_GROVE_MAD28": "ROOM_HOLLOW_GROVE_MAD28",
+"ROOM_JUNGLE_RUINS_1_MAD28": "ROOM_JUNGLE_RUINS_1_MAD28",
+"ROOM_JUNGLE_RUINS_2_MAD28": "ROOM_JUNGLE_RUINS_2_MAD28",
+"ROOM_OVERGROWN_PATH_MAD28": "ROOM_OVERGROWN_PATH_MAD28",
+"ROOM_RIVER_1_MAD28": "ROOM_RIVER_1_MAD28",
+"ROOM_RIVER_2_MAD28": "ROOM_RIVER_2_MAD28",
+"ROOM_RIVER_CROSSING_MAD28": "ROOM_RIVER_CROSSING_MAD28",
+"ROOM_SHRINE_MAD28": "ROOM_SHRINE_MAD28",
+"ROOM_TEMPLE_STAIRS_MAD28": "ROOM_TEMPLE_STAIRS_MAD28",
+"ROOM_ATTIC_MAD20": "ROOM_ATTIC_MAD20",
+"ROOM_ATTIC_STAIRS_MAD20": "ROOM_ATTIC_STAIRS_MAD20",
+"ROOM_BALLROOM_MAD20": "ROOM_BALLROOM_MAD20",
+"ROOM_BEDROOM_1_MAD20": "ROOM_BEDROOM_1_MAD20",
+"ROOM_BEDROOM_MAD25": "ROOM_BEDROOM_MAD25",
+"ROOM_BILLIARDS_ROOM_MAD20": "ROOM_BILLIARDS_ROOM_MAD20",
+"ROOM_DINING_ROOM_MAD20": "ROOM_DINING_ROOM_MAD20",
+"ROOM_EXHIBIT_1_MAD25": "ROOM_EXHIBIT_1_MAD25",
+"ROOM_EXHIBIT_3_MAD25": "ROOM_EXHIBIT_3_MAD25",
+"ROOM_EXHIBIT_ENTRANCE_MAD25": "ROOM_EXHIBIT_ENTRANCE_MAD25",
+"ROOM_HALL_STAIRS_MAD20": "ROOM_HALL_STAIRS_MAD20",
+"ROOM_HALL_STAIRS_MAD25": "ROOM_HALL_STAIRS_MAD25",
+"ROOM_KITCHEN_MAD20": "ROOM_KITCHEN_MAD20",
+"ROOM_LIBRARY_ARCHIVES_MAD25": "ROOM_LIBRARY_ARCHIVES_MAD25",
+"ROOM_LIBRARY_MAD25": "ROOM_LIBRARY_MAD25",
+"ROOM_LOBBY_MAD20": "ROOM_LOBBY_MAD20",
+"ROOM_OFFICE_MAD25": "ROOM_OFFICE_MAD25",
+"ROOM_ALLEY_CORNER_2_MAD20": "ROOM_ALLEY_CORNER_2_MAD20",
+"ROOM_BELL_TOWER_MAD20": "ROOM_BELL_TOWER_MAD20",
+"ROOM_PARADE_FLOAT_1_MAD26": "ROOM_PARADE_FLOAT_1_MAD26",
+"ROOM_PARK_POND_MAD20": "ROOM_PARK_POND_MAD20",
+"ROOM_PHARMACY_MAD26": "ROOM_PHARMACY_MAD26",
+"ROOM_STORAGE_ROOM_MAD26": "ROOM_STORAGE_ROOM_MAD26",
+"ROOM_STREET_1_MAD20": "ROOM_STREET_1_MAD20",
+"ROOM_TOOL_SHED_MAD20": "ROOM_TOOL_SHED_MAD20",
+"ROOM_TOWN_SQUARE_MAD20": "ROOM_TOWN_SQUARE_MAD20",
+"ROOM_YARD_2_MAD20": "ROOM_YARD_2_MAD20",
+"ROOM_YARD_4_MAD20": "ROOM_YARD_4_MAD20",
+"ROOM_ALLEY_1_MAD20": "ROOM_ALLEY_1_MAD20",
+"ROOM_ALLEY_2_MAD20": "ROOM_ALLEY_2_MAD20",
+"ROOM_ALLEY_CORNER_1_MAD20": "ROOM_ALLEY_CORNER_1_MAD20",
+"ROOM_BATHROOM_MAD20": "ROOM_BATHROOM_MAD20",
+"ROOM_BEACH_MAD20": "ROOM_BEACH_MAD20",
+"ROOM_DOCK_2_MAD20": "ROOM_DOCK_2_MAD20",
+"ROOM_FRONT_STREET_MAD20": "ROOM_FRONT_STREET_MAD20",
+"ROOM_HALL_CORNER_3_MAD20": "ROOM_HALL_CORNER_3_MAD20",
+"ROOM_INTERIOR_HALL_MAD20": "ROOM_INTERIOR_HALL_MAD20",
+"ROOM_LIBRARY_MAD20": "ROOM_LIBRARY_MAD20",
+"ROOM_MOLDY_SHACK_MAD20": "ROOM_MOLDY_SHACK_MAD20",
+"ROOM_PIER_MAD20": "ROOM_PIER_MAD20",
+"ROOM_RENTAL_DOCK_MAD20": "ROOM_RENTAL_DOCK_MAD20",
+"ROOM_RENTAL_SHACK_MAD20": "ROOM_RENTAL_SHACK_MAD20",
+"ROOM_SMALL_BEDROOM_1_MAD20": "ROOM_SMALL_BEDROOM_1_MAD20",
+"ROOM_SMALL_BEDROOM_2_MAD20": "ROOM_SMALL_BEDROOM_2_MAD20",
+"ROOM_SNACK_SHACK_MAD20": "ROOM_SNACK_SHACK_MAD20",
+"ROOM_STOREFRONT_MAD20": "ROOM_STOREFRONT_MAD20",
+"ROOM_STREET_2_MAD20": "ROOM_STREET_2_MAD20",
+"ROOM_DINING_ROOM_MAD01": "ROOM_DINING_ROOM_MAD01",
+"ROOM_ENTRYWAY_MAD01": "ROOM_ENTRYWAY_MAD01",
+"ROOM_FOYER_MAD01": "ROOM_FOYER_MAD01",
+"ROOM_GARDEN_MAD01": "ROOM_GARDEN_MAD01",
+"ROOM_HALLWAY_2_MAD01": "ROOM_HALLWAY_2_MAD01",
+"ROOM_HALL_CORNER_2_MAD20": "ROOM_HALL_CORNER_2_MAD20",
+"ROOM_KITCHEN_MAD01": "ROOM_KITCHEN_MAD01",
+"ROOM_MASTER_BEDROOM_MAD01": "ROOM_MASTER_BEDROOM_MAD01",
+"ROOM_OFFICE_MAD06": "ROOM_OFFICE_MAD06",
+"ROOM_ROOFTOP_MAD06": "ROOM_ROOFTOP_MAD06",
+"ROOM_BEDROOM_2_MAD20": "ROOM_BEDROOM_2_MAD20",
+"ROOM_CONSERVATORY_MAD20": "ROOM_CONSERVATORY_MAD20",
+"ROOM_GARDEN_PATH_MAD20": "ROOM_GARDEN_PATH_MAD20",
+"ROOM_HOUSE_BOAT_MAD20": "ROOM_HOUSE_BOAT_MAD20",
+"ROOM_ROOT_CELLAR_MAD20": "ROOM_ROOT_CELLAR_MAD20",
+"ROOM_STUDY_MAD20": "ROOM_STUDY_MAD20",
+"ROOM_YARD_3_MAD20": "ROOM_YARD_3_MAD20",
+"ROOM_BASEMENT_MAD20": "ROOM_BASEMENT_MAD20",
+"ROOM_BASEMENT_STAIRS_MAD20": "ROOM_BASEMENT_STAIRS_MAD20",
+"ROOM_CORNER_HALLWAY_1_MAD01": "ROOM_CORNER_HALLWAY_1_MAD01",
+"ROOM_HALL_END_MAD20": "ROOM_HALL_END_MAD20",
+"ROOM_LOUNGE_MAD20": "ROOM_LOUNGE_MAD20",
+"ROOM_OFFICE_MAD20": "ROOM_OFFICE_MAD20",
+"ROOM_CABOOSE_DECK_MAD27": "ROOM_CABOOSE_DECK_MAD27",
+"ROOM_CABOOSE_MAD27": "ROOM_CABOOSE_MAD27",
+"ROOM_CHART_ROOM_MAD27": "ROOM_CHART_ROOM_MAD27",
+"ROOM_ENGINE_ROOM_MAD27": "ROOM_ENGINE_ROOM_MAD27",
+"ROOM_ENTRY_HALL_MAD20": "ROOM_ENTRY_HALL_MAD20",
+"ROOM_HALL_2_MAD20": "ROOM_HALL_2_MAD20",
+"ROOM_MEDICAL_OFFICE_MAD27": "ROOM_MEDICAL_OFFICE_MAD27",
+"ROOM_MEDICAL_STORAGE_MAD06": "ROOM_MEDICAL_STORAGE_MAD06",
+"ROOM_POOL_MAD27": "ROOM_POOL_MAD27",
+"ROOM_SPA_MAD27": "ROOM_SPA_MAD27",
+"ROOM_TRACKS_MAD27": "ROOM_TRACKS_MAD27",
+"ROOM_VIEWING_ROOM_2_MAD27": "ROOM_VIEWING_ROOM_2_MAD27",
+"ROOM_YARD_1_MAD20": "ROOM_YARD_1_MAD20",
+"ROOM_BALCONY_MAD23": "ROOM_BALCONY_MAD23",
+"ROOM_DINING_ROOM_MAD23": "ROOM_DINING_ROOM_MAD23",
+"ROOM_ENTRY_HALL_MAD23": "ROOM_ENTRY_HALL_MAD23",
+"ROOM_HALL_1_MAD20": "ROOM_HALL_1_MAD20",
+"ROOM_HALL_CORNER_1_MAD20": "ROOM_HALL_CORNER_1_MAD20",
+"ROOM_HALL_STAIRS_MAD23": "ROOM_HALL_STAIRS_MAD23",
+"ROOM_KITCHEN_MAD23": "ROOM_KITCHEN_MAD23",
+"ROOM_LIBRARY_MAD23": "ROOM_LIBRARY_MAD23",
+"ROOM_CAFE_MAD26": "ROOM_CAFE_MAD26",
+"ROOM_DINER_MAD25": "ROOM_DINER_MAD25",
+"ROOM_KITCHEN_MAD25": "ROOM_KITCHEN_MAD25",
+"ROOM_LOBBY_MAD25": "ROOM_LOBBY_MAD25",
+"ROOM_LOUNGE_MAD26": "ROOM_LOUNGE_MAD26",
+"ROOM_MAGIC_SHOP_MAD25": "ROOM_MAGIC_SHOP_MAD25",
+"ROOM_OFFICE_MAD26": "ROOM_OFFICE_MAD26",
+"ROOM_PARADE_FLOAT_2_MAD26": "ROOM_PARADE_FLOAT_2_MAD26",
+"ROOM_RESEARCH_LIBRARY_MAD25": "ROOM_RESEARCH_LIBRARY_MAD25",
+"ROOM_SHOP_OFFICE_MAD25": "ROOM_SHOP_OFFICE_MAD25",
+"ROOM_STREET_1_MAD26": "ROOM_STREET_1_MAD26",
+"ROOM_STREET_CORNER_1_MAD20": "ROOM_STREET_CORNER_1_MAD20",
+"ROOM_STREET_CORNER_2_MAD20": "ROOM_STREET_CORNER_2_MAD20",
+"ROOM_STREET_CORNER_3_MAD20": "ROOM_STREET_CORNER_3_MAD20",
+"ROOM_VAULT_MAD26": "ROOM_VAULT_MAD26",
+"ROOM_WAREHOUSE_MAD25": "ROOM_WAREHOUSE_MAD25",
+"ROOM_YARD_1_MAD25": "ROOM_YARD_1_MAD25",
+"ROOM_HALL_CHAMBER_1_MAD28": "ROOM_HALL_CHAMBER_1_MAD28",
+"ROOM_POOL_CHAMBER_MAD28": "ROOM_POOL_CHAMBER_MAD28",
+"ROOM_STORAGE_CHAMBER_MAD28": "ROOM_STORAGE_CHAMBER_MAD28",
+"ROOM_SUNLIT_CHAMBER_MAD28": "ROOM_SUNLIT_CHAMBER_MAD28",
+"ROOM_THRONE_CHAMBER_MAD28": "ROOM_THRONE_CHAMBER_MAD28",
+"ROOM_BACKYARD_MAD01": "ROOM_BACKYARD_MAD01",
+"ROOM_CEREMONY_ROOM_MAD01": "ROOM_CEREMONY_ROOM_MAD01",
+"ROOM_CHAPEL_MAD01": "ROOM_CHAPEL_MAD01",
+"ROOM_FRONT_PORCH_MAD01": "ROOM_FRONT_PORCH_MAD01",
+"ROOM_FURNACE_ROOM_MAD01": "ROOM_FURNACE_ROOM_MAD01",
+"ROOM_GRAVEYARD_MAD01": "ROOM_GRAVEYARD_MAD01",
+"ROOM_STORAGE_SHED_MAD01": "ROOM_STORAGE_SHED_MAD01",
+"ROOM_TOWER_ROOM_MAD01": "ROOM_TOWER_ROOM_MAD01",
+"ROOM_TOWER_STAIRS_MAD01": "ROOM_TOWER_STAIRS_MAD01",
+"ROOM_CAVE_ENTRANCE_MAD09": "ROOM_CAVE_ENTRANCE_MAD09",
+"ROOM_COVERED_BRIDGE_MAD09": "ROOM_COVERED_BRIDGE_MAD09",
+"ROOM_DUNGEON_CAVE_MAD09": "ROOM_DUNGEON_CAVE_MAD09",
+"ROOM_DUNGEON_CELL_MAD09": "ROOM_DUNGEON_CELL_MAD09",
+"ROOM_FOREST_EDGE_MAD09": "ROOM_FOREST_EDGE_MAD09",
+"ROOM_HILLTOP_MAD09": "ROOM_HILLTOP_MAD09",
+"ROOM_MARSHLAND_MAD09": "ROOM_MARSHLAND_MAD09",
+"ROOM_OLD_FOREST_MAD09": "ROOM_OLD_FOREST_MAD09",
+"ROOM_OLD_OAK_MAD09": "ROOM_OLD_OAK_MAD09",
+"ROOM_RIVER_CROSSING_1_MAD09": "ROOM_RIVER_CROSSING_1_MAD09",
+"ROOM_SPRUCE_GROVE_MAD09": "ROOM_SPRUCE_GROVE_MAD09",
+"ROOM_TORTURE_CHAMBER_MAD09": "ROOM_TORTURE_CHAMBER_MAD09",
+"ROOM_CLASSROOM_3_MAD25": "ROOM_CLASSROOM_3_MAD25",
+"ROOM_LAB_MAD25": "ROOM_LAB_MAD25",
+"ROOM_SEWER_1_MAD25": "ROOM_SEWER_1_MAD25",
+"ROOM_YARD_2_MAD25": "ROOM_YARD_2_MAD25",
+"ROOM_YARD_1_MAD23": "ROOM_YARD_1_MAD23",
+"ROOM_CLASSROOM_1_MAD25": "ROOM_CLASSROOM_1_MAD25",
+"ROOM_SEWER_2_MAD25": "ROOM_SEWER_2_MAD25",
+"ROOM_RIVER_EDGE_MAD28": "ROOM_RIVER_EDGE_MAD28",
+"ROOM_RUINED_CHAMBER_MAD28": "ROOM_RUINED_CHAMBER_MAD28",
+"ROOM_RUINED_HUT_MAD28": "ROOM_RUINED_HUT_MAD28",
+"ROOM_BASEMENT_STORAGE_MAD23": "ROOM_BASEMENT_STORAGE_MAD23",
+"ROOM_KITCHEN_STORAGE_MAD23": "ROOM_KITCHEN_STORAGE_MAD23",
+"ROOM_RAVINE_MAD28": "ROOM_RAVINE_MAD28",
+"ROOM_DOCK_1_MAD20": "ROOM_DOCK_1_MAD20",
+"ROOM_WAREHOUSE_MAD20": "ROOM_WAREHOUSE_MAD20",
+"ROOM_ABANDONED_SHACK_MAD09": "ROOM_ABANDONED_SHACK_MAD09",
+"ROOM_DARK_PATH_MAD09": "ROOM_DARK_PATH_MAD09",
+"ROOM_GENERATOR_ROOM_MAD06": "ROOM_GENERATOR_ROOM_MAD06",
+"ROOM_OLD_ORCHARD_MAD09": "ROOM_OLD_ORCHARD_MAD09",
+"ROOM_OUTHOUSE_MAD09": "ROOM_OUTHOUSE_MAD09",
+"ROOM_RITUAL_SITE_MAD09": "ROOM_RITUAL_SITE_MAD09",
+"ROOM_ATTIC_LOFT_MAD01": "ROOM_ATTIC_LOFT_MAD01",
+"ROOM_ATTIC_STAIRS_MAD01": "ROOM_ATTIC_STAIRS_MAD01",
+"ROOM_HALLWAY_4_MAD01": "ROOM_HALLWAY_4_MAD01",
+"ROOM_LIBRARY_MAD01": "ROOM_LIBRARY_MAD01",
+"ROOM_STUDY_MAD01": "ROOM_STUDY_MAD01",
+"ROOM_EXHIBIT_2_MAD25": "ROOM_EXHIBIT_2_MAD25",
+"ROOM_MAIN_EXHIBIT_MAD25": "ROOM_MAIN_EXHIBIT_MAD25",
+"ROOM_PORTRAIT_HALL_MAD25": "ROOM_PORTRAIT_HALL_MAD25",
+"ROOM_STUDIO_MAD25": "ROOM_STUDIO_MAD25",
+"ROOM_STUDIO_STORAGE_MAD25": "ROOM_STUDIO_STORAGE_MAD25",
+"ROOM_FLEA_MARKET_MAD20": "ROOM_FLEA_MARKET_MAD20",
+"ROOM_CONTROL_ROOM_MAD06": "ROOM_CONTROL_ROOM_MAD06",
+"ROOM_HIDDEN_LABORATORY_MAD06": "ROOM_HIDDEN_LABORATORY_MAD06",
+"ROOM_MORGUE_MAD06": "ROOM_MORGUE_MAD06",
+"ROOM_QUARANTINE_ROOM_MAD06": "ROOM_QUARANTINE_ROOM_MAD06",
+"ROOM_BACK_PATH_MAD06": "ROOM_BACK_PATH_MAD06",
+"ROOM_GREENHOUSE_MAD06": "ROOM_GREENHOUSE_MAD06",
+"ROOM_HALLWAY_5_MAD06": "ROOM_HALLWAY_5_MAD06",
+"ROOM_POND_MAD09": "ROOM_POND_MAD09",
+"ROOM_BASEMENT_LANDING_MAD01": "ROOM_BASEMENT_LANDING_MAD01",
+"ROOM_CRYPT_MAD01": "ROOM_CRYPT_MAD01",
+"ROOM_FRONT_PATH_MAD01": "ROOM_FRONT_PATH_MAD01",
+"ROOM_ROOT_CELLAR_MAD01": "ROOM_ROOT_CELLAR_MAD01",
+"ROOM_CHAPEL_MAD25": "ROOM_CHAPEL_MAD25",
+"ROOM_CLASSROOM_2_MAD25": "ROOM_CLASSROOM_2_MAD25",
+"ROOM_LOUNGE_MAD25": "ROOM_LOUNGE_MAD25",
+"ROOM_JUNGLE_RUINS_3_MAD28": "ROOM_JUNGLE_RUINS_3_MAD28",
+"ROOM_RIVER_RAPIDS_1_MAD09": "ROOM_RIVER_RAPIDS_1_MAD09",
+"ROOM_CABIN_1_MAD27": "ROOM_CABIN_1_MAD27",
+"ROOM_CABIN_2_MAD27": "ROOM_CABIN_2_MAD27",
+"ROOM_DINING_ROOM_MAD27": "ROOM_DINING_ROOM_MAD27",
+"ROOM_FREIGHT_CAR_1_MAD27": "ROOM_FREIGHT_CAR_1_MAD27",
+"ROOM_ATTIC_STORAGE_MAD23": "ROOM_ATTIC_STORAGE_MAD23",
+"ROOM_BEDROOM_MAD23": "ROOM_BEDROOM_MAD23",
+"ROOM_HALL_CORNER_MAD23": "ROOM_HALL_CORNER_MAD23",
+"ROOM_PORCH_MAD23": "ROOM_PORCH_MAD23",
+"ROOM_BAGGAGE_CAR_MAD27": "ROOM_BAGGAGE_CAR_MAD27",
+"ROOM_DINING_CAR_1_MAD27": "ROOM_DINING_CAR_1_MAD27",
+"ROOM_DINING_CAR_2_MAD27": "ROOM_DINING_CAR_2_MAD27",
+"ROOM_ENGINE_CABIN_MAD27": "ROOM_ENGINE_CABIN_MAD27",
+"ROOM_FREIGHT_CAR_2_MAD27": "ROOM_FREIGHT_CAR_2_MAD27",
+"ROOM_KITCHEN_MAD27": "ROOM_KITCHEN_MAD27",
+"ROOM_LOUNGE_CAR_MAD27": "ROOM_LOUNGE_CAR_MAD27",
+"ROOM_OBSERVATION_CAR_MAD27": "ROOM_OBSERVATION_CAR_MAD27",
+"ROOM_PASSENGER_CAR_1_MAD27": "ROOM_PASSENGER_CAR_1_MAD27",
+"ROOM_PASSENGER_CAR_2_MAD27": "ROOM_PASSENGER_CAR_2_MAD27",
+"ROOM_SLEEPER_CAR_MAD27": "ROOM_SLEEPER_CAR_MAD27",
+"ROOM_STATION_BOOTH_MAD27": "ROOM_STATION_BOOTH_MAD27",
+"ROOM_STATION_MAD27": "ROOM_STATION_MAD27",
+"ROOM_STATION_PLATFORM_MAD27": "ROOM_STATION_PLATFORM_MAD27",
+"ROOM_ROPE_BRIDGE_MAD28": "ROOM_ROPE_BRIDGE_MAD28",
+"ROOM_ALTAR_CHAMBER_MAD28": "ROOM_ALTAR_CHAMBER_MAD28",
+"ROOM_ANTECHAMBER_MAD28": "ROOM_ANTECHAMBER_MAD28",
+"ROOM_HALL_CHAMBER_2_MAD28": "ROOM_HALL_CHAMBER_2_MAD28",
+"ROOM_CEREMONY_ROOM_MAD26": "ROOM_CEREMONY_ROOM_MAD26",
+"ROOM_DUNGEON_CELL_2_MAD26": "ROOM_CELL_2_MAD26",
+"ROOM_DUNGEON_CELL_3_MAD26": "ROOM_CELL_3_MAD26",
+"ROOM_DUNGEON_HALL_MAD26": "ROOM_DUNGEON_HALL_MAD26",
+"ROOM_INNER_SANCTUM_MAD26": "ROOM_INNER_SANCTUM_MAD26",
+"ROOM_PROW_MAD27": "ROOM_PROW_MAD27",
+"ROOM_SHIP_DECK_1_MAD27": "ROOM_SHIP_DECK_1_MAD27",
+"ROOM_SHIP_DECK_2_MAD27": "ROOM_SHIP_DECK_2_MAD27",
+"ROOM_SHIP_DECK_3_MAD27": "ROOM_SHIP_DECK_3_MAD27",
+"ROOM_SHIP_DECK_4_MAD27": "ROOM_SHIP_DECK_4_MAD27",
+"ROOM_SHIP_DECK_5_MAD27": "ROOM_SHIP_DECK_5_MAD27",
+"ROOM_SHIP_DECK_6_MAD27": "ROOM_SHIP_DECK_6_MAD27",
+"ROOM_VIEWING_ROOM_1_MAD27": "ROOM_VIEWING_ROOM_1_MAD27",
+"ROOM_VIEWING_ROOM_3_MAD27": "ROOM_VIEWING_ROOM_3_MAD27",
+"ROOM_ALLEY_MAD25": "ROOM_ALLEY_MAD25",
+"ROOM_CURIOSITY_SHOP_MAD25": "ROOM_CURIOSITY_SHOP_MAD25",
+"ROOM_STREET_CORNER_MAD25": "ROOM_STREET_CORNER_MAD25",
+"ROOM_GRAVEYARD_2_MAD06": "ROOM_GRAVEYARD_2_MAD06",
+"ROOM_OBSERVATION_ROOM_MAD06": "ROOM_OBSERVATION_ROOM_MAD06",
+"ROOM_OLD_WELL_MAD09": "ROOM_OLD_WELL_MAD09",
+"ROOM_ROTTED_PATH_MAD09": "ROOM_ROTTED_PATH_MAD09",
+"ROOM_ROTTED_PORCH_MAD09": "ROOM_ROTTED_PORCH_MAD09",
+"ROOM_MOSAIC_CHAMBER_MAD28": "ROOM_MOSAIC_CHAMBER_MAD28",
+"ROOM_BATHROOM_1_MAD01": "ROOM_BATHROOM_1_MAD01",
+"ROOM_CORNER_HALLWAY_2_MAD01": "ROOM_CORNER_HALLWAY_2_MAD01",
+"ROOM_GALLERY_MAD01": "ROOM_GALLERY_MAD01",
+"ROOM_GUEST_BEDROOM_MAD01": "ROOM_GUEST_BEDROOM_MAD01",
+"ROOM_BANDSTAND_MAD25": "ROOM_BANDSTAND_MAD25",
+"ROOM_GENERAL_SHOP_MAD25": "ROOM_GENERAL_SHOP_MAD25",
+"ROOM_PRINTING_PRESS_MAD25": "ROOM_PRINTING_PRESS_MAD25",
+"ROOM_SPEAKEASY_MAD25": "ROOM_SPEAKEASY_MAD25",
+"ROOM_CABIN_3_MAD27": "ROOM_CABIN_3_MAD27",
+"ROOM_CABIN_4_MAD27": "ROOM_CABIN_4_MAD27",
+"ROOM_CREW_BEDROOM_MAD27": "ROOM_CREW_BEDROOM_MAD27",
+"ROOM_STORAGE_HOLD_MAD27": "ROOM_STORAGE_HOLD_MAD27",
+"ROOM_BASEMENT_STAIRS_MAD01": "ROOM_BASEMENT_STAIRS_MAD01",
+"ROOM_HALLWAY_3_MAD01": "ROOM_HALLWAY_3_MAD01",
+"ROOM_NURSERY_MAD01": "ROOM_NURSERY_MAD01",
+"ROOM_YARD_2_MAD23": "ROOM_YARD_2_MAD23",
+"ROOM_BED_CHAMBER_MAD28": "ROOM_BED_CHAMBER_MAD28",
+"ROOM_BURIAL_CHAMBER_MAD28": "ROOM_BURIAL_CHAMBER_MAD28",
+"ROOM_CRACKED_CHAMBER_MAD28": "ROOM_CRACKED_CHAMBER_MAD28",
+"ROOM_PIT_LEDGE_MAD28": "ROOM_PIT_LEDGE_MAD28",
+"ROOM_PIT_MAD28": "ROOM_PIT_MAD28",
+"ROOM_STATUE_CHAMBER_MAD28": "ROOM_STATUE_CHAMBER_MAD28",
+"ROOM_TUNNEL_MAD28": "ROOM_TUNNEL_MAD28",
+"ROOM_VERDANT_CHAMBER_MAD28": "ROOM_VERDANT_CHAMBER_MAD28",
+"ROOM_BRIDGE_MAD27": "ROOM_BRIDGE_MAD27",
+"ROOM_LIFE_BOAT_MAD27": "ROOM_LIFE_BOAT_MAD27",
+"ROOM_KITCHEN_STORAGE_MAD01": "ROOM_KITCHEN_STORAGE_MAD01",
+"ROOM_SLEEPER_CABIN_1_MAD27": "ROOM_SLEEPER_CABIN_1_MAD27",
+"ROOM_SLEEPER_CABIN_2_MAD27": "ROOM_SLEEPER_CABIN_2_MAD27",
+"ROOM_BARN_MAD09": "ROOM_BARN_MAD09",
+"ROOM_MILL_YARD_MAD09": "ROOM_MILL_YARD_MAD09",
+"ROOM_SAWMILL_MAD09": "ROOM_SAWMILL_MAD09",
+"ROOM_SCARECROW_MAD09": "ROOM_SCARECROW_MAD09"
+}
+}

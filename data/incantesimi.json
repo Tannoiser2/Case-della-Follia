@@ -1,0 +1,368 @@
+[
+{
+"nome": "Invocare la Tempesta",
+"attacco": "mischia",
+"danno": 4,
+"effetti": [
+"generato_entro_gittata_danno"
+],
+"retro": {
+"abilita": "",
+"soglia": 0,
+"successo": [],
+"fallimento": [
+"orrore_giu:1"
+],
+"sempre": []
+},
+"carta": "f_0780.webp",
+"carta_retro": "0780.webp"
+},
+{
+"nome": "Rasoio Spettrale",
+"attacco": "mischia",
+"danno": 2,
+"effetti": [],
+"retro": {
+"abilita": "",
+"soglia": 0,
+"successo": [],
+"fallimento": [
+"danno_giu_casella:1",
+"danno_extra_per_inv_casella"
+],
+"sempre": []
+},
+"carta": "f_0785.webp",
+"carta_retro": "0785.webp"
+},
+{
+"nome": "Foschia Velenosa",
+"attacco": "mischia",
+"danno": 3,
+"effetti": [
+"adiacente"
+],
+"retro": {
+"abilita": "",
+"soglia": 0,
+"successo": [],
+"fallimento": [
+"danno_extra:1"
+],
+"sempre": []
+},
+"carta": "f_0790.webp",
+"carta_retro": "0790.webp"
+},
+{
+"nome": "Evocazione",
+"attacco": "",
+"danno": 0,
+"effetti": [
+"azione:avvicina"
+],
+"retro": {
+"abilita": "sapienza",
+"soglia": 3,
+"successo": [],
+"fallimento": [
+"detriti:2"
+],
+"sempre": []
+},
+"carta": "f_0795.webp",
+"carta_retro": "0795.webp"
+},
+{
+"nome": "Esilio",
+"attacco": "",
+"danno": 0,
+"effetti": [
+"azione:allontana:3"
+],
+"retro": {
+"abilita": "sapienza",
+"soglia": 3,
+"successo": [],
+"fallimento": [
+"orrore_giu:1"
+],
+"sempre": []
+},
+"carta": "f_0800.webp",
+"carta_retro": "0800.webp"
+},
+{
+"nome": "Vincolo",
+"attacco": "",
+"danno": 0,
+"effetti": [
+"azione:costrizione"
+],
+"retro": {
+"abilita": "sapienza",
+"soglia": 3,
+"successo": [],
+"fallimento": [
+"orrore_giu:1"
+],
+"sempre": []
+},
+"carta": "f_0805.webp",
+"carta_retro": "0805.webp"
+},
+{
+"nome": "Intuizione Arcana",
+"attacco": "",
+"danno": 0,
+"effetti": [
+"azione:indizio_gittata:1"
+],
+"retro": {
+"abilita": "sapienza",
+"soglia": 2,
+"successo": [
+"indizio_gittata:1"
+],
+"fallimento": [],
+"sempre": []
+},
+"carta": "f_0810.webp",
+"carta_retro": "0810.webp"
+},
+{
+"nome": "Apprendimento Forzato",
+"attacco": "",
+"danno": 0,
+"effetti": [
+"azione:potenzia_gittata"
+],
+"retro": {
+"abilita": "sapienza",
+"soglia": 3,
+"successo": [],
+"fallimento": [
+"perdi_indizio:1"
+],
+"sempre": []
+},
+"carta": "f_0815.webp",
+"carta_retro": "0815.webp"
+},
+{
+"nome": "Avvizzimento",
+"attacco": "distanza",
+"danno": 2,
+"effetti": [],
+"retro": {
+"abilita": "",
+"soglia": 0,
+"successo": [],
+"fallimento": [
+"danno_giu:1"
+],
+"sempre": []
+},
+"carta": "f_0820.webp",
+"carta_retro": "0820.webp"
+},
+{
+"nome": "Fiamma Azzurra",
+"attacco": "distanza",
+"danno": 2,
+"effetti": [
+"luce"
+],
+"retro": {
+"abilita": "",
+"soglia": 0,
+"successo": [],
+"fallimento": [
+"orrore:1"
+],
+"sempre": []
+},
+"carta": "f_0825.webp",
+"carta_retro": "0825.webp"
+},
+{
+"nome": "Protezione della Carne",
+"attacco": "",
+"danno": 0,
+"effetti": [
+"azione:cura_danno_gittata:1"
+],
+"retro": {
+"abilita": "sapienza",
+"soglia": 2,
+"successo": [
+"gira_danno_gittata:1"
+],
+"fallimento": [
+"orrore_giu:1"
+],
+"sempre": []
+},
+"carta": "f_0830.webp",
+"carta_retro": "0830.webp"
+},
+{
+"nome": "Agonia",
+"attacco": "mischia",
+"danno": 5,
+"effetti": [],
+"retro": {
+"abilita": "",
+"soglia": 0,
+"successo": [],
+"fallimento": [
+"orrore_giu_gittata:1"
+],
+"sempre": []
+},
+"carta": "f_0835.webp",
+"carta_retro": "0835.webp"
+},
+{
+"nome": "Sondare il Vuoto",
+"attacco": "",
+"danno": 0,
+"effetti": [
+"azione:varco"
+],
+"retro": {
+"abilita": "sapienza",
+"soglia": 3,
+"successo": [
+"teletrasporto"
+],
+"fallimento": [
+"orrore_giu:1",
+"perso"
+],
+"sempre": []
+},
+"carta": "f_0840.webp",
+"carta_retro": "0840.webp"
+},
+{
+"nome": "Tempesta di Spiriti",
+"attacco": "distanza",
+"danno": 4,
+"effetti": [
+"subisci_danno_per_extra"
+],
+"retro": {
+"abilita": "",
+"soglia": 0,
+"successo": [],
+"fallimento": [
+"orrore_giu:2"
+],
+"sempre": []
+},
+"carta": "f_0845.webp",
+"carta_retro": "0845.webp"
+},
+{
+"nome": "Suggestione",
+"attacco": "",
+"danno": 0,
+"effetti": [
+"azione:azione_altro"
+],
+"retro": {
+"abilita": "sapienza",
+"soglia": 3,
+"successo": [
+"potenzia_scelta"
+],
+"fallimento": [
+"orrore_gittata:1"
+],
+"sempre": []
+},
+"carta": "f_0850.webp",
+"carta_retro": "0850.webp"
+},
+{
+"nome": "Nebbie di R'Yelh",
+"attacco": "",
+"danno": 0,
+"effetti": [
+"eludere_gira"
+],
+"retro": {
+"abilita": "sapienza",
+"soglia": 2,
+"successo": [],
+"fallimento": [
+"perdi_indizio:1"
+],
+"sempre": []
+},
+"carta": "f_0855.webp",
+"carta_retro": "0855.webp"
+},
+{
+"nome": "Eroismo",
+"attacco": "",
+"danno": 0,
+"effetti": [
+"azione:cura_orrore_gittata:1"
+],
+"retro": {
+"abilita": "sapienza",
+"soglia": 3,
+"successo": [
+"cura_orrore:1"
+],
+"fallimento": [
+"orrore_su:1"
+],
+"sempre": []
+},
+"carta": "f_0860.webp",
+"carta_retro": "0860.webp"
+},
+{
+"nome": "Piaga",
+"attacco": "distanza",
+"danno": 3,
+"effetti": [],
+"retro": {
+"abilita": "",
+"soglia": 0,
+"successo": [],
+"fallimento": [
+"altro_mostro_danno:3",
+"orrore_giu:1"
+],
+"sempre": []
+},
+"carta": "f_0865.webp",
+"carta_retro": "0865.webp"
+},
+{
+"nome": "Mente Superiore",
+"attacco": "",
+"danno": 0,
+"effetti": [
+"azione:concentrato_gittata"
+],
+"retro": {
+"abilita": "sapienza",
+"soglia": 3,
+"successo": [
+"indizio:1"
+],
+"fallimento": [
+"orrore_su:1"
+],
+"sempre": []
+},
+"carta": "f_0870.webp",
+"carta_retro": "0870.webp"
+}
+]

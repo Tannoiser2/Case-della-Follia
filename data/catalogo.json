@@ -1,0 +1,328 @@
+[
+ {
+  "nome": "1050 to Arkham",
+  "prodotto": "MAD27",
+  "testi": "SCENARIO_1050_TO_ARKHAM_MAD27",
+  "varianti": [
+   "1050_TO_ARKHAM_01A",
+   "1050_TO_ARKHAM_02A"
+  ],
+  "titolo": "L’Espresso per Arkham",
+  "descrizione": "Un semplice viaggio in treno verso Arkham si trasforma in una sfida pericolosa quando i passeggeri intorno a voi iniziano a scomparire. Dovrete fare luce sul mistero e scoprire cosa è accaduto agli altri passeggeri… prima che anche a voi tocchi la stessa sorte.",
+  "espansione": "Viaggi Terrificanti (espansione)"
+ },
+ {
+  "nome": "Astral Alchemy",
+  "prodotto": "MAD25",
+  "testi": "SCENARIO_ASTRAL_ALCHEMY_MAD25",
+  "varianti": [
+   "ASTRAL_ALCHEMY_01A",
+   "ASTRAL_ALCHEMY_01B",
+   "ASTRAL_ALCHEMY_01C",
+   "ASTRAL_ALCHEMY_02A",
+   "ASTRAL_ALCHEMY_02B",
+   "ASTRAL_ALCHEMY_03A",
+   "ASTRAL_ALCHEMY_03B"
+  ],
+  "titolo": "Alchimia Astrale",
+  "descrizione": "Creature provenienti da oltre le stelle sono giunte fino ad Arkham e ora infestano le austere aule della Miskatonic University. Facendo appello alle vostre forze e con l’aiuto dei migliori membri dell’accademia, dovrete respingere gli abomini astrali e ricacciarli da dove provengono.",
+  "espansione": "Strade di Arkham (espansione)"
+ },
+ {
+  "nome": "Behind Closed Doors",
+  "prodotto": "MAD26",
+  "testi": "SCENARIO_BEHIND_CLOSED_DOORS_MAD26",
+  "varianti": [
+   "BEHIND_CLOSED_DOORS_01A"
+  ],
+  "titolo": "Fuga dalla Loggia",
+  "descrizione": "Vi risvegliate in una fredda cella, con addosso soltanto i vostri abiti e qualche oggetto di poco conto nelle tasche. Attraverso le pareti sentite che altri sconosciuti in preda alla disperazione condividono la vostra sorte. Dovrete unire le forze per fuggire, altrimenti soccomberete al temibile fato che i vostri carcerieri hanno in serbo per voi.",
+  "espansione": "La Loggia del Crepuscolo (espansione)"
+ },
+ {
+  "nome": "Cult of Sentinel Hill",
+  "prodotto": "MAD22",
+  "testi": "SCENARIO_CULT_OF_SENTINEL_HILL_MAD22",
+  "varianti": [
+   "CULT_OF_SENTINEL_HILL_01A",
+   "CULT_OF_SENTINEL_HILL_01B",
+   "CULT_OF_SENTINEL_HILL_02A",
+   "CULT_OF_SENTINEL_HILL_03A"
+  ],
+  "titolo": "Il Culto del Colle Guardiano",
+  "descrizione": "Mentre investigate su alcune sventure recenti avvenute a Dunwich, alcuni degli abitanti si rivolgono contro di voi. Cosa vogliono fare i cultisti in cima al Colle Guardiano è un mistero, ma fermarli sembra essere l’unico modo per andarsene da lì.",
+  "espansione": "Visioni dall’Oblio (raccolta di miniature e tessere)"
+ },
+ {
+  "nome": "Cycle of Eternity",
+  "prodotto": "MAD20",
+  "testi": "SCENARIO_CYCLE_OF_ETERNITY_MAD20",
+  "varianti": [
+   "CYCLE_OF_ETERNITY_01A",
+   "CYCLE_OF_ETERNITY_01B",
+   "CYCLE_OF_ETERNITY_02A",
+   "CYCLE_OF_ETERNITY_02B",
+   "CYCLE_OF_ETERNITY_02C",
+   "CYCLE_OF_ETERNITY_03A",
+   "CYCLE_OF_ETERNITY_04A",
+   "CYCLE_OF_ETERNITY_05A",
+   "CYCLE_OF_ETERNITY_06A",
+   "CYCLE_OF_ETERNITY_07A",
+   "CYCLE_OF_ETERNITY_08A"
+  ],
+  "titolo": "Il Ciclo dell’Eternità",
+  "descrizione": "Dopo una serie di sparizioni, le vostre indagini vi conducono alla villa dei Vanderbilt durante il raduno di una particolare società astronomica. Riuscirete a svelare il mistero prima che il Ciclo dell’Eternità giunga a compimento ancora una volta?",
+  "espansione": "Le Case della Follia (gioco base)"
+ },
+ {
+  "nome": "Dark Reflections",
+  "prodotto": "MAD20",
+  "testi": "SCENARIO_DARK_REFLECTIONS_DLC",
+  "varianti": [
+   "DARK_REFLECTIONS_01A",
+   "DARK_REFLECTIONS_02A",
+   "DARK_REFLECTIONS_03A"
+  ],
+  "titolo": "Riflessi Oscuri",
+  "descrizione": "L’aspirante romanziera Ada Miller insisteva nell’affermare che qualcosa non andasse nella villa di campagna ereditata dalla prozia. Il suo editore credeva si trattasse soltanto della sua fervida immaginazione, finché la scrittrice non ha mancato una consegna… e il treno per Arkham che aveva giurato di prendere. Dovrete scoprire cosa ha provocato la scomparsa di Ada e di cosa aveva paura la donna in quell’isolata villa di campagna.",
+  "espansione": "Le Case della Follia (gioco base)"
+ },
+ {
+  "nome": "Dearly Departed",
+  "prodotto": "MAD21",
+  "testi": "SCENARIO_DEARLY_DEPARTED_MAD21",
+  "varianti": [
+   "DEARLY_DEPARTED_01A",
+   "DEARLY_DEPARTED_01B",
+   "DEARLY_DEPARTED_02A",
+   "DEARLY_DEPARTED_03A"
+  ],
+  "titolo": "La Scomparsa dei Cadaveri",
+  "descrizione": "I corpi delle persone recentemente scomparse stanno sparendo dagli obitori e dalle tombe di tutta la cittadina. Quello della Collina dell’Impiccato è il cimitero che ha subito più furti, è siete del tutto certi che non sia solo una coincidenza.",
+  "espansione": "Incubi Ricorrenti (raccolta di miniature e tessere)"
+ },
+ {
+  "nome": "Escape From Innsmouth",
+  "prodotto": "MAD20",
+  "testi": "SCENARIO_ESCAPE_FROM_INNSMOUTH_MAD20",
+  "varianti": [
+   "ESCAPE_FROM_INNSMOUTH_01A",
+   "ESCAPE_FROM_INNSMOUTH_02A"
+  ],
+  "titolo": "Fuga da Innsmouth",
+  "descrizione": "Un’ombra incombe su Innsmouth. Indagando sui misteriosi eventi che turbano quella cittadina costiera, attirate su di voi la collera di un nemico potente. Riuscirete a sopravvivere fino all’alba, a scoprire la verità e, soprattutto, a mettervi in salvo?",
+  "espansione": "Le Case della Follia (gioco base)"
+ },
+ {
+  "nome": "Gangs of Arkham",
+  "prodotto": "MAD25",
+  "testi": "SCENARIO_GANGS_OF_ARKHAM_MAD25",
+  "varianti": [
+   "GANGS_OF_ARKHAM_01A"
+  ],
+  "titolo": "Le Bande di Arkham",
+  "descrizione": "Dopo un violento omicidio, la tensione tra le bande degli Sheldon e degli O’Bannion è giunta all’apice. Le mutilazioni inflitte dall’assassino hanno qualcosa di innaturale e vi sentite obbligati a indagare. Riuscirete a scoprire la verità sull’omicidio prima che le bande cittadine si dichiarino guerra aperta?",
+  "espansione": "Strade di Arkham (espansione)"
+ },
+ {
+  "nome": "Gates of Silverwood Manor",
+  "prodotto": "MAD23",
+  "testi": "SCENARIO_GATES_OF_SILVERWOOD_MANOR_MAD23",
+  "varianti": [
+   "GATES_OF_SILVERWOOD_MANOR_01A",
+   "GATES_OF_SILVERWOOD_MANOR_02A"
+  ],
+  "titolo": "Alle Porte del Maniero Silverwood",
+  "descrizione": "L’agente Tetsuo Mori ha chiesto la vostra collaborazione per risolvere il caso di alcune persone scomparse. Nella speranza di poterlo aiutare, dovrete seguire le tracce di queste sparizioni fino all’unico luogo in comune tra esse: il misterioso Maniero Silverwood.",
+  "espansione": "Oltre la Soglia (espansione)"
+ },
+ {
+  "nome": "Hidden Depths",
+  "prodotto": "MAD27",
+  "testi": "SCENARIO_HIDDEN_DEPTHS_MAD27",
+  "varianti": [
+   "HIDDEN_DEPTHS_01A",
+   "HIDDEN_DEPTHS_02A"
+  ],
+  "titolo": "Abissi Nascosti",
+  "descrizione": "I motori della nave da crociera transoceanica RMS Morgana sono stati sabotati! Ora la nave sta affondando: avete poco tempo per mettervi in salvo e ancora meno per scoprire l’identità del sabotatore. Anche le alleanze di vecchia data saranno messe in dubbio nel corso della lotta per mettersi in salvo.",
+  "espansione": "Viaggi Terrificanti (espansione)"
+ },
+ {
+  "nome": "Ill-Fated Exhibit",
+  "prodotto": "MAD25",
+  "testi": "SCENARIO_ILL-FATED_EXHIBIT_MAD25",
+  "varianti": [
+   "ILL_FATED_EXHIBIT_01A",
+   "ILL_FATED_EXHIBIT_02A"
+  ],
+  "titolo": "La Mostra Maledetta",
+  "descrizione": "L’arrivo di una nuova mostra al Museo della Miskatonic è turbato dalle preoccupazioni dell’assistente curatrice, convinta che un nuovo artefatto stia provocando una serie di strane morti. Dovrete dedurre quale reliquia uccida coloro che la esaminano… prima che la maledizione colpisca anche voi.\\n\\nNota: Questo scenario è un giallo. I giocatori dovrebbero prendere appunti!",
+  "espansione": "Strade di Arkham (espansione)"
+ },
+ {
+  "nome": "Into the Dark",
+  "prodotto": "MAD28",
+  "testi": "SCENARIO_INTO_THE_DARK_MAD28",
+  "varianti": [
+   "INTO_THE_DARK_01A",
+   "INTO_THE_DARK_01B",
+   "INTO_THE_DARK_01C",
+   "INTO_THE_DARK_02A",
+   "INTO_THE_DARK_02B"
+  ],
+  "titolo": "Nell’Oscurità",
+  "descrizione": "Una spedizione in Sud America ha richiesto la vostra assistenza per le attività, ponendo però una curiosa regola: finché vi trovate nella giungla, dovete evitare l’oscurità a tutti i costi. Mentre il sole tramonta e la squadra della spedizione attende il vostro arrivo all’accampamento, non potete fare a meno di chiedevi cosa si celi dietro questa innocua superstizione.",
+  "espansione": "Il Sentiero del Serpente"
+ },
+ {
+  "nome": "Legends of the Serpent Temple",
+  "prodotto": "MAD28",
+  "testi": "SCENARIO_LEGENDS_OF_THE_SERPENT_TEMPLE_MAD28",
+  "varianti": [
+   "LEGENDS_OF_THE_SERPENT_TEMPLE_01A"
+  ],
+  "titolo": "Il Tempio Perduto di Yig",
+  "descrizione": "Nei loro antichi templi di pietra, i sacerdoti dei serpenti tentano di riforgiare il legame infranto con il loro dio, Yig. Il loro successo potrebbe segnare la fine dell’umanità, se non riuscirete a superare le misteriose prove del tempio e sventare i loro piani nefasti!",
+  "espansione": "Il Sentiero del Serpente"
+ },
+ {
+  "nome": "Mirror of a Man",
+  "prodotto": "MADR01",
+  "testi": "SCENARIO_MIRROR_OF_A_MAN_MADR01",
+  "varianti": [
+   "MIRROR_OF_A_MAN_01A",
+   "MIRROR_OF_A_MAN_01B",
+   "MIRROR_OF_A_MAN_01C",
+   "MIRROR_OF_A_MAN_01D",
+   "MIRROR_OF_A_MAN_02A",
+   "MIRROR_OF_A_MAN_02B",
+   "MIRROR_OF_A_MAN_03A",
+   "MIRROR_OF_A_MAN_04A",
+   "MIRROR_OF_A_MAN_05A",
+   "MIRROR_OF_A_MAN_07A",
+   "MIRROR_OF_A_MAN_08A"
+  ],
+  "titolo": "Lo Specchio di un Uomo",
+  "descrizione": "The new visiting professor at Miskatonic University has been causing quite a stir, claiming to have seen some kind of shape-changing beast. You plan to meet with the man to discuss the sightings, but you cannot decide which you dread more—that his claims are true, or that the professor's research into arcane and alchemical processes has corrupted his own body and mind.",
+  "espansione": ""
+ },
+ {
+  "nome": "Murder on the Stargazer Majestic",
+  "prodotto": "MAD27",
+  "testi": "SCENARIO_MURDER_ON_THE_STARGAZER_MAJESTIC_MAD27",
+  "varianti": [
+   "MURDER_ON_THE_STARGAZER_MAJESTIC_01A",
+   "MURDER_ON_THE_STARGAZER_MAJESTIC_02A",
+   "MURDER_ON_THE_STARGAZER_MAJESTIC_03A"
+  ],
+  "titolo": "Assassinio sullo Stargazer Majestic",
+  "descrizione": "Un brutale omicidio dà il via a un antico rituale a bordo dello Stargazer Majestic. Mentre una tempesta innaturale scuote il dirigibile di lusso, dovete scoprire l’identità dell’assassino prima che la trama della realtà si sfaldi.",
+  "espansione": "Viaggi Terrificanti (espansione)"
+ },
+ {
+  "nome": "Out of Time",
+  "prodotto": "MAD20",
+  "testi": "SCENARIO_OUT_OF_TIME_DLC",
+  "varianti": [
+   "OUT_OF_TIME_01A",
+   "OUT_OF_TIME_02A",
+   "OUT_OF_TIME_03A",
+   "OUT_OF_TIME_04A"
+  ],
+  "titolo": "Destini Intrecciati",
+  "descrizione": "Lady Helena, la donna che vi ha ingaggiato, scompare oltre un portale sfavillante proprio sotto i vostri occhi! Il varco sta per richiudersi e avete soltanto pochi istanti per decidere: chi la seguirà nell’ignoto? Riuscirete a collaborare anche dopo essere stati separati?",
+  "espansione": "Le Case della Follia (gioco base)"
+ },
+ {
+  "nome": "Rising Tide",
+  "prodotto": "MAD20",
+  "testi": "SCENARIO_RISING_TIDE_MAD20",
+  "varianti": [
+   "RISING_TIDE_01A"
+  ],
+  "titolo": "Alta Marea",
+  "descrizione": "Presto a Innsmouth sarà celebrato un orrendo rituale. Una lettera misteriosa fa il nome di sei sospetti, ma sia i veri colpevoli che la natura del rituale restano ignoti. La marea si sta alzando a Innsmouth: dovrete scoprire i pericolosi segreti della cittadina prima che sia troppo tardi.",
+  "espansione": "Le Case della Follia (gioco base)"
+ },
+ {
+  "nome": "Shattered Bonds",
+  "prodotto": "MAD20",
+  "testi": "SCENARIO_SHATTERED_BONDS_MAD20",
+  "varianti": [
+   "SHATTERED_BONDS_01A",
+   "SHATTERED_BONDS_01B",
+   "SHATTERED_BONDS_02A",
+   "SHATTERED_BONDS_03A"
+  ],
+  "titolo": "Legami Infranti",
+  "descrizione": "Dopo essere tornata da una vacanza nelle isole del sud, Grace Bechman, una vostra vecchia conoscenza, vi ha contattato supplicandovi di aiutarla. Qualcosa di mostruoso dà la caccia alla sua famiglia: dovrete riparare i vincoli spezzati che un tempo proteggevano il mondo e difendere la famiglia Bechman da un destino orrendo.",
+  "espansione": "Le Case della Follia (gioco base)"
+ },
+ {
+  "nome": "The Jungle Awakens",
+  "prodotto": "MAD28",
+  "testi": "SCENARIO_THE_JUNGLE_AWAKENS_MAD28",
+  "varianti": [
+   "THE_JUNGLE_AWAKENS_01A",
+   "THE_JUNGLE_AWAKENS_02A",
+   "THE_JUNGLE_AWAKENS_03A"
+  ],
+  "titolo": "Il Risveglio della Giungla",
+  "descrizione": "In una festa in giardino ad Arkham, il padrone di casa esibisce le sue ultime acquisizioni recuperate durante una spedizione in Sud America. Ma quando i prati ben curati e le siepi potate vengono misteriosamente sopraffatte da rampicanti, felci e giganteschi alberi della giungla, gli ospiti scoprono che portare via certe reliquie da quelle terre può avere conseguenze disastrose…",
+  "espansione": "Il Sentiero del Serpente"
+ },
+ {
+  "nome": "The Twilight Diadem",
+  "prodotto": "MAD26",
+  "testi": "SCENARIO_THE_TWILIGHT_DIADEM_MAD26",
+  "varianti": [
+   "THE_TWILIGHT_DIADEM_01A",
+   "THE_TWILIGHT_DIADEM_02A"
+  ],
+  "titolo": "Il Diadema del Crepuscolo",
+  "descrizione": "Ogni anno le vie di Arkham si illuminano per festeggiare la Fiera del Crepuscolo, organizzata e sovvenzionata dalla Loggia del Crepuscolo d’Argento. Tuttavia, Mary Ann Chase ha scoperto un agghiacciante segreto dietro la facciata delle celebrazioni. Avrete il coraggio di opporvi alla ricca e potente Loggia del Crepuscolo d’Argento, o le sue trame reclameranno un’altra anima innocente?",
+  "espansione": "La Loggia del Crepuscolo (espansione)"
+ },
+ {
+  "nome": "Turn of a Page",
+  "prodotto": "MADRDLC01",
+  "testi": "SCENARIO_TURN_OF_A_PAGE_MADRDLC01",
+  "varianti": [
+   "TURN_OF_A_PAGE_01A",
+   "TURN_OF_A_PAGE_02A",
+   "TURN_OF_A_PAGE_03A"
+  ],
+  "titolo": "Voltare Pagina",
+  "descrizione": "Una bottega di esoterismo locale è recentemente entrata in possesso di alcuni artefatti recuperati dagli abissi marini. La bottega stessa ha la reputazione di essere teatro di strani avvenimenti, ma un investigatore coraggioso potrebbe riuscire a mettere le mani su uno o più di questi potenti oggetti e prepararsi... alla minaccia che incombe su Arkham.\\n\\nScenario collegato alla narrativa di Arkham Horror: Il Gioco di Carte",
+  "espansione": ""
+ },
+ {
+  "nome": "Vengeful Impulses",
+  "prodotto": "MAD23",
+  "testi": "SCENARIO_VENGEFUL_IMPULSES_MAD23",
+  "varianti": [
+   "VENGEFUL_IMPULSES_01A",
+   "VENGEFUL_IMPULSES_01B"
+  ],
+  "titolo": "Impulsi Vendicativi",
+  "descrizione": "Una vecchia conoscenza di nome Thomas Carvey ha richiesto il piacere della vostra presenza a una cena di gala: tra gli altri invitati c’è anche qualcuno che secondo Carvey starebbe tramando per eliminarlo. Usando la festa come copertura, scoprite il colpevole e il movente di questo piano malvagio.",
+  "espansione": "Oltre la Soglia (espansione)"
+ },
+ {
+  "nome": "What Lies Within",
+  "prodotto": "MAD20",
+  "testi": "SCENARIO_WHAT_LIES_WITHIN_MAD20",
+  "varianti": [
+   "WHAT_LIES_WITHIN_01A",
+   "WHAT_LIES_WITHIN_02A",
+   "WHAT_LIES_WITHIN_03A",
+   "WHAT_LIES_WITHIN_04A",
+   "WHAT_LIES_WITHIN_05A",
+   "WHAT_LIES_WITHIN_06A"
+  ],
+  "titolo": "Il Male Nascosto",
+  "descrizione": "È stato commesso un omicidio nel Southside, ma qualcosa ha spaventato la polizia, allontanandola dalla scena. Un vostro amico nelle forze dell’ordine, preoccupato che gli uomini di pattuglia possano sprecare del tempo prezioso, vi invita a dare un’occhiata ufficiosa in giro.",
+  "espansione": "Le Case della Follia (gioco base)"
+ }
+]

@@ -1,0 +1,370 @@
+{
+ "Segugio di Tindalos": {
+  "consapevolezza": 6,
+  "orrore": 5,
+  "forza": 3,
+  "tratto": "intangibile",
+  "modelli": [
+   "MONSTER_HOUND_OF_TINDALOS"
+  ]
+ },
+ "Strega": {
+  "consapevolezza": 3,
+  "orrore": 2,
+  "forza": 2,
+  "tratto": "",
+  "modelli": [
+   "MONSTER_WITCH"
+  ]
+ },
+ "Figlio di Dagon": {
+  "consapevolezza": 4,
+  "orrore": 3,
+  "forza": 2,
+  "tratto": "",
+  "modelli": [
+   "UNIQUE_MONSTER_CHILD_OF_DAGON"
+  ]
+ },
+ "Orrore di Dunwich": {
+  "consapevolezza": 7,
+  "orrore": 9,
+  "forza": 5,
+  "tratto": "",
+  "modelli": [
+   "UNIQUE_MONSTER_BEAST",
+   "UNIQUE_MONSTER_DUNWICH_HORROR",
+   "UNIQUE_MONSTER_BEAST (CTHONIAN)",
+   "UNIQUE_MONSTER_BEAST (DARK YOUNG)",
+   "UNIQUE_MONSTER_BEAST (JOURNEYS)",
+   "UNIQUE_MONSTER_BEAST (SERPENT)",
+   "UNIQUE_MONSTER_BEAST (SHOGGOTH)",
+   "UNIQUE_MONSTER_BEAST (STREETS)"
+  ]
+ },
+ "Zombie": {
+  "consapevolezza": 2,
+  "orrore": 4,
+  "forza": 2,
+  "tratto": "",
+  "modelli": [
+   "MONSTER_ZOMBIE"
+  ]
+ },
+ "Lloigor": {
+  "consapevolezza": 7,
+  "orrore": 9,
+  "forza": 5,
+  "tratto": "",
+  "modelli": [
+   "MONSTER_LLOIGOR"
+  ]
+ },
+ "Capo del Culto": {
+  "consapevolezza": 4,
+  "orrore": 3,
+  "forza": 2,
+  "tratto": "",
+  "modelli": [
+   "UNIQUE_MONSTER_CULT_LEADER"
+  ]
+ },
+ "Vampiro Stellare": {
+  "consapevolezza": 4,
+  "orrore": 6,
+  "forza": 3,
+  "tratto": "intangibile",
+  "modelli": [
+   "MONSTER_STAR_VAMPIRE"
+  ]
+ },
+ "Scheletro": {
+  "consapevolezza": 2,
+  "orrore": 4,
+  "forza": 2,
+  "tratto": "acquatico",
+  "modelli": [
+   "MONSTER_SKELETON"
+  ]
+ },
+ "Uomo Serpente": {
+  "consapevolezza": 4,
+  "orrore": 3,
+  "forza": 3,
+  "tratto": "",
+  "modelli": [
+   "MONSTER_SERPENT_PERSON"
+  ]
+ },
+ "Strisciante": {
+  "consapevolezza": 2,
+  "orrore": 4,
+  "forza": 4,
+  "tratto": "",
+  "modelli": [
+   "MONSTER_CRAWLING_ONE"
+  ]
+ },
+ "Mago": {
+  "consapevolezza": 4,
+  "orrore": 3,
+  "forza": 2,
+  "tratto": "",
+  "modelli": [
+   "UNIQUE_MONSTER_WIZARD"
+  ]
+ },
+ "Druido Oscuro": {
+  "consapevolezza": 3,
+  "orrore": 2,
+  "forza": 2,
+  "tratto": "",
+  "modelli": [
+   "MONSTER_DARK_DRUID"
+  ]
+ },
+ "Progenie Stellare": {
+  "consapevolezza": 5,
+  "orrore": 8,
+  "forza": 5,
+  "tratto": "volante",
+  "modelli": [
+   "MONSTER_STAR_SPAWN"
+  ]
+ },
+ "Cultista": {
+  "consapevolezza": 3,
+  "orrore": 1,
+  "forza": 2,
+  "tratto": "",
+  "modelli": [
+   "MONSTER_CULTIST"
+  ]
+ },
+ "Rivoltosi": {
+  "consapevolezza": 7,
+  "orrore": 4,
+  "forza": 4,
+  "tratto": "",
+  "modelli": [
+   "MONSTER_RIOT"
+  ]
+ },
+ "Progenie Informe": {
+  "consapevolezza": 4,
+  "orrore": 6,
+  "forza": 4,
+  "tratto": "",
+  "modelli": [
+   "MONSTER_FORMLESS_SPAWN"
+  ]
+ },
+ "Guardiano del Tempio": {
+  "consapevolezza": 4,
+  "orrore": 4,
+  "forza": 5,
+  "tratto": "inarrestabile",
+  "modelli": [
+   "MONSTER_TEMPLE_GUARDIAN"
+  ]
+ },
+ "Cucciolo Oscuro": {
+  "consapevolezza": 4,
+  "orrore": 7,
+  "forza": 5,
+  "tratto": "",
+  "modelli": [
+   "MONSTER_DARK_YOUNG"
+  ]
+ },
+ "Sgherro": {
+  "consapevolezza": 2,
+  "orrore": 1,
+  "forza": 2,
+  "tratto": "",
+  "modelli": [
+   "MONSTER_HIRED_GUN"
+  ]
+ },
+ "Warlock": {
+  "consapevolezza": 3,
+  "orrore": 3,
+  "forza": 2,
+  "tratto": "",
+  "modelli": [
+   "MONSTER_WARLOCK"
+  ]
+ },
+ "Sacerdote di Dagon": {
+  "consapevolezza": 4,
+  "orrore": 3,
+  "forza": 2,
+  "tratto": "",
+  "modelli": [
+   "UNIQUE_MONSTER_PRIEST_OF_DAGON"
+  ]
+ },
+ "Ibrido del Profondo": {
+  "consapevolezza": 3,
+  "orrore": 1,
+  "forza": 2,
+  "tratto": "",
+  "modelli": [
+   "MONSTER_DEEP_ONE_HYBRID"
+  ]
+ },
+ "Servitore": {
+  "consapevolezza": 3,
+  "orrore": 4,
+  "forza": 2,
+  "tratto": "",
+  "modelli": [
+   "MONSTER_THRALL"
+  ]
+ },
+ "Abitatore del Profondo": {
+  "consapevolezza": 3,
+  "orrore": 4,
+  "forza": 2,
+  "tratto": "acquatico",
+  "modelli": [
+   "MONSTER_DEEP_ONE"
+  ]
+ },
+ "Progenie del Capro": {
+  "consapevolezza": 4,
+  "orrore": 3,
+  "forza": 2,
+  "tratto": "",
+  "modelli": [
+   "MONSTER_GOAT_SPAWN"
+  ]
+ },
+ "Orrido Persecutore": {
+  "consapevolezza": 5,
+  "orrore": 6,
+  "forza": 3,
+  "tratto": "volante",
+  "modelli": [
+   "MONSTER_HUNTING_HORROR"
+  ]
+ },
+ "Maniaco": {
+  "consapevolezza": 5,
+  "orrore": 1,
+  "forza": 2,
+  "tratto": "inarrestabile",
+  "modelli": [
+   "MONSTER_MANIAC"
+  ]
+ },
+ "Serpente Piumato": {
+  "consapevolezza": 3,
+  "orrore": 2,
+  "forza": 2,
+  "tratto": "volante",
+  "modelli": [
+   "MONSTER_FEATHERED_SERPENT"
+  ]
+ },
+ "Mi-go": {
+  "consapevolezza": 6,
+  "orrore": 4,
+  "forza": 3,
+  "tratto": "volante",
+  "modelli": [
+   "MONSTER_MI_GO"
+  ]
+ },
+ "Fantasma": {
+  "consapevolezza": 2,
+  "orrore": 5,
+  "forza": 1,
+  "tratto": "intangibile",
+  "modelli": [
+   "MONSTER_GHOST"
+  ]
+ },
+ "Shoggoth": {
+  "consapevolezza": 3,
+  "orrore": 6,
+  "forza": 4,
+  "tratto": "",
+  "modelli": [
+   "MONSTER_SHOGGOTH"
+  ]
+ },
+ "Errante Dimensionale": {
+  "consapevolezza": 4,
+  "orrore": 5,
+  "forza": 2,
+  "tratto": "intangibile",
+  "modelli": [
+   "MONSTER_DIMENSIONAL_SHAMBLER"
+  ]
+ },
+ "Antico Basilisco": {
+  "consapevolezza": 6,
+  "orrore": 5,
+  "forza": 5,
+  "tratto": "",
+  "modelli": [
+   "MONSTER_ANCIENT_BASILISK",
+   "UNIQUE_MONSTER_WLW_ANCIENT_BASILISK"
+  ]
+ },
+ "Wraith": {
+  "consapevolezza": 2,
+  "orrore": 6,
+  "forza": 1,
+  "tratto": "intangibile",
+  "modelli": [
+   "MONSTER_WRAITH"
+  ]
+ },
+ "Byakhee": {
+  "consapevolezza": 4,
+  "orrore": 3,
+  "forza": 2,
+  "tratto": "volante",
+  "modelli": [
+   "MONSTER_BYAKHEE"
+  ]
+ },
+ "Figlia del Capro": {
+  "consapevolezza": 3,
+  "orrore": 1,
+  "forza": 2,
+  "tratto": "",
+  "modelli": [
+   "MONSTER_CHILD_OF_THE_GOAT"
+  ]
+ },
+ "Magro Notturno": {
+  "consapevolezza": 6,
+  "orrore": 5,
+  "forza": 3,
+  "tratto": "volante",
+  "modelli": [
+   "MONSTER_NIGHTGAUNT"
+  ]
+ },
+ "Cacciatore del Profondo": {
+  "consapevolezza": 4,
+  "orrore": 5,
+  "forza": 4,
+  "tratto": "acquatico",
+  "modelli": [
+   "MONSTER_HUNTING_DEEP_ONE"
+  ]
+ },
+ "Cthoniano": {
+  "consapevolezza": 4,
+  "orrore": 7,
+  "forza": 5,
+  "tratto": "",
+  "modelli": [
+   "MONSTER_CTHONIAN"
+  ]
+ }
+}

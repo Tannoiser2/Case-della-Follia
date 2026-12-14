@@ -1,0 +1,782 @@
+[
+ {
+  "id": "wilson_richards",
+  "nome": "Wilson Richards",
+  "titolo": "Il Tuttofare",
+  "salute": 8,
+  "sanita": 6,
+  "abilita": {
+   "forza": 5,
+   "agilita": 4,
+   "osservazione": 3,
+   "sapienza": 2,
+   "influenza": 4,
+   "volonta": 3
+  },
+  "capacita": "dopo_orrore_concentrato",
+  "testo": "Dopo che hai effettuato una prova di orrore, diventa concentrato.",
+  "carta": "0880.webp",
+  "ritratto": "res://assets/ritratti/circle_investigator_wilson_richards.webp",
+  "femmina": false
+ },
+ {
+  "id": "akachi_onyele",
+  "nome": "Akachi Onyele",
+  "titolo": "La Sciamana",
+  "salute": 6,
+  "sanita": 8,
+  "abilita": {
+   "forza": 3,
+   "agilita": 2,
+   "osservazione": 4,
+   "sapienza": 4,
+   "influenza": 3,
+   "volonta": 5
+  },
+  "capacita": "indizi_protetti",
+  "testo": "Gli effetti non possono farti scartare indizi, se non lo desideri.",
+  "carta": "0881.webp",
+  "ritratto": "res://assets/ritratti/circle_investigator_akachi_onyele.webp",
+  "femmina": true
+ },
+ {
+  "id": "preston_fairmont",
+  "nome": "Preston Fairmont",
+  "titolo": "Il Milionario",
+  "salute": 8,
+  "sanita": 6,
+  "abilita": {
+   "forza": 4,
+   "agilita": 4,
+   "osservazione": 3,
+   "sapienza": 2,
+   "influenza": 5,
+   "volonta": 3
+  },
+  "capacita": "oggetto_cura_orrore",
+  "testo": "Una volta per round, quando ottieni un oggetto, puoi girare a faccia in giù 1 orrore o scartare 1 orrore a faccia in giù.",
+  "carta": "0882.webp",
+  "ritratto": "res://assets/ritratti/circle_investigator_preston_fairmont.webp",
+  "femmina": false
+ },
+ {
+  "id": "minh_thi_phan",
+  "nome": "Minh Thi Phan",
+  "titolo": "La Segretaria",
+  "salute": 7,
+  "sanita": 7,
+  "abilita": {
+   "forza": 3,
+   "agilita": 4,
+   "osservazione": 4,
+   "sapienza": 3,
+   "influenza": 4,
+   "volonta": 3
+  },
+  "capacita": "ritira_dado_gittata",
+  "testo": "Una volta per round, quando effettuate una prova, tu o un altro investigatore entro gittata potete ripetere il tiro di 1 dado.",
+  "carta": "0883.webp",
+  "ritratto": "res://assets/ritratti/circle_investigator_minh_thi_phan.webp",
+  "femmina": false
+ },
+ {
+  "id": "padre_mateo",
+  "nome": "Padre Mateo",
+  "titolo": "Il Sacerdote",
+  "salute": 6,
+  "sanita": 8,
+  "abilita": {
+   "forza": 3,
+   "agilita": 3,
+   "osservazione": 2,
+   "sapienza": 4,
+   "influenza": 4,
+   "volonta": 5
+  },
+  "capacita": "az_concentra_altro",
+  "testo": "Azione: un altro investigatore entro gittata diventa concentrato. Puoi attivare questa capacità solo una volta per round.",
+  "carta": "0884.webp",
+  "ritratto": "res://assets/ritratti/circle_investigator_father_mateo.webp",
+  "femmina": false
+ },
+ {
+  "id": "agatha_crane",
+  "nome": "Agatha Crane",
+  "titolo": "La Parapsicologa",
+  "salute": 5,
+  "sanita": 9,
+  "abilita": {
+   "forza": 2,
+   "agilita": 3,
+   "osservazione": 4,
+   "sapienza": 5,
+   "influenza": 3,
+   "volonta": 4
+  },
+  "capacita": "dopo_orrore_indizio",
+  "testo": "Dopo che hai effettuato una prova di orrore, ottieni 1 indizio.",
+  "carta": "0885.webp",
+  "ritratto": "res://assets/ritratti/circle_investigator_agatha_crane.webp",
+  "femmina": true
+ },
+ {
+  "id": "rita_young",
+  "nome": "Rita Young",
+  "titolo": "L'Atleta",
+  "salute": 9,
+  "sanita": 5,
+  "abilita": {
+   "forza": 5,
+   "agilita": 4,
+   "osservazione": 3,
+   "sapienza": 3,
+   "influenza": 2,
+   "volonta": 4
+  },
+  "capacita": "movimento_extra",
+  "testo": "Come parte di un'azione di movimento, puoi muoverti di 1 casella aggiuntiva.",
+  "carta": "0886.webp",
+  "ritratto": "res://assets/ritratti/circle_investigator_rita_young.webp",
+  "femmina": false
+ },
+ {
+  "id": "wendy_adams",
+  "nome": "Wendy Adams",
+  "titolo": "La Monella",
+  "salute": 6,
+  "sanita": 8,
+  "abilita": {
+   "forza": 3,
+   "agilita": 5,
+   "osservazione": 4,
+   "sapienza": 3,
+   "influenza": 3,
+   "volonta": 3
+  },
+  "capacita": "immune_stordito_immobilizzato",
+  "testo": "Non puoi diventare stordita o immobilizzata.",
+  "carta": "0887.webp",
+  "ritratto": "res://assets/ritratti/circle_investigator_wendy_adams.webp",
+  "femmina": true
+ },
+ {
+  "id": "william_yorick",
+  "nome": "William Yorick",
+  "titolo": "Il Becchino",
+  "salute": 7,
+  "sanita": 7,
+  "abilita": {
+   "forza": 4,
+   "agilita": 3,
+   "osservazione": 4,
+   "sapienza": 3,
+   "influenza": 3,
+   "volonta": 4
+  },
+  "capacita": "mostro_sconfitto_indizio",
+  "testo": "Quando un mostro è sconfitto, ottieni 1 indizio.",
+  "carta": "0888.webp",
+  "ritratto": "res://assets/ritratti/circle_investigator_william_yorick.webp",
+  "femmina": false
+ },
+ {
+  "id": "carson_sinclair",
+  "nome": "Carson Sinclair",
+  "titolo": "Il Maggiordomo",
+  "salute": 8,
+  "sanita": 6,
+  "abilita": {
+   "forza": 3,
+   "agilita": 2,
+   "osservazione": 5,
+   "sapienza": 4,
+   "influenza": 4,
+   "volonta": 3
+  },
+  "capacita": "az_azione_altro",
+  "testo": "Azione: un altro investigatore entro gittata può effettuare 1 azione. Puoi attivare questa capacità solo una volta per round.",
+  "carta": "0889.webp",
+  "ritratto": "res://assets/ritratti/circle_investigator_carson_sinclair.webp",
+  "femmina": false
+ },
+ {
+  "id": "leo_anderson",
+  "nome": "Leo Anderson",
+  "titolo": "Il Capo della Spedizione",
+  "salute": 7,
+  "sanita": 7,
+  "abilita": {
+   "forza": 4,
+   "agilita": 4,
+   "osservazione": 4,
+   "sapienza": 2,
+   "influenza": 3,
+   "volonta": 4
+  },
+  "capacita": "muovi_altro",
+  "testo": "Una volta per round, quando effettui un'azione di movimento, un altro investigatore può muoversi di 1 casella.",
+  "carta": "0890.webp",
+  "ritratto": "res://assets/ritratti/circle_investigator_leo_anderson.webp",
+  "femmina": false
+ },
+ {
+  "id": "daniela_reyes",
+  "nome": "Daniela Reyes",
+  "titolo": "Il Meccanico",
+  "salute": 8,
+  "sanita": 6,
+  "abilita": {
+   "forza": 5,
+   "agilita": 4,
+   "osservazione": 3,
+   "sapienza": 3,
+   "influenza": 3,
+   "volonta": 3
+  },
+  "capacita": "rompicapo_premio",
+  "testo": "Quando un rompicapo è risolto, puoi ottenere 2 indizi oppure scartare 1 orrore.",
+  "carta": "0891.webp",
+  "ritratto": "res://assets/ritratti/circle_investigator_daniela_reyes.webp",
+  "femmina": true
+ },
+ {
+  "id": "ursula_downs",
+  "nome": "Ursula Downs",
+  "titolo": "L'Esploratrice",
+  "salute": 7,
+  "sanita": 7,
+  "abilita": {
+   "forza": 3,
+   "agilita": 4,
+   "osservazione": 4,
+   "sapienza": 4,
+   "influenza": 3,
+   "volonta": 3
+  },
+  "capacita": "esplora_muovi",
+  "testo": "Una volta per round, prima o dopo aver effettuato un'azione di esplorazione o aver risolto gli effetti di un segnalino vista, puoi muoverti di 1 casella.",
+  "carta": "0892.webp",
+  "ritratto": "res://assets/ritratti/circle_investigator_ursula_downs.webp",
+  "femmina": true
+ },
+ {
+  "id": "norman_withers",
+  "nome": "Norman Withers",
+  "titolo": "L'Astronomo",
+  "salute": 6,
+  "sanita": 8,
+  "abilita": {
+   "forza": 3,
+   "agilita": 3,
+   "osservazione": 4,
+   "sapienza": 4,
+   "influenza": 2,
+   "volonta": 5
+  },
+  "capacita": "az_esterno_indizi",
+  "testo": "Azione: se ti trovi in una casella esterna, ottieni 2 indizi oppure scarta 1 orrore. Puoi attivare questa capacità solo una volta per round.",
+  "carta": "0893.webp",
+  "ritratto": "res://assets/ritratti/circle_investigator_norman_withers.webp",
+  "femmina": false
+ },
+ {
+  "id": "carolyn_fern",
+  "nome": "Carolyn Fern",
+  "titolo": "La Psicologa",
+  "salute": 6,
+  "sanita": 8,
+  "abilita": {
+   "forza": 3,
+   "agilita": 2,
+   "osservazione": 4,
+   "sapienza": 3,
+   "influenza": 4,
+   "volonta": 5
+  },
+  "capacita": "az_cura_orrore",
+  "testo": "Azione: tu o un altro investigatore entro gittata girate a faccia in giù 1 orrore o scartate 1 orrore a faccia in giù.",
+  "carta": "0894.webp",
+  "ritratto": "res://assets/ritratti/circle_investigator_carolyn_fern.webp",
+  "femmina": true
+ },
+ {
+  "id": "darrell_simmons",
+  "nome": "Darrell Simmons",
+  "titolo": "Il Fotografo",
+  "salute": 8,
+  "sanita": 6,
+  "abilita": {
+   "forza": 3,
+   "agilita": 4,
+   "osservazione": 5,
+   "sapienza": 3,
+   "influenza": 3,
+   "volonta": 3
+  },
+  "capacita": "indizio_concentrato",
+  "testo": "Una volta per round, quando stai per ottenere un indizio, puoi invece diventare concentrato.",
+  "carta": "0896.webp",
+  "ritratto": "res://assets/ritratti/circle_investigator_darrell_simmons.webp",
+  "femmina": false
+ },
+ {
+  "id": "vincent_lee",
+  "nome": "Vincent Lee",
+  "titolo": "Il Dottore",
+  "salute": 8,
+  "sanita": 6,
+  "abilita": {
+   "forza": 4,
+   "agilita": 2,
+   "osservazione": 4,
+   "sapienza": 3,
+   "influenza": 4,
+   "volonta": 4
+  },
+  "capacita": "az_cura_danno",
+  "testo": "Azione: tu o un altro investigatore entro gittata girate a faccia in giù 1 danno o scartate 1 danno a faccia in giù.",
+  "carta": "0897.webp",
+  "ritratto": "res://assets/ritratti/circle_investigator_vincent_lee.webp",
+  "femmina": false
+ },
+ {
+  "id": "amanda_sharpe",
+  "nome": "Amanda Sharpe",
+  "titolo": "La Studentessa",
+  "salute": 7,
+  "sanita": 7,
+  "abilita": {
+   "forza": 3,
+   "agilita": 3,
+   "osservazione": 4,
+   "sapienza": 4,
+   "influenza": 3,
+   "volonta": 4
+  },
+  "capacita": "rompicapo_mosse",
+  "testo": "Quando tenti di risolvere un rompicapo, puoi effettuare 2 mosse di rompicapo aggiuntive.",
+  "carta": "0898.webp",
+  "ritratto": "res://assets/ritratti/circle_investigator_amanda_sharpe.webp",
+  "femmina": true
+ },
+ {
+  "id": "bob_jenkins",
+  "nome": "Bob Jenkins",
+  "titolo": "Il Venditore",
+  "salute": 7,
+  "sanita": 7,
+  "abilita": {
+   "forza": 3,
+   "agilita": 3,
+   "osservazione": 4,
+   "sapienza": 2,
+   "influenza": 5,
+   "volonta": 4
+  },
+  "capacita": "persona_cura_orrore",
+  "testo": "Una volta per round, quando spendi un'azione per interagire con una persona, puoi girare a faccia in giù 1 orrore o scartare 1 orrore a faccia in giù.",
+  "carta": "0899.webp",
+  "ritratto": "res://assets/ritratti/circle_investigator_bob_jenkins.webp",
+  "femmina": false
+ },
+ {
+  "id": "monterey_jack",
+  "nome": "Monterey Jack",
+  "titolo": "L'Archeologo",
+  "salute": 8,
+  "sanita": 6,
+  "abilita": {
+   "forza": 5,
+   "agilita": 3,
+   "osservazione": 4,
+   "sapienza": 3,
+   "influenza": 3,
+   "volonta": 3
+  },
+  "capacita": "altri_no_eludere",
+  "testo": "Gli altri investigatori nella tua casella non hanno bisogno di eludere i mostri.",
+  "carta": "0900.webp",
+  "ritratto": "res://assets/ritratti/circle_investigator_monterey_jack.webp",
+  "femmina": false
+ },
+ {
+  "id": "mandy_thompson",
+  "nome": "Mandy Thompson",
+  "titolo": "La Ricercatrice",
+  "salute": 6,
+  "sanita": 8,
+  "abilita": {
+   "forza": 2,
+   "agilita": 3,
+   "osservazione": 5,
+   "sapienza": 4,
+   "influenza": 4,
+   "volonta": 3
+  },
+  "capacita": "indizio_extra",
+  "testo": "Una volta per round, quando ottieni 1 indizio, ottieni 1 indizio aggiuntivo.",
+  "carta": "0901.webp",
+  "ritratto": "res://assets/ritratti/circle_investigator_mandy_thompson.webp",
+  "femmina": true
+ },
+ {
+  "id": "finn_edwards",
+  "nome": "Finn Edwards",
+  "titolo": "Il Contrabbandiere",
+  "salute": 8,
+  "sanita": 6,
+  "abilita": {
+   "forza": 3,
+   "agilita": 3,
+   "osservazione": 4,
+   "sapienza": 3,
+   "influenza": 4,
+   "volonta": 4
+  },
+  "capacita": "ricerca_muovi",
+  "testo": "Una volta per round, puoi muoverti di 1 casella prima o dopo aver effettuato un'azione di ricerca.",
+  "carta": "0902.webp",
+  "ritratto": "res://assets/ritratti/circle_investigator_finn_edwards.webp",
+  "femmina": false
+ },
+ {
+  "id": "tommy_muldoon",
+  "nome": "Tommy Muldoon",
+  "titolo": "Il Poliziotto Novizio",
+  "salute": 7,
+  "sanita": 7,
+  "abilita": {
+   "forza": 4,
+   "agilita": 4,
+   "osservazione": 4,
+   "sapienza": 2,
+   "influenza": 4,
+   "volonta": 3
+  },
+  "capacita": "inizia_becky",
+  "testo": "Inizi la partita con l'oggetto unico Becky.",
+  "carta": "0903.webp",
+  "ritratto": "res://assets/ritratti/circle_investigator_tommy_muldoon.webp",
+  "femmina": false
+ },
+ {
+  "id": "diana_stanley",
+  "nome": "Diana Stanley",
+  "titolo": "La Cultista Pentita",
+  "salute": 8,
+  "sanita": 6,
+  "abilita": {
+   "forza": 3,
+   "agilita": 4,
+   "osservazione": 4,
+   "sapienza": 5,
+   "influenza": 3,
+   "volonta": 2
+  },
+  "capacita": "riduci_orrore",
+  "testo": "Se stai per subire 2 o più orrori, subisci invece 1 orrore in meno.",
+  "carta": "0904.webp",
+  "ritratto": "res://assets/ritratti/circle_investigator_diana_stanley.webp",
+  "femmina": true
+ },
+ {
+  "id": "marie_lambeau",
+  "nome": "Marie Lambeau",
+  "titolo": "La Showgirl",
+  "salute": 6,
+  "sanita": 8,
+  "abilita": {
+   "forza": 3,
+   "agilita": 4,
+   "osservazione": 2,
+   "sapienza": 4,
+   "influenza": 5,
+   "volonta": 3
+  },
+  "capacita": "incantesimo_gratis",
+  "testo": "All'inizio del tuo turno, puoi lanciare un incantesimo senza spendere un'azione.",
+  "carta": "0905.webp",
+  "ritratto": "res://assets/ritratti/circle_investigator_marie_lambeau.webp",
+  "femmina": true
+ },
+ {
+  "id": "charlie_kane",
+  "nome": "Charlie Kane",
+  "titolo": "Il Politico",
+  "salute": 5,
+  "sanita": 9,
+  "abilita": {
+   "forza": 3,
+   "agilita": 2,
+   "osservazione": 4,
+   "sapienza": 3,
+   "influenza": 5,
+   "volonta": 4
+  },
+  "capacita": "persona_converti",
+  "testo": "Quando sei entro gittata da una persona, puoi convertire 1 indizio-lente in 1 successo. Una volta per prova.",
+  "carta": "0906.webp",
+  "ritratto": "res://assets/ritratti/circle_investigator_charlie_kane.webp",
+  "femmina": false
+ },
+ {
+  "id": "lily_chen",
+  "nome": "Lily Chen",
+  "titolo": "L'Artista Marziale",
+  "salute": 7,
+  "sanita": 7,
+  "abilita": {
+   "forza": 4,
+   "agilita": 4,
+   "osservazione": 3,
+   "sapienza": 3,
+   "influenza": 3,
+   "volonta": 4
+  },
+  "capacita": "disarmato_danni",
+  "testo": "Quando attacchi senza armi, se un mostro sta per subire 1 o più danni, subisce 2 danni aggiuntivi.",
+  "carta": "0907.webp",
+  "ritratto": "res://assets/ritratti/circle_investigator_lily_chen.webp",
+  "femmina": true
+ },
+ {
+  "id": "jim_culver",
+  "nome": "Jim Culver",
+  "titolo": "Il Musicista",
+  "salute": 6,
+  "sanita": 8,
+  "abilita": {
+   "forza": 3,
+   "agilita": 3,
+   "osservazione": 3,
+   "sapienza": 4,
+   "influenza": 4,
+   "volonta": 4
+  },
+  "capacita": "inizia_tromba",
+  "testo": "Inizia la partita con l'oggetto unico Tromba Dorata.",
+  "carta": "0908.webp",
+  "ritratto": "res://assets/ritratti/circle_investigator_jim_culver.webp",
+  "femmina": false
+ },
+ {
+  "id": "agnes_baker",
+  "nome": "Agnes Baker",
+  "titolo": "La Cameriera",
+  "salute": 7,
+  "sanita": 7,
+  "abilita": {
+   "forza": 2,
+   "agilita": 3,
+   "osservazione": 4,
+   "sapienza": 5,
+   "influenza": 4,
+   "volonta": 3
+  },
+  "capacita": "inizia_tempesta",
+  "testo": "Inizia la partita con l'incantesimo Tempesta di Spiriti.",
+  "carta": "0909.webp",
+  "ritratto": "res://assets/ritratti/circle_investigator_agnes_baker.webp",
+  "femmina": true
+ },
+ {
+  "id": "silas_marsh",
+  "nome": "Silas Marsh",
+  "titolo": "Il Marinaio",
+  "salute": 9,
+  "sanita": 5,
+  "abilita": {
+   "forza": 4,
+   "agilita": 5,
+   "osservazione": 4,
+   "sapienza": 2,
+   "influenza": 3,
+   "volonta": 3
+  },
+  "capacita": "ritira_orrore",
+  "testo": "Una volta per round, quando risolvi una prova, puoi girare a faccia in su 1 orrore per ripetere il tiro di 1 tuo dado oppure di tutti i tuoi dadi.",
+  "carta": "0910.webp",
+  "ritratto": "res://assets/ritratti/circle_investigator_silas_marsh.webp",
+  "femmina": false
+ },
+ {
+  "id": "trish_scarborough",
+  "nome": "Trish Scarborough",
+  "titolo": "La Spia",
+  "salute": 8,
+  "sanita": 6,
+  "abilita": {
+   "forza": 4,
+   "agilita": 4,
+   "osservazione": 5,
+   "sapienza": 2,
+   "influenza": 3,
+   "volonta": 3
+  },
+  "capacita": "ricerca_converti",
+  "testo": "Una volta per round, quando effettui un'azione di ricerca, puoi convertire fino a 2 indizi-lente in successi.",
+  "carta": "0911.webp",
+  "ritratto": "res://assets/ritratti/circle_investigator_trish_scarborough.webp",
+  "femmina": true
+ },
+ {
+  "id": "gloria_goldberg",
+  "nome": "Gloria Goldberg",
+  "titolo": "La Scrittrice",
+  "salute": 7,
+  "sanita": 7,
+  "abilita": {
+   "forza": 2,
+   "agilita": 3,
+   "osservazione": 4,
+   "sapienza": 4,
+   "influenza": 4,
+   "volonta": 4
+  },
+  "capacita": "turno_indizio",
+  "testo": "All'inizio del tuo turno, se non hai indizi, ottieni 1 indizio.",
+  "carta": "0912.webp",
+  "ritratto": "res://assets/ritratti/circle_investigator_gloria_goldberg.webp",
+  "femmina": true
+ },
+ {
+  "id": "ashcan_pete",
+  "nome": "Ashcan Pete",
+  "titolo": "Il Vagabondo",
+  "salute": 7,
+  "sanita": 7,
+  "abilita": {
+   "forza": 4,
+   "agilita": 4,
+   "osservazione": 4,
+   "sapienza": 3,
+   "influenza": 2,
+   "volonta": 4
+  },
+  "capacita": "inizia_duke",
+  "testo": "Inizia la partita con l'oggetto unico Duke.",
+  "carta": "0913.webp",
+  "ritratto": "res://assets/ritratti/circle_investigator_ashcan_pete.webp",
+  "femmina": false
+ },
+ {
+  "id": "jenny_barnes",
+  "nome": "Jenny Barnes",
+  "titolo": "La Dilettante",
+  "salute": 8,
+  "sanita": 6,
+  "abilita": {
+   "forza": 3,
+   "agilita": 4,
+   "osservazione": 3,
+   "sapienza": 3,
+   "influenza": 5,
+   "volonta": 3
+  },
+  "capacita": "az_senza_indizi",
+  "testo": "Azione: se non hai indizi, ottieni 2 indizi e scarta 1 orrore.",
+  "carta": "0914.webp",
+  "ritratto": "res://assets/ritratti/circle_investigator_jenny_barnes.webp",
+  "femmina": true
+ },
+ {
+  "id": "michael_mcglen",
+  "nome": "Michael McGlen",
+  "titolo": "Il Gangster",
+  "salute": 9,
+  "sanita": 5,
+  "abilita": {
+   "forza": 5,
+   "agilita": 3,
+   "osservazione": 4,
+   "sapienza": 2,
+   "influenza": 3,
+   "volonta": 4
+  },
+  "capacita": "mostro_sconfitto_concentrato",
+  "testo": "Quando un mostro è sconfitto, diventa concentrato.",
+  "carta": "0915.webp",
+  "ritratto": "res://assets/ritratti/circle_investigator_michael_mcglen.webp",
+  "femmina": false
+ },
+ {
+  "id": "kate_winthrop",
+  "nome": "Kate Winthrop",
+  "titolo": "La Scienziata",
+  "salute": 6,
+  "sanita": 8,
+  "abilita": {
+   "forza": 3,
+   "agilita": 3,
+   "osservazione": 5,
+   "sapienza": 4,
+   "influenza": 3,
+   "volonta": 3
+  },
+  "capacita": "inizia_stabilizzatore",
+  "testo": "Inizia la partita con l'oggetto unico Stabilizzatore di Flusso.",
+  "carta": "0916.webp",
+  "ritratto": "res://assets/ritratti/circle_investigator_kate_winthrop.webp",
+  "femmina": true
+ },
+ {
+  "id": "sorella_mary",
+  "nome": "Sorella Mary",
+  "titolo": "La Suora",
+  "salute": 6,
+  "sanita": 8,
+  "abilita": {
+   "forza": 3,
+   "agilita": 3,
+   "osservazione": 3,
+   "sapienza": 4,
+   "influenza": 3,
+   "volonta": 5
+  },
+  "capacita": "altro_converti",
+  "testo": "Una volta per round, quando effettua una prova, un altro investigatore entro gittata può convertire 1 indizio-lente in 1 successo.",
+  "carta": "0917.webp",
+  "ritratto": "res://assets/ritratti/circle_investigator_sister_mary.webp",
+  "femmina": true
+ },
+ {
+  "id": "harvey_walters",
+  "nome": "Harvey Walters",
+  "titolo": "Il Professore",
+  "salute": 5,
+  "sanita": 9,
+  "abilita": {
+   "forza": 3,
+   "agilita": 2,
+   "osservazione": 4,
+   "sapienza": 4,
+   "influenza": 4,
+   "volonta": 4
+  },
+  "capacita": "az_indizio_altro",
+  "testo": "Azione: un altro investigatore entro gittata ottiene 1 indizio. Puoi attivare questa capacità solo una volta per round.",
+  "carta": "0918.webp",
+  "ritratto": "res://assets/ritratti/circle_investigator_harvey_walters.webp",
+  "femmina": false
+ },
+ {
+  "id": "joe_diamond",
+  "nome": "Joe Diamond",
+  "titolo": "Il Detective",
+  "salute": 8,
+  "sanita": 6,
+  "abilita": {
+   "forza": 4,
+   "agilita": 5,
+   "osservazione": 3,
+   "sapienza": 3,
+   "influenza": 3,
+   "volonta": 3
+  },
+  "capacita": "converti_doppio",
+  "testo": "Quando spendi 1 indizio per convertire 1 indizio-lente in 1 successo, puoi invece convertire fino a 2 indizi-lente in 2 successi.",
+  "carta": "0919.webp",
+  "ritratto": "res://assets/ritratti/circle_investigator_joe_diamond.webp",
+  "femmina": false
+ }
+]

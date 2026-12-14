@@ -1,0 +1,2543 @@
+[
+{
+"gruppo": "Deck",
+"nome": "",
+"tipo": "carta",
+"file": "0047.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "",
+"tipo": "carta",
+"file": "0048.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "",
+"tipo": "carta",
+"file": "0049.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "",
+"tipo": "carta",
+"file": "0050.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "",
+"tipo": "carta",
+"file": "0051.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "",
+"tipo": "carta",
+"file": "0052.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "",
+"tipo": "carta",
+"file": "0053.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "",
+"tipo": "carta",
+"file": "0054.webp",
+"retro": ""
+},
+{
+"gruppo": "Mostri",
+"nome": "Segugio di tindalos",
+"tipo": "Custom_Tile",
+"file": "0335.webp",
+"retro": "r_0335.webp"
+},
+{
+"gruppo": "Mostri",
+"nome": "Strega",
+"tipo": "Custom_Tile",
+"file": "0337.webp",
+"retro": "r_0337.webp"
+},
+{
+"gruppo": "Mostri",
+"nome": "Figlio di dagon",
+"tipo": "Custom_Tile",
+"file": "0340.webp",
+"retro": "r_0340.webp"
+},
+{
+"gruppo": "Mostri",
+"nome": "Orrore di Dunwich",
+"tipo": "Custom_Tile",
+"file": "0341.webp",
+"retro": "r_0341.webp"
+},
+{
+"gruppo": "Mostri",
+"nome": "Zombie",
+"tipo": "Custom_Tile",
+"file": "0348.webp",
+"retro": "r_0348.webp"
+},
+{
+"gruppo": "Mostri",
+"nome": "Lloigor",
+"tipo": "Custom_Tile",
+"file": "0349.webp",
+"retro": "r_0349.webp"
+},
+{
+"gruppo": "Mostri",
+"nome": "Capo del culto",
+"tipo": "Custom_Tile",
+"file": "0350.webp",
+"retro": "r_0350.webp"
+},
+{
+"gruppo": "Mostri",
+"nome": "Vampiro stellare",
+"tipo": "Custom_Tile",
+"file": "0357.webp",
+"retro": "r_0357.webp"
+},
+{
+"gruppo": "Mostri",
+"nome": "Scheletro",
+"tipo": "Custom_Tile",
+"file": "0358.webp",
+"retro": "r_0358.webp"
+},
+{
+"gruppo": "Mostri",
+"nome": "Uomo serpente",
+"tipo": "Custom_Tile",
+"file": "0360.webp",
+"retro": "r_0360.webp"
+},
+{
+"gruppo": "Mostri",
+"nome": "Strisciante",
+"tipo": "Custom_Tile",
+"file": "0361.webp",
+"retro": "r_0361.webp"
+},
+{
+"gruppo": "Mostri",
+"nome": "Mago",
+"tipo": "Custom_Tile",
+"file": "0362.webp",
+"retro": "r_0362.webp"
+},
+{
+"gruppo": "Mostri",
+"nome": "Druido oscuro",
+"tipo": "Custom_Tile",
+"file": "0364.webp",
+"retro": "r_0364.webp"
+},
+{
+"gruppo": "Mostri",
+"nome": "Progenie stelalare",
+"tipo": "Custom_Tile",
+"file": "0365.webp",
+"retro": "r_0365.webp"
+},
+{
+"gruppo": "Mostri",
+"nome": "Cultista",
+"tipo": "Custom_Tile",
+"file": "0367.webp",
+"retro": "r_0367.webp"
+},
+{
+"gruppo": "Mostri",
+"nome": "Rivoltosi",
+"tipo": "Custom_Tile",
+"file": "0368.webp",
+"retro": "r_0368.webp"
+},
+{
+"gruppo": "Mostri",
+"nome": "Progenie informe",
+"tipo": "Custom_Tile",
+"file": "0369.webp",
+"retro": "r_0369.webp"
+},
+{
+"gruppo": "Mostri",
+"nome": "Guardiano del tempio",
+"tipo": "Custom_Tile",
+"file": "0370.webp",
+"retro": "r_0370.webp"
+},
+{
+"gruppo": "Mostri",
+"nome": "Cucciolo Oscuro",
+"tipo": "Custom_Tile",
+"file": "0371.webp",
+"retro": "r_0371.webp"
+},
+{
+"gruppo": "Mostri",
+"nome": "Sgherro",
+"tipo": "Custom_Tile",
+"file": "0373.webp",
+"retro": "r_0373.webp"
+},
+{
+"gruppo": "Mostri",
+"nome": "Warlock",
+"tipo": "Custom_Tile",
+"file": "0374.webp",
+"retro": "r_0374.webp"
+},
+{
+"gruppo": "Mostri",
+"nome": "Sacerdote di dagon",
+"tipo": "Custom_Tile",
+"file": "0375.webp",
+"retro": "r_0375.webp"
+},
+{
+"gruppo": "Mostri",
+"nome": "Ibrido del profondo",
+"tipo": "Custom_Tile",
+"file": "0377.webp",
+"retro": "r_0377.webp"
+},
+{
+"gruppo": "Mostri",
+"nome": "Servitore",
+"tipo": "Custom_Tile",
+"file": "0378.webp",
+"retro": "r_0378.webp"
+},
+{
+"gruppo": "Mostri",
+"nome": "Abitatore del Profondo",
+"tipo": "Custom_Tile",
+"file": "0379.webp",
+"retro": "r_0379.webp"
+},
+{
+"gruppo": "Mostri",
+"nome": "Progenie del capro",
+"tipo": "Custom_Tile",
+"file": "0380.webp",
+"retro": "r_0380.webp"
+},
+{
+"gruppo": "Mostri",
+"nome": "Orrido Persecutore",
+"tipo": "Custom_Tile",
+"file": "0383.webp",
+"retro": "r_0383.webp"
+},
+{
+"gruppo": "Mostri",
+"nome": "Maniaco",
+"tipo": "Custom_Tile",
+"file": "0387.webp",
+"retro": "r_0387.webp"
+},
+{
+"gruppo": "Mostri",
+"nome": "Serpente piumato",
+"tipo": "Custom_Tile",
+"file": "0389.webp",
+"retro": "r_0389.webp"
+},
+{
+"gruppo": "Mostri",
+"nome": "Mi-go",
+"tipo": "Custom_Tile",
+"file": "0390.webp",
+"retro": "r_0390.webp"
+},
+{
+"gruppo": "Mostri",
+"nome": "Fantasma",
+"tipo": "Custom_Tile",
+"file": "0392.webp",
+"retro": "r_0392.webp"
+},
+{
+"gruppo": "Mostri",
+"nome": "Shoggoth",
+"tipo": "Custom_Tile",
+"file": "0395.webp",
+"retro": "r_0395.webp"
+},
+{
+"gruppo": "Mostri",
+"nome": "Errante Dimensionale",
+"tipo": "Custom_Tile",
+"file": "0396.webp",
+"retro": "r_0396.webp"
+},
+{
+"gruppo": "Mostri",
+"nome": "Antico Basilisco",
+"tipo": "Custom_Tile",
+"file": "0397.webp",
+"retro": "r_0397.webp"
+},
+{
+"gruppo": "Mostri",
+"nome": "Wraith",
+"tipo": "Custom_Tile",
+"file": "0398.webp",
+"retro": "r_0398.webp"
+},
+{
+"gruppo": "Mostri",
+"nome": "Byakhee",
+"tipo": "Custom_Tile",
+"file": "0399.webp",
+"retro": "r_0399.webp"
+},
+{
+"gruppo": "Mostri",
+"nome": "Figlia_del_capro",
+"tipo": "Custom_Tile",
+"file": "0400.webp",
+"retro": "r_0400.webp"
+},
+{
+"gruppo": "Mostri",
+"nome": "Magro notturno",
+"tipo": "Custom_Tile",
+"file": "0402.webp",
+"retro": "r_0402.webp"
+},
+{
+"gruppo": "Mostri",
+"nome": "Cacciatore del profondo",
+"tipo": "Custom_Tile",
+"file": "0403.webp",
+"retro": "r_0403.webp"
+},
+{
+"gruppo": "Mostri",
+"nome": "Cthoniano",
+"tipo": "Custom_Tile",
+"file": "0405.webp",
+"retro": "r_0405.webp"
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Chiave D'argento",
+"tipo": "carta",
+"file": "0406.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Componenti Rituali",
+"tipo": "carta",
+"file": "0407.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Scatola del Rompicato",
+"tipo": "carta",
+"file": "0408.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Prove Fotografiche",
+"tipo": "carta",
+"file": "0409.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Vecchio Diario",
+"tipo": "carta",
+"file": "0410.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Vecchie Chiavi",
+"tipo": "carta",
+"file": "0411.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Lampada ad Olio",
+"tipo": "carta",
+"file": "0412.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Anello Mancante",
+"tipo": "carta",
+"file": "0413.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Rete da pesca",
+"tipo": "carta",
+"file": "0414.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Manette",
+"tipo": "carta",
+"file": "0415.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Prove Incriminanti",
+"tipo": "carta",
+"file": "0416.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Chiave di Ottone",
+"tipo": "carta",
+"file": "0417.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Corda",
+"tipo": "carta",
+"file": "0418.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Prove Circostanziali",
+"tipo": "carta",
+"file": "0419.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Prove Inconfutabili",
+"tipo": "carta",
+"file": "0420.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Simbolo del Culto",
+"tipo": "carta",
+"file": "0421.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Duke",
+"tipo": "carta",
+"file": "0422.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Stabilizzatore di Flusso",
+"tipo": "carta",
+"file": "0423.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Reperto di Autopsia",
+"tipo": "carta",
+"file": "0424.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Chiave D'Oro",
+"tipo": "carta",
+"file": "0425.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Pietra Grottesca",
+"tipo": "carta",
+"file": "0426.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Pietra Grottesca",
+"tipo": "carta",
+"file": "0427.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Pietra Grottesca",
+"tipo": "carta",
+"file": "0428.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Pietra Grottesca",
+"tipo": "carta",
+"file": "0429.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Pietra Grottesca",
+"tipo": "carta",
+"file": "0430.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Diario Del Cultista",
+"tipo": "carta",
+"file": "0431.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Becky",
+"tipo": "carta",
+"file": "0432.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Flauto D'ossa",
+"tipo": "carta",
+"file": "0433.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "De Vermis Mysteriis",
+"tipo": "carta",
+"file": "0434.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Registro",
+"tipo": "carta",
+"file": "0435.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Idolo Misterioso",
+"tipo": "carta",
+"file": "0436.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Vecchia Mappa",
+"tipo": "carta",
+"file": "0437.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Calendario Stellare",
+"tipo": "carta",
+"file": "0438.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Forziere di Pietra",
+"tipo": "carta",
+"file": "0439.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Strana Tavoletta",
+"tipo": "carta",
+"file": "0440.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Anello dell'Adepto",
+"tipo": "carta",
+"file": "0441.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Anello dell'Adepto",
+"tipo": "carta",
+"file": "0442.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Anello dell'Adepto",
+"tipo": "carta",
+"file": "0443.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Anello dell'Adepto",
+"tipo": "carta",
+"file": "0444.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Anello dell'Adepto",
+"tipo": "carta",
+"file": "0445.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Diadema del Crepuscolo",
+"tipo": "carta",
+"file": "0446.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Serpente di Citrino",
+"tipo": "carta",
+"file": "0447.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Coccodrillo di Giada",
+"tipo": "carta",
+"file": "0448.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Giaguaro di Ossidiana",
+"tipo": "carta",
+"file": "0449.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Aquila di Turchere",
+"tipo": "carta",
+"file": "0450.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Serpente Misterioso",
+"tipo": "carta",
+"file": "0451.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Biglietto",
+"tipo": "carta",
+"file": "0452.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Sacchetto del Vuoto",
+"tipo": "carta",
+"file": "0453.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Tromba Dorata",
+"tipo": "carta",
+"file": "0454.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Carburante",
+"tipo": "carta",
+"file": "0455.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Carburante",
+"tipo": "carta",
+"file": "0456.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "Carburante",
+"tipo": "carta",
+"file": "0457.webp",
+"retro": ""
+},
+{
+"gruppo": "Oggetti Unici",
+"nome": "",
+"tipo": "carta",
+"file": "0458.webp",
+"retro": ""
+},
+{
+"gruppo": "Impazzito",
+"nome": "",
+"tipo": "carta",
+"file": "0459.webp",
+"retro": ""
+},
+{
+"gruppo": "Impazzito",
+"nome": "",
+"tipo": "carta",
+"file": "0460.webp",
+"retro": ""
+},
+{
+"gruppo": "Impazzito",
+"nome": "",
+"tipo": "carta",
+"file": "0461.webp",
+"retro": ""
+},
+{
+"gruppo": "Impazzito",
+"nome": "",
+"tipo": "carta",
+"file": "0462.webp",
+"retro": ""
+},
+{
+"gruppo": "Impazzito",
+"nome": "",
+"tipo": "carta",
+"file": "0463.webp",
+"retro": ""
+},
+{
+"gruppo": "Impazzito",
+"nome": "",
+"tipo": "carta",
+"file": "0464.webp",
+"retro": ""
+},
+{
+"gruppo": "Impazzito",
+"nome": "",
+"tipo": "carta",
+"file": "0465.webp",
+"retro": ""
+},
+{
+"gruppo": "Impazzito",
+"nome": "",
+"tipo": "carta",
+"file": "0466.webp",
+"retro": ""
+},
+{
+"gruppo": "Impazzito",
+"nome": "",
+"tipo": "carta",
+"file": "0467.webp",
+"retro": ""
+},
+{
+"gruppo": "Impazzito",
+"nome": "",
+"tipo": "carta",
+"file": "0468.webp",
+"retro": ""
+},
+{
+"gruppo": "Impazzito",
+"nome": "",
+"tipo": "carta",
+"file": "0469.webp",
+"retro": ""
+},
+{
+"gruppo": "Impazzito",
+"nome": "",
+"tipo": "carta",
+"file": "0470.webp",
+"retro": ""
+},
+{
+"gruppo": "Impazzito",
+"nome": "",
+"tipo": "carta",
+"file": "0471.webp",
+"retro": ""
+},
+{
+"gruppo": "Impazzito",
+"nome": "",
+"tipo": "carta",
+"file": "0472.webp",
+"retro": ""
+},
+{
+"gruppo": "Impazzito",
+"nome": "",
+"tipo": "carta",
+"file": "0473.webp",
+"retro": ""
+},
+{
+"gruppo": "Impazzito",
+"nome": "",
+"tipo": "carta",
+"file": "0474.webp",
+"retro": ""
+},
+{
+"gruppo": "Impazzito",
+"nome": "",
+"tipo": "carta",
+"file": "0475.webp",
+"retro": ""
+},
+{
+"gruppo": "Impazzito",
+"nome": "",
+"tipo": "carta",
+"file": "0476.webp",
+"retro": ""
+},
+{
+"gruppo": "Impazzito",
+"nome": "",
+"tipo": "carta",
+"file": "0477.webp",
+"retro": ""
+},
+{
+"gruppo": "Impazzito",
+"nome": "",
+"tipo": "carta",
+"file": "0478.webp",
+"retro": ""
+},
+{
+"gruppo": "Impazzito",
+"nome": "",
+"tipo": "carta",
+"file": "0479.webp",
+"retro": ""
+},
+{
+"gruppo": "Impazzito",
+"nome": "",
+"tipo": "carta",
+"file": "0480.webp",
+"retro": ""
+},
+{
+"gruppo": "Impazzito",
+"nome": "",
+"tipo": "carta",
+"file": "0481.webp",
+"retro": ""
+},
+{
+"gruppo": "Impazzito",
+"nome": "",
+"tipo": "carta",
+"file": "0482.webp",
+"retro": ""
+},
+{
+"gruppo": "Impazzito",
+"nome": "",
+"tipo": "carta",
+"file": "0483.webp",
+"retro": ""
+},
+{
+"gruppo": "Impazzito",
+"nome": "",
+"tipo": "carta",
+"file": "0484.webp",
+"retro": ""
+},
+{
+"gruppo": "Avvelenato",
+"nome": "",
+"tipo": "carta",
+"file": "0607.webp",
+"retro": ""
+},
+{
+"gruppo": "Avvelenato",
+"nome": "",
+"tipo": "carta",
+"file": "0608.webp",
+"retro": ""
+},
+{
+"gruppo": "Avvelenato",
+"nome": "",
+"tipo": "carta",
+"file": "0609.webp",
+"retro": ""
+},
+{
+"gruppo": "Avvelenato",
+"nome": "",
+"tipo": "carta",
+"file": "0610.webp",
+"retro": ""
+},
+{
+"gruppo": "Avvelenato",
+"nome": "",
+"tipo": "carta",
+"file": "0611.webp",
+"retro": ""
+},
+{
+"gruppo": "Perso nel Tempo e nello Spazio",
+"nome": "",
+"tipo": "carta",
+"file": "0612.webp",
+"retro": ""
+},
+{
+"gruppo": "Perso nel Tempo e nello Spazio",
+"nome": "",
+"tipo": "carta",
+"file": "0613.webp",
+"retro": ""
+},
+{
+"gruppo": "Perso nel Tempo e nello Spazio",
+"nome": "",
+"tipo": "carta",
+"file": "0614.webp",
+"retro": ""
+},
+{
+"gruppo": "Perso nel Tempo e nello Spazio",
+"nome": "",
+"tipo": "carta",
+"file": "0615.webp",
+"retro": ""
+},
+{
+"gruppo": "Perso nel Tempo e nello Spazio",
+"nome": "",
+"tipo": "carta",
+"file": "0616.webp",
+"retro": ""
+},
+{
+"gruppo": "Ipnotizzato",
+"nome": "",
+"tipo": "carta",
+"file": "0617.webp",
+"retro": ""
+},
+{
+"gruppo": "Ipnotizzato",
+"nome": "",
+"tipo": "carta",
+"file": "0618.webp",
+"retro": ""
+},
+{
+"gruppo": "Ipnotizzato",
+"nome": "",
+"tipo": "carta",
+"file": "0619.webp",
+"retro": ""
+},
+{
+"gruppo": "Ipnotizzato",
+"nome": "",
+"tipo": "carta",
+"file": "0620.webp",
+"retro": ""
+},
+{
+"gruppo": "Ipnotizzato",
+"nome": "",
+"tipo": "carta",
+"file": "0621.webp",
+"retro": ""
+},
+{
+"gruppo": "Ferito",
+"nome": "",
+"tipo": "carta",
+"file": "0622.webp",
+"retro": ""
+},
+{
+"gruppo": "Ferito",
+"nome": "",
+"tipo": "carta",
+"file": "0623.webp",
+"retro": ""
+},
+{
+"gruppo": "Ferito",
+"nome": "",
+"tipo": "carta",
+"file": "0624.webp",
+"retro": ""
+},
+{
+"gruppo": "Ferito",
+"nome": "",
+"tipo": "carta",
+"file": "0625.webp",
+"retro": ""
+},
+{
+"gruppo": "Ferito",
+"nome": "",
+"tipo": "carta",
+"file": "0626.webp",
+"retro": ""
+},
+{
+"gruppo": "Stordito",
+"nome": "",
+"tipo": "carta",
+"file": "0627.webp",
+"retro": ""
+},
+{
+"gruppo": "Stordito",
+"nome": "",
+"tipo": "carta",
+"file": "0628.webp",
+"retro": ""
+},
+{
+"gruppo": "Stordito",
+"nome": "",
+"tipo": "carta",
+"file": "0629.webp",
+"retro": ""
+},
+{
+"gruppo": "Stordito",
+"nome": "",
+"tipo": "carta",
+"file": "0630.webp",
+"retro": ""
+},
+{
+"gruppo": "Stordito",
+"nome": "",
+"tipo": "carta",
+"file": "0631.webp",
+"retro": ""
+},
+{
+"gruppo": "Immobilizzato",
+"nome": "",
+"tipo": "carta",
+"file": "0632.webp",
+"retro": ""
+},
+{
+"gruppo": "Immobilizzato",
+"nome": "",
+"tipo": "carta",
+"file": "0633.webp",
+"retro": ""
+},
+{
+"gruppo": "Immobilizzato",
+"nome": "",
+"tipo": "carta",
+"file": "0634.webp",
+"retro": ""
+},
+{
+"gruppo": "Immobilizzato",
+"nome": "",
+"tipo": "carta",
+"file": "0635.webp",
+"retro": ""
+},
+{
+"gruppo": "Immobilizzato",
+"nome": "",
+"tipo": "carta",
+"file": "0636.webp",
+"retro": ""
+},
+{
+"gruppo": "Teso",
+"nome": "",
+"tipo": "carta",
+"file": "0637.webp",
+"retro": ""
+},
+{
+"gruppo": "Teso",
+"nome": "",
+"tipo": "carta",
+"file": "0638.webp",
+"retro": ""
+},
+{
+"gruppo": "Teso",
+"nome": "",
+"tipo": "carta",
+"file": "0639.webp",
+"retro": ""
+},
+{
+"gruppo": "Teso",
+"nome": "",
+"tipo": "carta",
+"file": "0640.webp",
+"retro": ""
+},
+{
+"gruppo": "Teso",
+"nome": "",
+"tipo": "carta",
+"file": "0641.webp",
+"retro": ""
+},
+{
+"gruppo": "Virtuoso",
+"nome": "",
+"tipo": "carta",
+"file": "0642.webp",
+"retro": ""
+},
+{
+"gruppo": "Virtuoso",
+"nome": "",
+"tipo": "carta",
+"file": "0643.webp",
+"retro": ""
+},
+{
+"gruppo": "Virtuoso",
+"nome": "",
+"tipo": "carta",
+"file": "0644.webp",
+"retro": ""
+},
+{
+"gruppo": "Virtuoso",
+"nome": "",
+"tipo": "carta",
+"file": "0645.webp",
+"retro": ""
+},
+{
+"gruppo": "Virtuoso",
+"nome": "",
+"tipo": "carta",
+"file": "0646.webp",
+"retro": ""
+},
+{
+"gruppo": "Concentrato",
+"nome": "",
+"tipo": "carta",
+"file": "0647.webp",
+"retro": ""
+},
+{
+"gruppo": "Concentrato",
+"nome": "",
+"tipo": "carta",
+"file": "0648.webp",
+"retro": ""
+},
+{
+"gruppo": "Concentrato",
+"nome": "",
+"tipo": "carta",
+"file": "0649.webp",
+"retro": ""
+},
+{
+"gruppo": "Concentrato",
+"nome": "",
+"tipo": "carta",
+"file": "0650.webp",
+"retro": ""
+},
+{
+"gruppo": "Concentrato",
+"nome": "",
+"tipo": "carta",
+"file": "0651.webp",
+"retro": ""
+},
+{
+"gruppo": "Frastornato",
+"nome": "",
+"tipo": "carta",
+"file": "0652.webp",
+"retro": ""
+},
+{
+"gruppo": "Frastornato",
+"nome": "",
+"tipo": "carta",
+"file": "0653.webp",
+"retro": ""
+},
+{
+"gruppo": "Frastornato",
+"nome": "",
+"tipo": "carta",
+"file": "0654.webp",
+"retro": ""
+},
+{
+"gruppo": "Frastornato",
+"nome": "",
+"tipo": "carta",
+"file": "0655.webp",
+"retro": ""
+},
+{
+"gruppo": "Frastornato",
+"nome": "",
+"tipo": "carta",
+"file": "0656.webp",
+"retro": ""
+},
+{
+"gruppo": "Impavido",
+"nome": "",
+"tipo": "carta",
+"file": "0657.webp",
+"retro": ""
+},
+{
+"gruppo": "Impavido",
+"nome": "",
+"tipo": "carta",
+"file": "0658.webp",
+"retro": ""
+},
+{
+"gruppo": "Impavido",
+"nome": "",
+"tipo": "carta",
+"file": "0659.webp",
+"retro": ""
+},
+{
+"gruppo": "Impavido",
+"nome": "",
+"tipo": "carta",
+"file": "0660.webp",
+"retro": ""
+},
+{
+"gruppo": "Impavido",
+"nome": "",
+"tipo": "carta",
+"file": "0661.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Siero Rinvigorente",
+"tipo": "carta",
+"file": "0668.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Dadi Truccati",
+"tipo": "carta",
+"file": "0669.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Giubbotto Antiproiettile",
+"tipo": "carta",
+"file": "0670.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Bisturi",
+"tipo": "carta",
+"file": "0671.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Pozione Lunare",
+"tipo": "carta",
+"file": "0672.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Revolver a Canna Corta",
+"tipo": "carta",
+"file": "0673.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Estratto Oculare",
+"tipo": "carta",
+"file": "0674.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Succo Mutageno",
+"tipo": "carta",
+"file": "0675.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Stimolante Mentale",
+"tipo": "carta",
+"file": "0676.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Fiaschetta",
+"tipo": "carta",
+"file": "0677.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Thrmos",
+"tipo": "carta",
+"file": "0678.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Tomo degli Orrori",
+"tipo": "carta",
+"file": "0679.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Rasoio",
+"tipo": "carta",
+"file": "0680.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Lama Incantata",
+"tipo": "carta",
+"file": "0681.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Automatica .25",
+"tipo": "carta",
+"file": "0682.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Manganello",
+"tipo": "carta",
+"file": "0683.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Diario dello Scriba",
+"tipo": "carta",
+"file": "0684.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Tomo dei Segreti",
+"tipo": "carta",
+"file": "0685.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Abiti Eleganti",
+"tipo": "carta",
+"file": "0686.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Derringer .41",
+"tipo": "carta",
+"file": "0687.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Salvagente",
+"tipo": "carta",
+"file": "0688.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Valigia Robusta",
+"tipo": "carta",
+"file": "0689.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Sestante Mistico",
+"tipo": "carta",
+"file": "0690.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Manuale di Astronomia",
+"tipo": "carta",
+"file": "0691.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Berretto da Capitano",
+"tipo": "carta",
+"file": "0692.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Pala da Carbone",
+"tipo": "carta",
+"file": "0693.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Casco da Palombaro",
+"tipo": "carta",
+"file": "0694.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Diario del Palombaro",
+"tipo": "carta",
+"file": "0695.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Scrigno del Portale",
+"tipo": "carta",
+"file": "0696.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Mitragliatrice Gatling",
+"tipo": "carta",
+"file": "0697.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Mappa delle linee temporanee",
+"tipo": "carta",
+"file": "0698.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Arpione",
+"tipo": "carta",
+"file": "0699.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Estintore",
+"tipo": "carta",
+"file": "0700.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Torcia",
+"tipo": "carta",
+"file": "0701.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Mitragliatrice",
+"tipo": "carta",
+"file": "0702.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Machete",
+"tipo": "carta",
+"file": "0703.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Mannaia",
+"tipo": "carta",
+"file": "0704.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Ascia",
+"tipo": "carta",
+"file": "0705.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Lente di Ingrandimento",
+"tipo": "carta",
+"file": "0706.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Protezione degli Antichi",
+"tipo": "carta",
+"file": "0707.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Candele",
+"tipo": "carta",
+"file": "0708.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Automatica .45",
+"tipo": "carta",
+"file": "0709.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Lanterna Schermata",
+"tipo": "carta",
+"file": "0710.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Tirapugni in ottone",
+"tipo": "carta",
+"file": "0711.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Bibbia di Re Giacomo",
+"tipo": "carta",
+"file": "0712.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Acquasanta",
+"tipo": "carta",
+"file": "0713.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Badile",
+"tipo": "carta",
+"file": "0714.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Manoscritto Arcano",
+"tipo": "carta",
+"file": "0715.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Coltello",
+"tipo": "carta",
+"file": "0716.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Piccone",
+"tipo": "carta",
+"file": "0717.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Lanterna di Kerosene",
+"tipo": "carta",
+"file": "0718.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Chiave Inglese",
+"tipo": "carta",
+"file": "0719.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Portasigarette Fortunato",
+"tipo": "carta",
+"file": "0720.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Revolver .38",
+"tipo": "carta",
+"file": "0721.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Orologio da Taschino",
+"tipo": "carta",
+"file": "0722.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Sedativo",
+"tipo": "carta",
+"file": "0723.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Croce Benedetta",
+"tipo": "carta",
+"file": "0724.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Libro di Medicina",
+"tipo": "carta",
+"file": "0725.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Derringer .18",
+"tipo": "carta",
+"file": "0726.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Piede di Porco",
+"tipo": "carta",
+"file": "0727.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Zampa di Coniglio",
+"tipo": "carta",
+"file": "0728.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Maglio",
+"tipo": "carta",
+"file": "0729.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Pendente degli Antichi",
+"tipo": "carta",
+"file": "0730.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Pugnale Rituale",
+"tipo": "carta",
+"file": "0731.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Fucile a Pompa",
+"tipo": "carta",
+"file": "0732.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Carabina",
+"tipo": "carta",
+"file": "0733.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Bende",
+"tipo": "carta",
+"file": "0734.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Tubo di Piombo",
+"tipo": "carta",
+"file": "0735.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "2x4",
+"tipo": "carta",
+"file": "0736.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Whisky",
+"tipo": "carta",
+"file": "0737.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Dinamite",
+"tipo": "carta",
+"file": "0738.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Pistola di Segnalazione",
+"tipo": "carta",
+"file": "0739.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Disco di Itzama",
+"tipo": "carta",
+"file": "0740.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Antitossina",
+"tipo": "carta",
+"file": "0741.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Diario della Spedizione",
+"tipo": "carta",
+"file": "0742.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Cesoie",
+"tipo": "carta",
+"file": "0743.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Torcia",
+"tipo": "carta",
+"file": "0744.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Torcia",
+"tipo": "carta",
+"file": "0745.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Zaino da Sopravvivenza",
+"tipo": "carta",
+"file": "0746.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Coltello da Sopravvivenza",
+"tipo": "carta",
+"file": "0747.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Bussola Ultraterrena",
+"tipo": "carta",
+"file": "0748.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Bandana Portafortuna",
+"tipo": "carta",
+"file": "0749.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Teschio Ingioiellato",
+"tipo": "carta",
+"file": "0750.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Torcia",
+"tipo": "carta",
+"file": "0751.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Brando Consunto",
+"tipo": "carta",
+"file": "0752.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Casco Coloniale",
+"tipo": "carta",
+"file": "0753.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Braccialetto del Serpente",
+"tipo": "carta",
+"file": "0754.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Fischietto Antisommossa",
+"tipo": "carta",
+"file": "0755.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Pugnale del Crepuscolo d'Argento",
+"tipo": "carta",
+"file": "0756.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Anello Portafortuna",
+"tipo": "carta",
+"file": "0757.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Borsa",
+"tipo": "carta",
+"file": "0758.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Scarpe da Pista",
+"tipo": "carta",
+"file": "0759.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Polvere Vincolante",
+"tipo": "carta",
+"file": "0760.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Antidolorifici",
+"tipo": "carta",
+"file": "0761.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Scarpe Comode",
+"tipo": "carta",
+"file": "0762.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Manichino Convincente",
+"tipo": "carta",
+"file": "0763.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Bastone Animato",
+"tipo": "carta",
+"file": "0764.webp",
+"retro": ""
+},
+{
+"gruppo": "Deck",
+"nome": "Fiammiferi",
+"tipo": "carta",
+"file": "0765.webp",
+"retro": ""
+},
+{
+"gruppo": "Invocare la Tempesta",
+"nome": "",
+"tipo": "carta",
+"file": "0780.webp",
+"retro": ""
+},
+{
+"gruppo": "Rasoio Spettrale",
+"nome": "",
+"tipo": "carta",
+"file": "0785.webp",
+"retro": ""
+},
+{
+"gruppo": "Foschia Velenosa",
+"nome": "",
+"tipo": "carta",
+"file": "0790.webp",
+"retro": ""
+},
+{
+"gruppo": "Evocazione",
+"nome": "",
+"tipo": "carta",
+"file": "0795.webp",
+"retro": ""
+},
+{
+"gruppo": "Esilio",
+"nome": "",
+"tipo": "carta",
+"file": "0800.webp",
+"retro": ""
+},
+{
+"gruppo": "Vincolo",
+"nome": "",
+"tipo": "carta",
+"file": "0805.webp",
+"retro": ""
+},
+{
+"gruppo": "Intuizione Arcana",
+"nome": "",
+"tipo": "carta",
+"file": "0810.webp",
+"retro": ""
+},
+{
+"gruppo": "Apprendimento Forzato",
+"nome": "",
+"tipo": "carta",
+"file": "0815.webp",
+"retro": ""
+},
+{
+"gruppo": "Avvizzimento",
+"nome": "",
+"tipo": "carta",
+"file": "0820.webp",
+"retro": ""
+},
+{
+"gruppo": "Fiamma Azzurra",
+"nome": "",
+"tipo": "carta",
+"file": "0825.webp",
+"retro": ""
+},
+{
+"gruppo": "Protezione della Carne",
+"nome": "",
+"tipo": "carta",
+"file": "0830.webp",
+"retro": ""
+},
+{
+"gruppo": "Agonia",
+"nome": "",
+"tipo": "carta",
+"file": "0835.webp",
+"retro": ""
+},
+{
+"gruppo": "Sondare il Vuoto",
+"nome": "",
+"tipo": "carta",
+"file": "0840.webp",
+"retro": ""
+},
+{
+"gruppo": "Tempesta di Spiriti",
+"nome": "",
+"tipo": "carta",
+"file": "0845.webp",
+"retro": ""
+},
+{
+"gruppo": "Suggestione",
+"nome": "",
+"tipo": "carta",
+"file": "0850.webp",
+"retro": ""
+},
+{
+"gruppo": "Nebbie di R'Yelh",
+"nome": "",
+"tipo": "carta",
+"file": "0855.webp",
+"retro": ""
+},
+{
+"gruppo": "Eroismo",
+"nome": "",
+"tipo": "carta",
+"file": "0860.webp",
+"retro": ""
+},
+{
+"gruppo": "Piaga",
+"nome": "",
+"tipo": "carta",
+"file": "0865.webp",
+"retro": ""
+},
+{
+"gruppo": "Mente Superiore",
+"nome": "",
+"tipo": "carta",
+"file": "0870.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Wilson Richards",
+"tipo": "carta",
+"file": "0880.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Akachi Onyele",
+"tipo": "carta",
+"file": "0881.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Preston Fairmont",
+"tipo": "carta",
+"file": "0882.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Minh thi Phan",
+"tipo": "carta",
+"file": "0883.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Padre Mateo",
+"tipo": "carta",
+"file": "0884.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Agatha Crane",
+"tipo": "carta",
+"file": "0885.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Rita Young",
+"tipo": "carta",
+"file": "0886.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Wendy Adams",
+"tipo": "carta",
+"file": "0887.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "William Yorick",
+"tipo": "carta",
+"file": "0888.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Carson Sinclair",
+"tipo": "carta",
+"file": "0889.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Leo Anderson",
+"tipo": "carta",
+"file": "0890.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Daniela Reyes",
+"tipo": "carta",
+"file": "0891.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Ursula Downs",
+"tipo": "carta",
+"file": "0892.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Norman Withers",
+"tipo": "carta",
+"file": "0893.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Carolyn Fern",
+"tipo": "carta",
+"file": "0894.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "",
+"tipo": "carta",
+"file": "0895.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Darrell Simmons",
+"tipo": "carta",
+"file": "0896.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Vincent Lee",
+"tipo": "carta",
+"file": "0897.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Amanda Sharpe",
+"tipo": "carta",
+"file": "0898.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Bob Jenkins",
+"tipo": "carta",
+"file": "0899.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Monterey Jack",
+"tipo": "carta",
+"file": "0900.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Mandy Thompson",
+"tipo": "carta",
+"file": "0901.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Finn Edwards",
+"tipo": "carta",
+"file": "0902.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Finn Edwards",
+"tipo": "carta",
+"file": "0903.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Diana Stanley",
+"tipo": "carta",
+"file": "0904.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Marie Walters",
+"tipo": "carta",
+"file": "0905.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Charlie Kane",
+"tipo": "carta",
+"file": "0906.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Lily Chen",
+"tipo": "carta",
+"file": "0907.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Jim Culver",
+"tipo": "carta",
+"file": "0908.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Agnes Baker",
+"tipo": "carta",
+"file": "0909.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Silas Marsh",
+"tipo": "carta",
+"file": "0910.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Trish Scarborough",
+"tipo": "carta",
+"file": "0911.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Gloria Goldberg",
+"tipo": "carta",
+"file": "0912.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "\"Ashscan\" Pete",
+"tipo": "carta",
+"file": "0913.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Jenny Barnes",
+"tipo": "carta",
+"file": "0914.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Michael McGlen",
+"tipo": "carta",
+"file": "0915.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Kate Winthrop",
+"tipo": "carta",
+"file": "0916.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Sorella Mary",
+"tipo": "carta",
+"file": "0917.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Harvey Walters",
+"tipo": "carta",
+"file": "0918.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Joe Diamond",
+"tipo": "carta",
+"file": "0919.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Akachi Onyele",
+"tipo": "Figurine_Custom",
+"file": "0920.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Wilson Richards",
+"tipo": "Figurine_Custom",
+"file": "0921.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Charlie Kane",
+"tipo": "Figurine_Custom",
+"file": "0922.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Lily Chen",
+"tipo": "Figurine_Custom",
+"file": "0923.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Tommy Muldoon",
+"tipo": "Figurine_Custom",
+"file": "0924.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Finn Edwards",
+"tipo": "Figurine_Custom",
+"file": "0925.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Diana Stanley",
+"tipo": "Figurine_Custom",
+"file": "0926.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Marie Lambreau",
+"tipo": "Figurine_Custom",
+"file": "0927.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Vincent Lee",
+"tipo": "Figurine_Custom",
+"file": "0928.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Silas Marsh",
+"tipo": "Figurine_Custom",
+"file": "0929.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Trish Scarborough",
+"tipo": "Figurine_Custom",
+"file": "0930.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Agnes Baker",
+"tipo": "Figurine_Custom",
+"file": "0931.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Jim Culver",
+"tipo": "Figurine_Custom",
+"file": "0932.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Leo Anderson",
+"tipo": "Figurine_Custom",
+"file": "0933.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Norman Withers",
+"tipo": "Figurine_Custom",
+"file": "0934.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Daniela Reyes",
+"tipo": "Figurine_Custom",
+"file": "0935.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Ursula Downs",
+"tipo": "Figurine_Custom",
+"file": "0936.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Agatha Crane",
+"tipo": "Figurine_Custom",
+"file": "0937.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Minh thi Phan",
+"tipo": "Figurine_Custom",
+"file": "0938.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Rita Young",
+"tipo": "Figurine_Custom",
+"file": "0939.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Preston Fairmont",
+"tipo": "Figurine_Custom",
+"file": "0940.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Darrell Simmons",
+"tipo": "Figurine_Custom",
+"file": "0941.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Mandy Thompson",
+"tipo": "Figurine_Custom",
+"file": "0942.webp",
+"retro": ""
+},
+{
+"gruppo": "SET_",
+"nome": "Dexter Drake",
+"tipo": "Figurine_Custom",
+"file": "0943.webp",
+"retro": ""
+}
+]
