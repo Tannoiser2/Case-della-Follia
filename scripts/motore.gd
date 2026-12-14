@@ -47,6 +47,35 @@ var oscurita: Dictionary = {}
 var registro: Array = []
 var velocita = 1.0
 var rompicapo_progressi: Dictionary = {}
+var salute_attesa: Dictionary = {}   # mostro della scena -> salute impostata prima che compaia
+var nomi_mostri: Dictionary = {}     # mostro della scena -> nome mostrato
+
+func _modello_scena(go: String) -> String:
+	return str(Dati.mostri_scena.get(_variante, {}).get(go, ""))
+
+## Mostro già collocato nella scena dell'app: compare quando la storia lo rivela
+func _rivela_mostro(go: String) -> bool:
+	var mod = _modello_scena(go)
+	if mod == "":
+		return false
+	for mo in mostri:
+		if mo["go"] == go:
+			return true
+	var pos = _posizione_punto(go)
+	var c: Vector2i = cella_di(pos.x, pos.y) if pos != null else (investigatori[max(attivo, 0)]["cella"])
+	var salute = int(salute_attesa.get(go, 0))
+	if salute <= 0:
+		salute = max(int(Dati.modelli["mostri"].get(mod, {}).get("robustezza", 4)), 2)
+	_id_mostro += 1
+	var mo = {"id": _id_mostro, "go": go, "modello": mod, "nome": nomi_mostri.get(go, Dati.nome_mostro(mod)),
+		"cella": c, "salute": salute, "danni": 0, "ritardo": 0, "stat": Dati.statistiche_mostro(mod), "tipo": Dati.tipo_mostro(mod)}
+	mostri.append(mo)
+	_aggiorna_variabili()
+	_controlla_attese()
+	scrivi("Compare: " + mo["nome"])
+	aggiorna.emit()
+	camera.emit(centro(c), 1.0)
+	return true
 
 class Macchina:
 	var go = ""
@@ -562,7 +591,9 @@ func _azione(m: Macchina, nome: String, p: Dictionary):
 				t = testo(str(p["key_None"]), m, p)
 			if nome == "DisplayMessageAndReveal" and p.get("src", "") is String and p.get("src", "") != "":
 				var src: String = p["src"]
-				if nodi.has(src):
+				if _rivela_mostro(src):
+					pass
+				elif nodi.has(src):
 					_nodo_visibile(src, true, true)
 				elif tessere.has(src):
 					tessere[src]["visibile"] = true
@@ -899,15 +930,23 @@ func _azione(m: Macchina, nome: String, p: Dictionary):
 			await _genera_mostro(m, p)
 			return "NEXT" if p.has("msg") else ""
 		"RevealNamedMonster":
-			var t4 = testo(str(p.get("Key", "")), m, p)
-			if t4 != "":
-				await _mostra(t4, ["Continua"], {})
+			# dà al mostro il suo nome proprio (es. un personaggio della storia)
+			var nm = Dati.pulisci(testo(str(p.get("key_MonsterName", p.get("Key", ""))), m, p))
+			var rif = str(p.get("MonsterNode", ""))
+			if nm != "":
+				nomi_mostri[rif] = nm
+				for mo5 in mostri:
+					if mo5["go"] == rif or (p.get("UseMostRecent", false) and mo5 == mostri[-1]):
+						mo5["nome"] = nm
+				aggiorna.emit()
 			return ""
 		"SetMonsterHP":
 			var mo2 = _mostro_rif(p.get("MonsterNode"), p.get("UseMostRecent", false))
 			if mo2 != null:
 				mo2["salute"] = int(_val(p.get("HitPoints", mo2["salute"]), m))
 				aggiorna.emit()
+			elif p.get("MonsterNode") != null:
+				salute_attesa[str(p["MonsterNode"])] = int(_val(p.get("HitPoints", 0), m))
 			return ""
 		"AddActivationDelay":
 			var mo3 = _mostro_rif(p.get("MonsterNode"), p.get("UseMostRecent", false))
@@ -1011,6 +1050,8 @@ func _posizione_punto(sp: String):
 	return null
 
 func _nodo_visibile(go: String, v: bool, evid = false) -> void:
+	if v and _modello_scena(go) != "" and _rivela_mostro(go):
+		return
 	if nodi.has(go):
 		nodi[go]["visibile"] = v
 		nodi[go]["evidenzia"] = evid and v
@@ -1396,7 +1437,7 @@ func risolvi_testo(inv: Dictionary, t: String, opz: Dictionary = {}) -> Dictiona
 
 func _genera_mostro(m: Macchina, p: Dictionary) -> void:
 	var mod: String = str(p.get("Monster", ""))
-	if mod == "" or mod == "null":
+	if mod == "" or mod == "null" or mod == "<null>":
 		mod = _mostro_casuale(int(p.get("RequiredTraits", 0)), int(p.get("ExcludeTraits", 0)))
 	var pos = _posizione_punto(str(p.get("SpawnPoint", "")))
 	var c: Vector2i
@@ -1442,11 +1483,13 @@ func _mostro_casuale(req: int, esc: int) -> String:
 	return cand[rng.randi() % cand.size()]
 
 func _mostro_rif(rif, recente: bool):
-	if recente or rif == null:
+	if recente or rif == null or str(rif) == "":
 		return mostri[-1] if mostri.size() > 0 else null
 	for mo in mostri:
 		if mo["go"] == str(rif):
 			return mo
+	if _modello_scena(str(rif)) != "":
+		return null   # mostro della scena non ancora comparso
 	return mostri[-1] if mostri.size() > 0 else null
 
 func ferisci_mostro(mo: Dictionary, n: int) -> void:
@@ -1463,6 +1506,9 @@ func _sconfitto(mo: Dictionary) -> void:
 		return
 	mostri.erase(mo)
 	scrivi(mo["nome"] + " è sconfitto!")
+	# la macchina della storia legata al mostro (ricompense, finali) riceve la notizia della sua morte
+	if per_go.has(mo["go"]):
+		invia(mo["go"], "MONSTER/DEATH/START")
 	for inv in investigatori:
 		match inv["dati"]["capacita"]:
 			"mostro_sconfitto_indizio": guadagna_indizi(inv, 1)
@@ -1473,7 +1519,7 @@ func _sconfitto(mo: Dictionary) -> void:
 
 func _genera_oggetto(m: Macchina, p: Dictionary) -> void:
 	var mod: String = str(p.get("Item", ""))
-	if mod == "" or mod == "null":
+	if mod == "" or mod == "null" or mod == "<null>":
 		mod = _oggetto_casuale(int(p.get("RequiredTraits", 0)), int(p.get("ExcludeTraits", 0)))
 	mod = mod.get_slice("/", mod.get_slice_count("/") - 1)
 	var ob = crea_oggetto(mod)
@@ -2203,7 +2249,8 @@ func serializza() -> Dictionary:
 		"flag": flag, "cont": cont, "tessere": t, "nodi": n, "mappe": mappe, "mostri": mos, "inv": invs,
 		"round": round_n, "minaccia": minaccia, "minaccia_totale": minaccia_totale, "obiettivo": obiettivo,
 		"coda_mito": coda_mito, "incendi": inc, "macchine": ms, "id_mostro": _id_mostro,
-		"registro": registro.slice(max(0, registro.size() - 30)), "rompicapo": rompicapo_progressi}
+		"registro": registro.slice(max(0, registro.size() - 30)), "rompicapo": rompicapo_progressi,
+		"salute_attesa": salute_attesa, "nomi_mostri": nomi_mostri}
 
 var _variante := ""
 
@@ -2244,6 +2291,8 @@ func ripristina(s: Dictionary) -> void:
 	coda_mito = s["coda_mito"]
 	_id_mostro = int(s["id_mostro"])
 	rompicapo_progressi = s.get("rompicapo", {})
+	salute_attesa = s.get("salute_attesa", {})
+	nomi_mostri = s.get("nomi_mostri", {})
 	for c in s["incendi"]:
 		incendi[Vector2i(c[0], c[1])] = true
 	for x in s["mostri"]:
