@@ -1255,7 +1255,11 @@ func _disegna_stanza() -> void:
 	k.sort()
 	for i in k:
 		t += "• posto %d: %s\n" % [i + 1, posti[i]]
-	h.add_child(_testo(t, 18))
+	var tt := _testo(t, 18)
+	tt.custom_minimum_size = Vector2(300, 0)
+	tt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tt.fit_content = true
+	h.add_child(tt)
 
 func _inv_umani() -> Array:
 	var r = []
@@ -1367,6 +1371,7 @@ func _scorri_ferite() -> void:
 		var inv: Dictionary = x[0]
 		var c: Dictionary = x[1]
 		var box := PanelContainer.new()
+		box.theme = theme
 		_ferita_box = box
 		var v := VBoxContainer.new()
 		v.add_theme_constant_override("separation", 4)
@@ -1522,6 +1527,7 @@ func _finestra_telefoni() -> void:
 	_strato_tel.layer = 30
 	add_child(_strato_tel)
 	var p := PanelContainer.new()
+	p.theme = theme
 	p.add_theme_stylebox_override("panel", _pergamena())
 	_strato_tel.add_child(p)
 	var v := VBoxContainer.new()
