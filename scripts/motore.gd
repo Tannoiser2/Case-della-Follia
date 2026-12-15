@@ -177,11 +177,60 @@ func _colloca_investigatori() -> void:
 
 # ------------------------------------------------------------------ geometria
 
+## Le caselle sono quadrati di lato 1 appartenenti a una tessera. Le tessere possono essere sfalsate di mezza
+## casella (come sul tavolo vero), quindi la chiave di una casella è il suo centro in mezze unità.
+func chiave(x: float, y: float) -> Vector2i:
+	return Vector2i(roundi(x * 2.0), roundi(y * 2.0))
+
+func _cella_in_tessera(t: Dictionary, x: float, y: float, marg: float):
+	var w: int = t["w"]
+	var h: int = t["h"]
+	var a = deg_to_rad(float(t["rot"]))
+	var dx: float = x - t["x"]
+	var dy: float = y - t["y"]
+	var lx: float = dx * cos(a) + dy * sin(a)
+	var ly: float = -dx * sin(a) + dy * cos(a)
+	if abs(lx) > w / 2.0 + marg or abs(ly) > h / 2.0 + marg:
+		return null
+	var i: int = clampi(floori(lx + w / 2.0), 0, w - 1)
+	var j: int = clampi(floori(ly + h / 2.0), 0, h - 1)
+	return _cella_locale(t, i, j)
+
 func cella_di(x: float, y: float) -> Vector2i:
-	return Vector2i(floori(x), floori(y))
+	# prima le tessere visibili, poi quelle nascoste, poi un margine per i segnalini sui bordi
+	for marg in [0.0, 0.2]:
+		for solo_vis in [true, false]:
+			for g in tessere:
+				var t: Dictionary = tessere[g]
+				if solo_vis != tessera_visibile(t):
+					continue
+				var c = _cella_in_tessera(t, x, y, marg)
+				if c != null:
+					return c
+	var best = null
+	var bd = 9e9
+	for c in celle:
+		var d = centro(c).distance_squared_to(Vector2(x, y))
+		if d < bd:
+			bd = d
+			best = c
+	if best != null and bd < 1.0:
+		return best
+	return chiave(floor(x) + 0.5, floor(y) + 0.5)
 
 func centro(c: Vector2i) -> Vector2:
-	return Vector2(c.x + 0.5, c.y + 0.5)
+	return Vector2(c.x, c.y) * 0.5
+
+## Caselle confinanti (lato in comune, anche solo per metà con le tessere sfalsate), muri esclusi
+const ADJ = [Vector2i(2, 0), Vector2i(2, 1), Vector2i(2, -1), Vector2i(-2, 0), Vector2i(-2, 1), Vector2i(-2, -1),
+	Vector2i(0, 2), Vector2i(1, 2), Vector2i(-1, 2), Vector2i(0, -2), Vector2i(1, -2), Vector2i(-1, -2)]
+
+func confinanti(c: Vector2i) -> Array:
+	var r = []
+	for d in ADJ:
+		if celle.has(c + d):
+			r.append(c + d)
+	return r
 
 func _mappa_di(go: String) -> String:
 	var p = go.split("/")
@@ -206,11 +255,7 @@ func celle_tessera(t: Dictionary) -> Array:
 	var a = deg_to_rad(float(t["rot"]))
 	for i in w:
 		for j in h:
-			var lx = i - w / 2.0 + 0.5
-			var ly = j - h / 2.0 + 0.5
-			var wx: float = t["x"] + lx * cos(a) - ly * sin(a)
-			var wy: float = t["y"] + lx * sin(a) + ly * cos(a)
-			r.append(cella_di(wx, wy))
+			r.append(_cella_locale(t, i, j))
 	return r
 
 func _ricalcola_celle() -> void:
@@ -242,7 +287,7 @@ func _cella_locale(t: Dictionary, i: int, j: int) -> Vector2i:
 	var a = deg_to_rad(float(t["rot"]))
 	var lx = i - w / 2.0 + 0.5
 	var ly = j - h / 2.0 + 0.5
-	return cella_di(t["x"] + lx * cos(a) - ly * sin(a), t["y"] + lx * sin(a) + ly * cos(a))
+	return chiave(t["x"] + lx * cos(a) - ly * sin(a), t["y"] + lx * sin(a) + ly * cos(a))
 
 func _dir_mondo(t: Dictionary, dx: int, dy: int) -> Vector2i:
 	var a = deg_to_rad(float(t["rot"]))
@@ -263,19 +308,22 @@ func _muri_tessere() -> void:
 			for k in b.get(tipo, []):
 				var p = str(k).split(",")
 				var c = _cella_locale(t, int(p[0]), int(p[1]))
-				var n = c + _dir_mondo(t, int(p[2]), int(p[3]))
-				if not celle.has(n) or celle[n] == g:
-					continue
-				var kb = _chiave_bordo(c, n)
-				if tipo == "muri":
-					lati[kb] = lati.get(kb, 0) + 1
-				else:
-					porte[kb] = true
+				var dv = _dir_mondo(t, int(p[2]), int(p[3]))
+				for n in confinanti(c):
+					var dd: Vector2i = n - c
+					if celle[n] == g:
+						continue
+					if (dv.x != 0 and dd.x != 2 * dv.x) or (dv.y != 0 and dd.y != 2 * dv.y):
+						continue
+					var kb = _chiave_bordo(c, n)
+					if tipo == "muri":
+						lati[kb] = lati.get(kb, 0) + 1
+					else:
+						porte[kb] = true
 	# tra due tessere vicine: ogni bordo condiviso
 	for c in celle:
-		for d in DIR:
-			var n: Vector2i = c + d
-			if celle.has(n) and celle[n] != celle[c]:
+		for n in confinanti(c):
+			if celle[n] != celle[c]:
 				tra_tessere[_chiave_bordo(c, n)] = [c, n]
 	var chiusi = []
 	for kb in tra_tessere:
@@ -332,19 +380,18 @@ func _bordo_vicino(x: float, y: float) -> String:
 	var c = cella_di(x, y)
 	var best = ""
 	var bd = 9.0
-	for d in DIR:
-		var mid = centro(c) + Vector2(d) * 0.5
+	for n in confinanti(c):
+		var mid = (centro(c) + centro(n)) * 0.5
 		var dist = mid.distance_to(Vector2(x, y))
 		if dist < bd:
 			bd = dist
-			best = _chiave_bordo(c, c + d)
+			best = _chiave_bordo(c, n)
 	return best if bd < 0.45 else ""
 
 func vicini(c: Vector2i, per_mostro = false) -> Array:
 	var r = []
-	for d in DIR:
-		var n: Vector2i = c + d
-		if celle.has(n) and not muri.has(_chiave_bordo(c, n)):
+	for n in confinanti(c):
+		if not muri.has(_chiave_bordo(c, n)):
 			r.append(n)
 	return r
 
@@ -857,6 +904,10 @@ func _azione(m: Macchina, nome: String, p: Dictionary):
 			if tessere.has(tg4) and dove != null:
 				tessere[tg4]["x"] = dove[0]
 				tessere[tg4]["y"] = dove[1]
+				var nt: String = str(p.get("Transform", ""))
+				var suf: String = nt.get_slice(" - ", nt.get_slice_count(" - ") - 1) if nt.find(" - ") >= 0 else ""
+				if suf.is_valid_int():
+					tessere[tg4]["rot"] = float(int(suf))
 				_ricalcola_celle()
 			return ""
 		"RevealMap":
@@ -2275,14 +2326,14 @@ func serializza() -> Dictionary:
 		invs.append(y)
 	var t := {}
 	for g in tessere:
-		t[g] = [tessere[g]["visibile"], tessere[g]["esplorata"], tessere[g]["x"], tessere[g]["y"]]
+		t[g] = [tessere[g]["visibile"], tessere[g]["esplorata"], tessere[g]["x"], tessere[g]["y"], tessere[g]["rot"]]
 	var n := {}
 	for g in nodi:
 		n[g] = [nodi[g]["visibile"], nodi[g]["x"], nodi[g]["y"]]
 	var inc := []
 	for c in incendi:
 		inc.append([c.x, c.y])
-	return {"v": 1, "scenario": voce_catalogo.get("nome", ""), "variante": sc.get("id", ""), "variante_id": _variante,
+	return {"v": 2, "scenario": voce_catalogo.get("nome", ""), "variante": sc.get("id", ""), "variante_id": _variante,
 		"flag": flag, "cont": cont, "tessere": t, "nodi": n, "mappe": mappe, "mostri": mos, "inv": invs,
 		"round": round_n, "minaccia": minaccia, "minaccia_totale": minaccia_totale, "obiettivo": obiettivo,
 		"coda_mito": coda_mito, "incendi": inc, "macchine": ms, "id_mostro": _id_mostro,
@@ -2290,6 +2341,12 @@ func serializza() -> Dictionary:
 		"salute_attesa": salute_attesa, "nomi_mostri": nomi_mostri, "mazzi_ferite": mazzi_ferite}
 
 var _variante := ""
+
+## Salvataggi della prima versione: le caselle erano quadrati della griglia intera
+func _cella_salvata(c, vecchio: bool) -> Vector2i:
+	if vecchio:
+		return cella_di(float(c[0]) + 0.5, float(c[1]) + 0.5)
+	return Vector2i(int(c[0]), int(c[1]))
 
 func ripristina(s: Dictionary) -> void:
 	var voce := {}
@@ -2312,7 +2369,7 @@ func ripristina(s: Dictionary) -> void:
 	for t in sc["tiles"]:
 		var mod: Dictionary = Dati.modelli["tessere"].get(t["model"], {"w": 2, "h": 1})
 		var st: Array = s["tessere"].get(t["go"], [false, false, t["x"], t["y"]])
-		tessere[t["go"]] = {"go": t["go"], "modello": t["model"], "x": st[2], "y": st[3], "rot": t["rot"],
+		tessere[t["go"]] = {"go": t["go"], "modello": t["model"], "x": st[2], "y": st[3], "rot": st[4] if st.size() > 4 else t["rot"],
 			"w": int(mod.get("w", 2)), "h": int(mod.get("h", 1)), "visibile": st[0], "esplorata": st[1]}
 	for nd in sc["nodes"]:
 		var sn: Array = s["nodi"].get(nd["go"], [false, nd["x"], nd["y"]])
@@ -2330,10 +2387,12 @@ func ripristina(s: Dictionary) -> void:
 	rompicapo_progressi = s.get("rompicapo", {})
 	salute_attesa = s.get("salute_attesa", {})
 	nomi_mostri = s.get("nomi_mostri", {})
+	var vecchio: bool = int(s.get("v", 1)) < 2
+	_ricalcola_celle()
 	for c in s["incendi"]:
-		incendi[Vector2i(c[0], c[1])] = true
+		incendi[_cella_salvata(c, vecchio)] = true
 	for x in s["mostri"]:
-		x["cella"] = Vector2i(x["cella"][0], x["cella"][1])
+		x["cella"] = _cella_salvata(x["cella"], vecchio)
 		for k in ["id", "salute", "danni", "ritardo"]:
 			if x.has(k):
 				x[k] = int(x[k])
@@ -2341,7 +2400,9 @@ func ripristina(s: Dictionary) -> void:
 	for i in s["inv"].size():
 		var x: Dictionary = s["inv"][i]
 		x["dati"] = scelti[i]["dati"]
-		x["cella"] = Vector2i(x["cella"][0], x["cella"][1])
+		x["cella"] = _cella_salvata(x["cella"], vecchio)
+		if vecchio:
+			x["inizio"] = [x["cella"].x, x["cella"].y]
 		x["colore"] = scelti[i]["colore"]
 		# i numeri tornano dal JSON come decimali: li riporta interi (confronti e indici)
 		for k in ["i", "danni", "danni_su", "orrori", "orrori_su", "indizi", "concentrato", "azioni"]:

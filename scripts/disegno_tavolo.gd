@@ -34,19 +34,21 @@ func _draw() -> void:
 			var pp = kb.split("|")
 			var a = pp[0].split(",")
 			var b = pp[1].split(",")
-			var ca = Vector2(int(a[0]), int(a[1]))
-			var cb = Vector2(int(b[0]), int(b[1]))
-			var mid = (ca + cb) / 2.0 + Vector2(0.5, 0.5)
-			var dir = (cb - ca).orthogonal() * 0.45
+			var ca = Vector2(int(a[0]), int(a[1])) * 0.5
+			var cb = Vector2(int(b[0]), int(b[1])) * 0.5
+			var mid = (ca + cb) / 2.0
+			var dd = cb - ca
+			var dir = (Vector2(sign(dd.x), 0) if abs(dd.x) > abs(dd.y) else Vector2(0, sign(dd.y))).orthogonal() * 0.45
 			draw_line(t.g(mid.x - dir.x, mid.y - dir.y), t.g(mid.x + dir.x, mid.y + dir.y), Color(1, 0, 0), 14.0)
 	# celle raggiungibili
 	for c in t.celle_evidenziate:
-		var p: Vector2 = t.g(c.x, c.y + 1)
-		draw_rect(Rect2(p, Vector2(U, U)).grow(-6), Color(0.85, 0.7, 0.35, 0.22))
-		draw_rect(Rect2(p, Vector2(U, U)).grow(-6), Color(0.95, 0.8, 0.45, 0.9), false, 4.0)
+		var cc0: Vector2 = m.centro(c)
+		var p: Vector2 = t.g(cc0.x - 0.5, cc0.y + 0.5)
+		draw_rect(Rect2(p, Vector2(U, U)).grow(-8), Color(1.0, 0.82, 0.35, 0.28))
+		draw_rect(Rect2(p, Vector2(U, U)).grow(-8), Color(1.0, 0.88, 0.5, 0.95), false, 7.0)
 	# incendi e oscurità
 	for c in m.incendi:
-		var p2: Vector2 = t.g(c.x + 0.5, c.y + 0.5)
+		var p2: Vector2 = t.g(m.centro(c).x, m.centro(c).y)
 		var tf: Texture2D = t.tex("res://assets/segni/feature_fire.webp")
 		if tf:
 			draw_texture_rect(tf, Rect2(p2 - Vector2(45, 45), Vector2(90, 90)), false)
@@ -65,6 +67,9 @@ func _draw() -> void:
 			dim = 0.32 * U
 		if n.get("evidenzia", false):
 			draw_circle(pos, dim * 0.62, Color(1.0, 0.85, 0.4, 0.35))
+		if t.nodi_evidenziati.has(gid):
+			draw_circle(pos, dim * 0.72, Color(1.0, 0.82, 0.3, 0.45))
+			draw_arc(pos, dim * 0.72, 0, TAU, 48, Color(1.0, 0.9, 0.5), 6.0, true)
 		if tx2:
 			var asp: float = float(tx2.get_width()) / max(1.0, float(tx2.get_height()))
 			var r := Rect2(pos - Vector2(dim * asp, dim) / 2.0, Vector2(dim * asp, dim))
@@ -77,7 +82,8 @@ func _draw() -> void:
 		var c: Vector2i = mo["cella"]
 		var k: int = per_cella.get(c, 0)
 		per_cella[c] = k + 1
-		var pos2: Vector2 = t.g(c.x + 0.3 + (k % 2) * 0.42, c.y + 0.7 - (k / 2) * 0.42)
+		var cm: Vector2 = m.centro(c)
+		var pos2: Vector2 = t.g(cm.x - 0.2 + (k % 2) * 0.4, cm.y + 0.2 - (k / 2) * 0.4)
 		var tm: Texture2D = Dati.immagine_mostro(mo["modello"])
 		var r2: float = 0.2 * U
 		if t.mostri_evidenziati.has(mo):
@@ -97,7 +103,8 @@ func _draw() -> void:
 		var c2: Vector2i = inv["cella"]
 		var k2: int = per_cella.get(c2, 0)
 		per_cella[c2] = k2 + 1
-		var pos3: Vector2 = t.g(c2.x + 0.28 + (k2 % 3) * 0.22, c2.y + 0.3 + (k2 / 3) * 0.24)
+		var ci: Vector2 = m.centro(c2)
+		var pos3: Vector2 = t.g(ci.x - 0.22 + (k2 % 3) * 0.22, ci.y - 0.2 + (k2 / 3) * 0.24)
 		var r3: float = 0.13 * U
 		var col: Color = inv["colore"]
 		if t.selezionato == inv["i"]:

@@ -107,7 +107,14 @@ def main():
                                 'img': os.path.splitext(os.path.basename(v.get('Image', {}).get('Path', '')))[0]}
     for k, v in mod['TileModel'].items():
         m = mesh.get(k, {})
-        modelli['tessere'][k] = {'nome': v['Name']['Key'], 'w': m.get('w', 2), 'h': m.get('h', 1)}
+        w, h = m.get('w', 2), m.get('h', 1)
+        # la grafica della tessera fa fede (alcune mesh hanno misure sbagliate): quadrata = 2x2, rettangolare = 2x1
+        img = os.path.join(os.path.dirname(DATA), 'assets', 'tessere', k.lower() + '.webp')
+        if os.path.exists(img):
+            from PIL import Image
+            iw, ih = Image.open(img).size
+            w, h = (2, 2) if abs(iw - ih) < 10 else (2, 1)
+        modelli['tessere'][k] = {'nome': v['Name']['Key'], 'w': w, 'h': h}
     for k, v in mod['RoomModel'].items():
         modelli['stanze'][k] = v['Name']['Key']
     json.dump(modelli, open(os.path.join(DATA, 'modelli.json'), 'w'), ensure_ascii=False, indent=0)

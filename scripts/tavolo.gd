@@ -10,6 +10,7 @@ var mondo: Node2D
 var disegno: Node2D
 var celle_evidenziate: Dictionary = {}
 var mostri_evidenziati: Array = []
+var nodi_evidenziati: Array = []   # segnalini che l'investigatore selezionato può usare adesso
 var selezionato = -1
 var _tex: Dictionary = {}
 var _tocchi: Dictionary = {}
@@ -89,7 +90,7 @@ func inquadra_tutto() -> void:
 	var mn := Vector2(1e9, 1e9)
 	var mx := Vector2(-1e9, -1e9)
 	for c in m.celle:
-		var p: Vector2 = g(c.x + 0.5, c.y + 0.5)
+		var p: Vector2 = g(m.centro(c).x, m.centro(c).y)
 		mn = mn.min(p)
 		mx = mx.max(p)
 	var dim: Vector2 = mx - mn + Vector2(U * 2, U * 2)

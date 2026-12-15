@@ -97,6 +97,23 @@ func _via() -> void:
 				await get_tree().process_frame
 		get_tree().quit()
 		return
+	if args.has("turno"):
+		main.lettura_auto = true
+		for k in 3000:
+			if main.finestra != null:
+				main._risposta = 0
+			if main.finestra == null and not main._in_corso and main._inv_sel()["umano"] and main.m.puo_agire(main._inv_sel()):
+				break
+			await get_tree().process_frame
+		main._aggiorna()
+		await _foto("11_turno")
+		main.tavolo.imposta_3d(true)
+		main._aggiorna()
+		for k in 8:
+			await get_tree().process_frame
+		await _foto("12_turno_3d")
+		get_tree().quit()
+		return
 	if args.has("muri"):
 		for g in main.m.tessere:
 			main.m.tessere[g]["visibile"] = true

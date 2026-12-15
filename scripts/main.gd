@@ -148,6 +148,11 @@ func _testo(t: String, dim := 22, col := CARTA) -> RichTextLabel:
 	r.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	return r
 
+func _bottone_compatto(b: Button) -> void:
+	b.add_theme_font_size_override("font_size", 17)
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	b.custom_minimum_size = Vector2(260, 0)
+
 func _bottone(t: String, f: Callable, minx := 160) -> Button:
 	var b := Button.new()
 	b.text = t
@@ -509,8 +514,16 @@ func _aggiorna() -> void:
 	tavolo.selezionato = sel
 	tavolo.celle_evidenziate = {}
 	tavolo.mostri_evidenziati = []
+	tavolo.nodi_evidenziati = []
 	var inv := _inv_sel()
-	if modo == "muovi" and m.puo_agire(inv):
+	var di_turno: bool = inv["umano"] and m.fase == "investigatori" and not m.finita and m.puo_agire(inv) and not _in_corso
+	if di_turno:
+		for g in m.nodi:
+			var n: Dictionary = m.nodi[g]
+			if m.nodo_visibile(n) and n["clic"] and m.vicino_al_nodo(inv, g):
+				tavolo.nodi_evidenziati.append(g)
+	if (modo == "muovi" or modo == "") and di_turno:
+		# le caselle raggiungibili sono sempre illuminate: basta toccarne una per muoversi
 		tavolo.celle_evidenziate = m.celle_movimento(inv)
 	elif modo == "attacca":
 		var d := m.distanze(inv["cella"], 3)
@@ -628,15 +641,25 @@ func _pannello_azioni() -> void:
 		pannello_azioni.add_child(_testo("[center][i]Investigatore guidato dall'IA.[/i][/center]", 19, CARTA_SCURA))
 	elif m.puo_agire(inv):
 		pannello_azioni.add_child(_testo("[center]Azioni rimaste: [b]%d[/b][/center]" % inv["azioni"], 20))
-		var bm := _bottone("Muovi (fino a 2 caselle)", func():
-			modo = "" if modo == "muovi" else "muovi"
-			_aggiorna(), 280)
-		pannello_azioni.add_child(bm)
-		if m.mostri.size() > 0:
-			pannello_azioni.add_child(_bottone("Attacca senza armi", func():
-				arma = {}
-				modo = "attacca"
-				_aggiorna(), 280))
+		pannello_azioni.add_child(_testo("[center][i]Tocca una casella illuminata per muoverti, un segnalino illuminato per usarlo.[/i][/center]", 16, CARTA_SCURA))
+		# un pulsante per ogni segnalino utilizzabile da qui
+		for g in tavolo.nodi_evidenziati:
+			var gg: String = g
+			var bn := _bottone(m._nome_nodo(gg, m.nodi[gg]), func():
+				modo = ""
+				_esegui(func(): await m.usa_nodo(inv, gg)), 280)
+			_bottone_compatto(bn)
+			pannello_azioni.add_child(bn)
+		var vicini_m := []
+		for mo in m.mostri:
+			if mo["cella"] == inv["cella"]:
+				vicini_m.append(mo)
+		for mo in vicini_m:
+			var mm: Dictionary = mo
+			var ba := _bottone("Attacca %s a mani nude" % mo["nome"], func():
+				_esegui(func(): await m.attacca(inv, mm, {})), 280)
+			_bottone_compatto(ba)
+			pannello_azioni.add_child(ba)
 		if inv["dati"]["capacita"].begins_with("az_") and not inv["usi_round"].has("capacita"):
 			pannello_azioni.add_child(_bottone("Capacità speciale", func(): _usa_capacita(inv), 280))
 		if m.incendi.has(inv["cella"]):
@@ -647,7 +670,7 @@ func _pannello_azioni() -> void:
 				compagni.append(x)
 		if compagni.size() > 0 and inv["oggetti"].size() > 0:
 			pannello_azioni.add_child(_bottone("Scambia oggetti", func(): _scambio(inv, compagni), 280))
-		pannello_azioni.add_child(_testo("[center][i]Tocca un segnalino nella tua casella (o la porta accanto) per cercare, esplorare, interagire. Tocca una carta qui sotto per usarla.[/i][/center]", 17, CARTA_SCURA))
+		pannello_azioni.add_child(_testo("[center][i]Le carte qui sotto si usano toccandole (anche le armi, per attaccare).[/i][/center]", 16, CARTA_SCURA))
 		pannello_azioni.add_child(_bottone("Fine turno", func():
 			modo = ""
 			m.fine_turno(inv)
@@ -781,7 +804,7 @@ func _tocco_tavolo(p: Vector2) -> void:
 	var inv := _inv_sel()
 	# investigatore toccato: lo seleziona
 	for x in m.investigatori:
-		if x["in_gioco"] and not x["eliminato"] and m.cella_di(p.x, p.y) == x["cella"] and modo == "" and x["i"] != sel:
+		if x["in_gioco"] and not x["eliminato"] and m.cella_di(p.x, p.y) == x["cella"] and modo == "" and x["i"] != sel and not tavolo.celle_evidenziate.has(x["cella"]):
 			var vicino := false
 			for g2 in m.nodi:
 				var n0: Dictionary = m.nodi[g2]
@@ -820,11 +843,11 @@ func _tocco_tavolo(p: Vector2) -> void:
 		modo = ""
 		_esegui(func(): await m.usa_nodo(inv, best))
 		return
+	var cm := m.cella_di(p.x, p.y)
+	if tavolo.celle_evidenziate.has(cm) and m.celle.has(cm):
+		_esegui(func(): await m.muovi(inv, cm))
+		return
 	if modo == "muovi":
-		var c := m.cella_di(p.x, p.y)
-		if tavolo.celle_evidenziate.has(c):
-			_esegui(func(): await m.muovi(inv, c))
-			return
 		modo = ""
 		_aggiorna()
 		return

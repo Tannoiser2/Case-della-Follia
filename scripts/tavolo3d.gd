@@ -94,8 +94,8 @@ func inquadra_tutto() -> void:
 	var mn = Vector2(1e9, 1e9)
 	var mx = Vector2(-1e9, -1e9)
 	for c in m.celle:
-		mn = mn.min(Vector2(c.x, c.y))
-		mx = mx.max(Vector2(c.x + 1, c.y + 1))
+		mn = mn.min(m.centro(c) - Vector2(0.5, 0.5))
+		mx = mx.max(m.centro(c) + Vector2(0.5, 0.5))
 	var cen = (mn + mx) / 2.0
 	bersaglio = Vector3(cen.x, 0, -cen.y)
 	_dest = null
@@ -236,13 +236,13 @@ func ricostruisci() -> void:
 	var y0 = ALTO_TESSERA + 0.002
 	# celle raggiungibili
 	for c in tavolo.celle_evidenziate:
-		var q = _quad(Vector2(0.9, 0.9), _colore(Color(0.95, 0.8, 0.45), 0.35))
-		q.position = Vector3(c.x + 0.5, y0 + 0.002, -(c.y + 0.5))
+		var q = _quad(Vector2(0.86, 0.86), _colore(Color(1.0, 0.85, 0.4), 0.45, true))
+		q.position = Vector3(m.centro(c).x, y0 + 0.002, -m.centro(c).y)
 		contenuto.add_child(q)
 	# incendi
 	for c in m.incendi:
 		var f = _quad(Vector2(0.45, 0.45), _materiale("res://assets/segni/feature_fire.webp", true))
-		f.position = Vector3(c.x + 0.5, y0 + 0.004, -(c.y + 0.5))
+		f.position = Vector3(m.centro(c).x, y0 + 0.004, -m.centro(c).y)
 		contenuto.add_child(f)
 	# segnalini: dischetti di cartone
 	for gid in m.nodi:
@@ -262,8 +262,8 @@ func ricostruisci() -> void:
 		var s = Node3D.new()
 		s.position = Vector3(nd["x"], y0, -nd["y"])
 		contenuto.add_child(s)
-		if nd.get("evidenzia", false):
-			var al = _disco(dim * 0.62, 0.004, _colore(Color(1, 0.85, 0.4), 0.5))
+		if nd.get("evidenzia", false) or tavolo.nodi_evidenziati.has(gid):
+			var al = _disco(dim * 0.72, 0.004, _colore(Color(1, 0.85, 0.4), 0.6))
 			s.add_child(al)
 		var q2 = _quad(Vector2(dim * asp, dim), _materiale("res://assets/segni/" + sp + ".webp", true))
 		q2.position.y = 0.012
@@ -274,7 +274,8 @@ func ricostruisci() -> void:
 		var c: Vector2i = mo["cella"]
 		var k: int = per_cella.get(c, 0)
 		per_cella[c] = k + 1
-		var pos = Vector3(c.x + 0.3 + (k % 2) * 0.42, y0, -(c.y + 0.7 - (k / 2) * 0.42))
+		var cm: Vector2 = m.centro(c)
+		var pos = Vector3(cm.x - 0.2 + (k % 2) * 0.4, y0, -(cm.y + 0.2 - (k / 2) * 0.4))
 		var p = Node3D.new()
 		p.position = pos
 		contenuto.add_child(p)
@@ -316,7 +317,8 @@ func ricostruisci() -> void:
 		var k2: int = per_cella.get(c2, 0)
 		per_cella[c2] = k2 + 1
 		var p2 = Node3D.new()
-		p2.position = Vector3(c2.x + 0.28 + (k2 % 3) * 0.22, y0, -(c2.y + 0.3 + (k2 / 3) * 0.24))
+		var ci: Vector2 = m.centro(c2)
+		p2.position = Vector3(ci.x - 0.22 + (k2 % 3) * 0.22, y0, -(ci.y - 0.2 + (k2 / 3) * 0.24))
 		contenuto.add_child(p2)
 		if tavolo.selezionato == inv["i"]:
 			var al3 = _disco(0.15, 0.006, _colore(Color(1, 0.85, 0.4), 0.8, true))
