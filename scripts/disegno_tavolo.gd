@@ -83,7 +83,8 @@ func _draw() -> void:
 		var k: int = per_cella.get(c, 0)
 		per_cella[c] = k + 1
 		var cm: Vector2 = m.centro(c)
-		var pos2: Vector2 = t.g(cm.x - 0.2 + (k % 2) * 0.4, cm.y + 0.2 - (k / 2) * 0.4)
+		var u2: Vector2 = t.pos_pedina("m%d" % mo["id"], c, Vector2(cm.x - 0.2 + (k % 2) * 0.4, cm.y + 0.2 - (k / 2) * 0.4))
+		var pos2: Vector2 = t.g(u2.x, u2.y)
 		var tm: Texture2D = Dati.immagine_mostro(mo["modello"])
 		var r2: float = 0.2 * U
 		if t.mostri_evidenziati.has(mo):
@@ -104,7 +105,8 @@ func _draw() -> void:
 		var k2: int = per_cella.get(c2, 0)
 		per_cella[c2] = k2 + 1
 		var ci: Vector2 = m.centro(c2)
-		var pos3: Vector2 = t.g(ci.x - 0.22 + (k2 % 3) * 0.22, ci.y - 0.2 + (k2 / 3) * 0.24)
+		var u3: Vector2 = t.pos_pedina("i%d" % inv["i"], c2, Vector2(ci.x - 0.22 + (k2 % 3) * 0.22, ci.y - 0.2 + (k2 / 3) * 0.24))
+		var pos3: Vector2 = t.g(u3.x, u3.y)
 		var r3: float = 0.13 * U
 		var col: Color = inv["colore"]
 		if t.selezionato == inv["i"]:

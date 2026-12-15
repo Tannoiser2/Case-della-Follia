@@ -389,6 +389,7 @@ func _nuovo_motore(voce: Dictionary) -> void:
 	m.aggiorna.connect(_aggiorna)
 	m.diario.connect(_al_diario)
 	m.camera.connect(func(p, z): if tavolo: tavolo.centra(p, -1.0))
+	m.attendi_animazioni = _attendi_pedine
 	m.fine_partita.connect(_fine)
 	m.ferita.connect(_mostra_ferita)
 	m.salvabile.connect(func():
@@ -509,7 +510,7 @@ func _costruisci_tavolo(voce: Dictionary) -> void:
 	diario.add_theme_color_override("default_color", CARTA)
 	diario.clip_contents = true
 	nv.add_child(diario)
-	diario.resized.connect(func(): _adatta_testo(diario, 22, 15))
+	diario.resized.connect(_adatta_diario)
 	pannello_azioni = VBoxContainer.new()
 	pannello_azioni.add_theme_constant_override("separation", 6)
 	pannello_azioni.custom_minimum_size.x = 330
@@ -525,7 +526,7 @@ func _costruisci_tavolo(voce: Dictionary) -> void:
 func _dimensiona_plancia() -> void:
 	if plancia == null or not is_instance_valid(plancia):
 		return
-	var h: float = clampf(get_viewport_rect().size.y * 0.3, 300.0, 420.0)
+	var h: float = clampf(get_viewport_rect().size.y * 0.22, 230.0, 300.0)
 	plancia.custom_minimum_size.y = h
 	alto_carta = h - 24.0
 	if m:
@@ -554,17 +555,25 @@ func _al_diario(t: String) -> void:
 func _scrivi_diario() -> void:
 	if diario == null or not is_instance_valid(diario):
 		return
-	# l'ultimo evento per intero, i precedenti più in piccolo e accorciati
-	var s := ""
+	_adatta_diario.call_deferred()
+
+## Gli ultimi eventi per intero (mai tagliati): se non ci stanno si toglie il più vecchio, poi si riduce il corpo
+func _adatta_diario() -> void:
+	if diario == null or not is_instance_valid(diario) or diario.size.y < 10:
+		return
 	var n := _righe_diario.size()
-	for i in range(max(0, n - 4), n):
-		var r: String = Dati.piano(_righe_diario[i])
-		if i == n - 1:
-			s += r
-		else:
-			s += "[color=#a8987a]" + r.substr(0, 140) + ("…" if r.length() > 140 else "") + "[/color]\n"
-	diario.text = s
-	_adatta_testo.call_deferred(diario, 22, 15)
+	for quante in range(min(4, n), 0, -1):
+		var s := ""
+		for i in range(n - quante, n):
+			var r: String = Dati.piano(_righe_diario[i])
+			s += (r if i == n - 1 else "[color=#a8987a]" + r + "[/color]\n")
+		diario.text = s
+		for d in range(22, 16, -1):
+			for k in ["normal_font_size", "italics_font_size", "bold_font_size"]:
+				diario.add_theme_font_size_override(k, d)
+			if diario.get_content_height() <= diario.size.y:
+				return
+	_adatta_testo(diario, 18, 14)
 
 func _inv_sel() -> Dictionary:
 	return m.investigatori[clamp(sel, 0, m.investigatori.size() - 1)]
@@ -723,6 +732,12 @@ func _pannello_azioni() -> void:
 				compagni.append(x)
 		if compagni.size() > 0 and inv["oggetti"].size() > 0:
 			bottoni.append(_bottone("Scambia oggetti", func(): _scambio(inv, compagni), 280))
+		bottoni.append(_bottone("Fine turno", func():
+			modo = ""
+			m.fine_turno(inv)
+			_ciclo(), 280))
+	elif not inv["fatto"] and not inv["eliminato"] and m.fase == "investigatori":
+		suggerimento.text = "[b]%s ha finito le azioni[/b]: premi [b]Fine turno[/b] per passare la mano." % inv["nome"]
 		bottoni.append(_bottone("Fine turno", func():
 			modo = ""
 			m.fine_turno(inv)
@@ -971,11 +986,23 @@ func _ciclo() -> void:
 	for inv in m.investigatori:
 		if inv["umano"]:
 			umani = true
-	if not umani:
-		await get_tree().create_timer(0.5).timeout
-		_esegui(func(): await m.fine_fase_investigatori())
-	else:
-		_aggiorna()
+	# quando l'ultimo ha chiuso il turno parte da sola la fase dei Miti
+	await get_tree().create_timer(0.6 if umani else 0.5).timeout
+	if m.fase == "investigatori" and m.tutti_fatti() and not m.finita:
+		_esegui(func():
+			if tutorial and umani:
+				await tutorial.evento("miti")
+			await m.fine_fase_investigatori())
+
+func _attendi_pedine() -> void:
+	if tavolo == null or not is_instance_valid(tavolo):
+		return
+	_aggiorna()
+	for k in 3:
+		await get_tree().process_frame
+	var t0 := Time.get_ticks_msec()
+	while is_instance_valid(tavolo) and tavolo.in_moto() and Time.get_ticks_msec() - t0 < 3000:
+		await get_tree().process_frame
 
 func _fine(v: bool) -> void:
 	_salvata = ""

@@ -112,6 +112,20 @@ func _via() -> void:
 		for k in 8:
 			await get_tree().process_frame
 		await _foto("12_turno_3d")
+		var inv = main._inv_sel()
+		var mete = main.tavolo.celle_evidenziate.keys()
+		var meta = mete[0]
+		for c in mete:
+			if main.m.centro(c).distance_to(main.m.centro(inv["cella"])) > main.m.centro(meta).distance_to(main.m.centro(inv["cella"])):
+				meta = c
+		main._esegui(func(): await main.m.muovi(inv, meta))
+		for k in 14:
+			await get_tree().process_frame
+			print("MOTO ", k, " ", main.tavolo._anim.get("i%d" % inv["i"], {}).get("p"), " ", main.tavolo.in_moto())
+		await _foto("13_moto_3d")
+		for k in 120:
+			await get_tree().process_frame
+		await _foto("14_arrivo_3d")
 		get_tree().quit()
 		return
 	if args.has("muri"):

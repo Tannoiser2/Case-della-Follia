@@ -4,6 +4,8 @@ extends Node
 ## (investigatori, prove, mostri, fase dei Miti). L'interfaccia (o l'IA) risponde tramite l'oggetto `ui`.
 
 signal aggiorna
+## Impostato dall'interfaccia: attende che le pedine abbiano finito di scivolare sul tavolo
+var attendi_animazioni: Callable
 signal diario(testo: String)
 signal camera(pos: Vector2, zoom: float)
 signal fine_partita(vittoria: bool)
@@ -1956,6 +1958,8 @@ func attiva_mostri() -> void:
 			mo["cella"] = _avvicina(mo["cella"], vicino["cella"], b["passi"])
 		aggiorna.emit()
 		camera.emit(centro(mo["cella"]), 1.0)
+		if attendi_animazioni.is_valid():
+			await attendi_animazioni.call()
 		if tm != "":
 			await _mostra(tm, ["Continua"], {"titolo": mo["nome"], "img": Dati.immagine_mostro(mo["modello"])})
 		# attacco
@@ -2054,6 +2058,8 @@ func muovi(inv: Dictionary, dest: Vector2i) -> void:
 		scrivi(inv["nome"] + ": la gamba cede (Gamba Rotta).")
 		gira_su(inv, "danno", 1)
 	aggiorna.emit()
+	if attendi_animazioni.is_valid():
+		await attendi_animazioni.call()
 
 func _eludi_se_serve(inv: Dictionary) -> bool:
 	## prova di eludere contro il mostro con più consapevolezza nella casella; false se l'azione è soppressa

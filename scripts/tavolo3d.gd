@@ -15,6 +15,7 @@ var pitch = 55.0
 var dist = 9.0
 var _mat: Dictionary = {}
 var _dest = null
+var _pedine := {}   # chiave della pedina -> nodo 3D, per farla scivolare senza ricostruire la scena
 
 const ALTO_TESSERA = 0.04
 
@@ -211,6 +212,7 @@ func _etichetta(t: String, dim: int) -> Label3D:
 func ricostruisci() -> void:
 	for c in contenuto.get_children():
 		c.queue_free()
+	_pedine.clear()
 	var m = tavolo.m
 	if m == null:
 		return
@@ -236,9 +238,21 @@ func ricostruisci() -> void:
 	var y0 = ALTO_TESSERA + 0.002
 	# celle raggiungibili
 	for c in tavolo.celle_evidenziate:
-		var q = _quad(Vector2(0.86, 0.86), _colore(Color(1.0, 0.85, 0.4), 0.45, true))
-		q.position = Vector3(m.centro(c).x, y0 + 0.002, -m.centro(c).y)
+		var cc: Vector2 = m.centro(c)
+		var q = _quad(Vector2(0.86, 0.86), _colore(Color(1.0, 0.85, 0.4), 0.3, true))
+		q.position = Vector3(cc.x, y0 + 0.006, -cc.y)
 		contenuto.add_child(q)
+		# cornice dorata ben visibile anche con la mappa inclinata
+		var oro = _colore(Color(1.0, 0.86, 0.45), 1.0, true)
+		for lato in [[Vector3(0, 0, 0.42), Vector3(0.88, 0.02, 0.04)], [Vector3(0, 0, -0.42), Vector3(0.88, 0.02, 0.04)],
+				[Vector3(0.42, 0, 0), Vector3(0.04, 0.02, 0.88)], [Vector3(-0.42, 0, 0), Vector3(0.04, 0.02, 0.88)]]:
+			var bb = MeshInstance3D.new()
+			var bx = BoxMesh.new()
+			bx.size = lato[1]
+			bb.mesh = bx
+			bb.material_override = oro
+			bb.position = Vector3(cc.x, y0 + 0.01, -cc.y) + lato[0]
+			contenuto.add_child(bb)
 	# incendi
 	for c in m.incendi:
 		var f = _quad(Vector2(0.45, 0.45), _materiale("res://assets/segni/feature_fire.webp", true))
@@ -275,9 +289,11 @@ func ricostruisci() -> void:
 		var k: int = per_cella.get(c, 0)
 		per_cella[c] = k + 1
 		var cm: Vector2 = m.centro(c)
-		var pos = Vector3(cm.x - 0.2 + (k % 2) * 0.4, y0, -(cm.y + 0.2 - (k / 2) * 0.4))
+		var u2: Vector2 = tavolo.pos_pedina("m%d" % mo["id"], c, Vector2(cm.x - 0.2 + (k % 2) * 0.4, cm.y + 0.2 - (k / 2) * 0.4))
+		var pos = Vector3(u2.x, y0, -u2.y)
 		var p = Node3D.new()
 		p.position = pos
+		_pedine["m%d" % mo["id"]] = p
 		contenuto.add_child(p)
 		if tavolo.mostri_evidenziati.has(mo):
 			var al2 = _disco(0.26, 0.006, _colore(Color(0.9, 0.1, 0.05), 0.6))
@@ -318,7 +334,9 @@ func ricostruisci() -> void:
 		per_cella[c2] = k2 + 1
 		var p2 = Node3D.new()
 		var ci: Vector2 = m.centro(c2)
-		p2.position = Vector3(ci.x - 0.22 + (k2 % 3) * 0.22, y0, -(ci.y - 0.2 + (k2 / 3) * 0.24))
+		var u3: Vector2 = tavolo.pos_pedina("i%d" % inv["i"], c2, Vector2(ci.x - 0.22 + (k2 % 3) * 0.22, ci.y - 0.2 + (k2 / 3) * 0.24))
+		p2.position = Vector3(u3.x, y0, -u3.y)
+		_pedine["i%d" % inv["i"]] = p2
 		contenuto.add_child(p2)
 		if tavolo.selezionato == inv["i"]:
 			var al3 = _disco(0.15, 0.006, _colore(Color(1, 0.85, 0.4), 0.8, true))
@@ -343,6 +361,14 @@ func ricostruisci() -> void:
 			p2.add_child(bordo)
 
 ## Sagoma in piedi sulla basetta, rivolta verso sud e ferma (non segue la camera)
+func sposta_pedine() -> void:
+	for k in _pedine:
+		var n = _pedine[k]
+		if is_instance_valid(n) and tavolo._anim.has(k):
+			var p: Vector2 = tavolo._anim[k]["p"]
+			n.position.x = p.x
+			n.position.z = -p.y
+
 func _sagoma(tx: Texture2D, alt_max: float, larg_max: float) -> Node3D:
 	var asp = float(tx.get_width()) / max(1.0, float(tx.get_height()))
 	var h = alt_max

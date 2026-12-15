@@ -21,6 +21,10 @@ var _press_t := 0
 var _ruota := false
 var _anim_dest = null
 var vista3d = null   # SubViewportContainer della vista 3D, quando è attiva
+## Pedine in movimento: chiave -> {p: posizione mostrata, cella, coda di tappe, fine}. Le pedine scivolano
+## casella per casella dalla partenza all'arrivo invece di sparire e ricomparire.
+var _anim := {}
+const VEL_PEDINE := 3.2   # caselle al secondo
 
 func imposta_3d(attiva: bool) -> void:
 	if attiva and vista3d == null:
@@ -99,7 +103,75 @@ func inquadra_tutto() -> void:
 	mondo.scale = Vector2(z, z)
 	mondo.position = size / 2.0 - (mn + mx) / 2.0 * z
 
+func pos_pedina(chiave: String, cella: Vector2i, fine: Vector2) -> Vector2:
+	var a = _anim.get(chiave)
+	if a == null:
+		_anim[chiave] = {"p": fine, "cella": cella, "coda": [], "fine": fine}
+		return fine
+	if a["cella"] != cella:
+		var tappe := []
+		for c in _percorso(a["cella"], cella):
+			tappe.append(m.centro(c))
+		tappe.append(fine)
+		a["coda"] = tappe
+		a["cella"] = cella
+	elif a["fine"] != fine:
+		if a["coda"].is_empty():
+			a["coda"] = [fine]
+		else:
+			a["coda"][-1] = fine
+	a["fine"] = fine
+	return a["p"]
+
+## Caselle intermedie tra partenza e arrivo (senza le due estremità), lungo il percorso più breve
+func _percorso(da: Vector2i, a: Vector2i) -> Array:
+	if not m.celle.has(da) or not m.celle.has(a):
+		return []
+	var prec := {da: da}
+	var fr := [da]
+	while not fr.is_empty() and not prec.has(a) and prec.size() < 400:
+		var nf := []
+		for c in fr:
+			for n in m.vicini(c):
+				if not prec.has(n):
+					prec[n] = c
+					nf.append(n)
+		fr = nf
+	if not prec.has(a):
+		return []
+	var r := []
+	var c: Vector2i = prec[a]
+	while c != da:
+		r.push_front(c)
+		c = prec[c]
+	return r
+
+func in_moto() -> bool:
+	for k in _anim:
+		if not _anim[k]["coda"].is_empty():
+			return true
+	return false
+
 func _process(d: float) -> void:
+	var mosso := false
+	for k in _anim:
+		var a = _anim[k]
+		var passo: float = VEL_PEDINE * d
+		while passo > 0.0 and not a["coda"].is_empty():
+			var t: Vector2 = a["coda"][0]
+			var dist: float = a["p"].distance_to(t)
+			if dist <= passo:
+				a["p"] = t
+				passo -= dist
+				a["coda"].pop_front()
+			else:
+				a["p"] = a["p"].move_toward(t, passo)
+				passo = 0.0
+			mosso = true
+	if mosso:
+		disegno.queue_redraw()
+		if vista3d:
+			vista3d.sposta_pedine()
 	if _anim_dest != null:
 		mondo.position = mondo.position.lerp(_anim_dest, min(1.0, d * 6.0))
 		if mondo.position.distance_to(_anim_dest) < 1.0:
