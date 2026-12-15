@@ -18,6 +18,12 @@ var schermo: Control
 var tavolo
 var pannello_inv: VBoxContainer
 var pannello_azioni: VBoxContainer
+var plancia: PanelContainer
+var zona: Control
+var plancia_base: HBoxContainer
+var suggerimento: RichTextLabel
+var alto_carta := 300.0
+var _in_plancia := false
 var mano: HBoxContainer
 var barra: HBoxContainer
 var etichetta_stato: Label
@@ -465,31 +471,77 @@ func _costruisci_tavolo(voce: Dictionary) -> void:
 	tavolo.m = m
 	corpo.add_child(tavolo)
 	tavolo.tocco.connect(_tocco_tavolo)
-	var dp := PanelContainer.new()
-	dp.custom_minimum_size.x = 320
-	corpo.add_child(dp)
-	var dv := VBoxContainer.new()
-	dv.add_theme_constant_override("separation", 8)
-	dp.add_child(dv)
-	pannello_azioni = VBoxContainer.new()
-	pannello_azioni.add_theme_constant_override("separation", 8)
-	dv.add_child(pannello_azioni)
+	# plancia in basso: racconto del Custode, comandi e carte, tutto insieme
+	plancia = PanelContainer.new()
+	var sp_pl := StyleBoxFlat.new()
+	sp_pl.bg_color = Color("1d1512")
+	sp_pl.border_color = Color("6b4a2a")
+	sp_pl.border_width_top = 3
+	sp_pl.content_margin_left = 12
+	sp_pl.content_margin_right = 12
+	sp_pl.content_margin_top = 10
+	sp_pl.content_margin_bottom = 10
+	plancia.add_theme_stylebox_override("panel", sp_pl)
+	radice.add_child(plancia)
+	var ph := HBoxContainer.new()
+	ph.add_theme_constant_override("separation", 14)
+	plancia.add_child(ph)
+	zona = Control.new()
+	zona.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	zona.clip_contents = true
+	ph.add_child(zona)
+	plancia_base = HBoxContainer.new()
+	plancia_base.set_anchors_preset(Control.PRESET_FULL_RECT)
+	plancia_base.add_theme_constant_override("separation", 14)
+	zona.add_child(plancia_base)
+	var nv := VBoxContainer.new()
+	nv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	nv.add_theme_constant_override("separation", 4)
+	plancia_base.add_child(nv)
+	suggerimento = _testo("", 21, ORO)
+	nv.add_child(suggerimento)
 	diario = RichTextLabel.new()
 	diario.bbcode_enabled = true
 	diario.scroll_active = false
-	diario.scroll_following = true
 	diario.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	diario.custom_minimum_size = Vector2(280, 120)
-	diario.add_theme_font_size_override("normal_font_size", 17)
-	diario.add_theme_color_override("default_color", CARTA_SCURA)
+	diario.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	diario.custom_minimum_size = Vector2(300, 60)
+	diario.add_theme_color_override("default_color", CARTA)
 	diario.clip_contents = true
-	dv.add_child(diario)
+	nv.add_child(diario)
+	diario.resized.connect(func(): _adatta_testo(diario, 22, 15))
+	pannello_azioni = VBoxContainer.new()
+	pannello_azioni.add_theme_constant_override("separation", 6)
+	pannello_azioni.custom_minimum_size.x = 330
+	plancia_base.add_child(pannello_azioni)
 	# mano: le carte dell'investigatore selezionato sono i comandi
-	var mp := PanelContainer.new()
-	radice.add_child(mp)
 	mano = HBoxContainer.new()
 	mano.add_theme_constant_override("separation", 8)
-	mp.add_child(mano)
+	mano.alignment = BoxContainer.ALIGNMENT_END
+	ph.add_child(mano)
+	_dimensiona_plancia()
+	get_viewport().size_changed.connect(_dimensiona_plancia)
+
+func _dimensiona_plancia() -> void:
+	if plancia == null or not is_instance_valid(plancia):
+		return
+	var h: float = clampf(get_viewport_rect().size.y * 0.3, 300.0, 420.0)
+	plancia.custom_minimum_size.y = h
+	alto_carta = h - 24.0
+	if m:
+		_mano()
+
+## Riduce il corpo del testo finché sta nel suo riquadro (niente barre di scorrimento)
+func _adatta_testo(rt: RichTextLabel, mx: int, mn: int) -> void:
+	if not is_instance_valid(rt) or rt.size.y < 10:
+		return
+	var d := mx
+	while d >= mn:
+		for k in ["normal_font_size", "italics_font_size", "bold_font_size", "bold_italics_font_size"]:
+			rt.add_theme_font_size_override(k, d)
+		if rt.get_content_height() <= rt.size.y or d == mn:
+			break
+		d -= 1
 
 var _righe_diario: Array = []
 
@@ -497,11 +549,22 @@ func _al_diario(t: String) -> void:
 	_righe_diario.append(t)
 	if _righe_diario.size() > 9:
 		_righe_diario.pop_front()
-	if diario:
-		var s := ""
-		for r in _righe_diario:
-			s += "• " + Dati.piano(r).substr(0, 150) + ("…" if r.length() > 150 else "") + "\n"
-		diario.text = s
+	_scrivi_diario()
+
+func _scrivi_diario() -> void:
+	if diario == null or not is_instance_valid(diario):
+		return
+	# l'ultimo evento per intero, i precedenti più in piccolo e accorciati
+	var s := ""
+	var n := _righe_diario.size()
+	for i in range(max(0, n - 4), n):
+		var r: String = Dati.piano(_righe_diario[i])
+		if i == n - 1:
+			s += r
+		else:
+			s += "[color=#a8987a]" + r.substr(0, 140) + ("…" if r.length() > 140 else "") + "[/color]\n"
+	diario.text = s
+	_adatta_testo.call_deferred(diario, 22, 15)
 
 func _inv_sel() -> Dictionary:
 	return m.investigatori[clamp(sel, 0, m.investigatori.size() - 1)]
@@ -625,99 +688,122 @@ func _pannello_azioni() -> void:
 	for c in pannello_azioni.get_children():
 		c.queue_free()
 	var inv := _inv_sel()
-	pannello_azioni.add_child(_titolo(inv["nome"], 26))
 	var abil := ""
 	for k in Regole.ABILITA:
-		abil += "[img=22]res://assets/icone/%s.png[/img] %d  " % [k, m.valore(inv, k)]
-	pannello_azioni.add_child(_testo("[center]" + abil + "[/center]", 19))
+		abil += "[img=20]res://assets/icone/%s.png[/img] %d  " % [k, m.valore(inv, k)]
+	var intest := _testo("[center][b]%s[/b][/center]\n[center]%s[/center]" % [inv["nome"], abil], 18, ORO)
+	pannello_azioni.add_child(intest)
+	suggerimento.text = ""
+	var bottoni := []
 	if m.finita:
-		pannello_azioni.add_child(_bottone("Torna al menu", menu_principale, 280))
-		return
-	if m.fase != "investigatori":
-		pannello_azioni.add_child(_testo("[center][i]Fase dei Miti in corso…[/i][/center]", 20, CARTA_SCURA))
-		return
-	var umano: bool = inv["umano"]
-	if not umano:
-		pannello_azioni.add_child(_testo("[center][i]Investigatore guidato dall'IA.[/i][/center]", 19, CARTA_SCURA))
+		bottoni.append(_bottone("Torna al menu", menu_principale, 280))
+	elif m.fase != "investigatori":
+		suggerimento.text = "[i]Fase dei Miti in corso…[/i]"
+	elif not inv["umano"]:
+		suggerimento.text = "[i]%s è guidato dall'IA.[/i]" % inv["nome"]
 	elif m.puo_agire(inv):
-		pannello_azioni.add_child(_testo("[center]Azioni rimaste: [b]%d[/b][/center]" % inv["azioni"], 20))
-		pannello_azioni.add_child(_testo("[center][i]Tocca una casella illuminata per muoverti, un segnalino illuminato per usarlo.[/i][/center]", 16, CARTA_SCURA))
-		# un pulsante per ogni segnalino utilizzabile da qui
+		suggerimento.text = "[b]Tocca a %s[/b] · azioni rimaste: [b]%d[/b] · tocca una casella illuminata per muoverti, un segnalino cerchiato o un pulsante qui a destra; le carte si usano toccandole." % [inv["nome"], inv["azioni"]]
 		for g in tavolo.nodi_evidenziati:
 			var gg: String = g
-			var bn := _bottone(m._nome_nodo(gg, m.nodi[gg]), func():
+			bottoni.append(_bottone(m._nome_nodo(gg, m.nodi[gg]), func():
 				modo = ""
-				_esegui(func(): await m.usa_nodo(inv, gg)), 280)
-			_bottone_compatto(bn)
-			pannello_azioni.add_child(bn)
-		var vicini_m := []
+				_esegui(func(): await m.usa_nodo(inv, gg)), 280))
 		for mo in m.mostri:
 			if mo["cella"] == inv["cella"]:
-				vicini_m.append(mo)
-		for mo in vicini_m:
-			var mm: Dictionary = mo
-			var ba := _bottone("Attacca %s a mani nude" % mo["nome"], func():
-				_esegui(func(): await m.attacca(inv, mm, {})), 280)
-			_bottone_compatto(ba)
-			pannello_azioni.add_child(ba)
+				var mm: Dictionary = mo
+				bottoni.append(_bottone("Attacca %s a mani nude" % mo["nome"], func():
+					_esegui(func(): await m.attacca(inv, mm, {})), 280))
 		if inv["dati"]["capacita"].begins_with("az_") and not inv["usi_round"].has("capacita"):
-			pannello_azioni.add_child(_bottone("Capacità speciale", func(): _usa_capacita(inv), 280))
+			bottoni.append(_bottone("Capacità speciale", func(): _usa_capacita(inv), 280))
 		if m.incendi.has(inv["cella"]):
-			pannello_azioni.add_child(_bottone("Spegni l'incendio", func(): _esegui(func(): await m.spegni_incendio(inv)), 280))
+			bottoni.append(_bottone("Spegni l'incendio", func(): _esegui(func(): await m.spegni_incendio(inv)), 280))
 		var compagni := []
 		for x in m.investigatori:
 			if x != inv and x["cella"] == inv["cella"] and not x["eliminato"]:
 				compagni.append(x)
 		if compagni.size() > 0 and inv["oggetti"].size() > 0:
-			pannello_azioni.add_child(_bottone("Scambia oggetti", func(): _scambio(inv, compagni), 280))
-		pannello_azioni.add_child(_testo("[center][i]Le carte qui sotto si usano toccandole (anche le armi, per attaccare).[/i][/center]", 16, CARTA_SCURA))
-		pannello_azioni.add_child(_bottone("Fine turno", func():
+			bottoni.append(_bottone("Scambia oggetti", func(): _scambio(inv, compagni), 280))
+		bottoni.append(_bottone("Fine turno", func():
 			modo = ""
 			m.fine_turno(inv)
 			_ciclo(), 280))
 	else:
-		pannello_azioni.add_child(_testo("[center][i]Turno concluso.[/i][/center]", 19, CARTA_SCURA))
-	if m.tutti_fatti():
-		pannello_azioni.add_child(_bottone("Fase dei Miti", func(): _esegui(func():
+		suggerimento.text = "[i]%s ha concluso il turno.[/i]" % inv["nome"]
+	if not m.finita and m.fase == "investigatori" and m.tutti_fatti():
+		bottoni.append(_bottone("Fase dei Miti", func(): _esegui(func():
 			if tutorial:
 				await tutorial.evento("miti")
 			await m.fine_fase_investigatori()), 280))
+	# molti comandi: su due colonne, sempre senza scorrere
+	var g2 := GridContainer.new()
+	g2.columns = 2 if bottoni.size() > 4 else 1
+	g2.add_theme_constant_override("h_separation", 6)
+	g2.add_theme_constant_override("v_separation", 6)
+	pannello_azioni.custom_minimum_size.x = 520 if g2.columns == 2 else 330
+	pannello_azioni.add_child(g2)
+	for bt in bottoni:
+		bt.add_theme_font_size_override("font_size", 17 if g2.columns == 2 else 19)
+		bt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		bt.custom_minimum_size = Vector2(255 if g2.columns == 2 else 330, 40)
+		g2.add_child(bt)
 
 func _mano() -> void:
+	if mano == null or not is_instance_valid(mano) or m == null or m.investigatori.is_empty():
+		return
 	for c in mano.get_children():
 		c.queue_free()
 	var inv := _inv_sel()
-	# carte danno e orrore a faccia in su (effetti che restano): accanto agli oggetti, con un bordo rosso
+	var carte := []
+	# carte danno e orrore a faccia in su (effetti che restano)
 	for f in inv.get("ferite", []):
-		var bf := TextureButton.new()
-		bf.texture_normal = Dati.immagine(f["img"])
-		bf.ignore_texture_size = true
-		bf.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
-		bf.custom_minimum_size = Vector2(112, 168)
-		bf.tooltip_text = f["nome"]
-		bf.pressed.connect(func(): messaggio("[b]%s[/b] — %s a faccia in su" % [f["nome"], "danno" if f["mazzo"] == "danno" else "orrore"], ["Chiudi"], {"img": Dati.immagine(f["img"]), "grande": true, "locale": true}))
-		mano.add_child(bf)
-	if inv["oggetti"].is_empty():
-		var l := _testo("[i]%s non possiede oggetti né incantesimi.[/i]" % inv["nome"], 19, CARTA_SCURA)
-		l.custom_minimum_size.x = 360
+		carte.append({"img": Dati.immagine(f["img"]), "nome": f["nome"], "ferita": f})
+	for ob in inv["oggetti"]:
+		var p: String = ob.get("carta", "")
+		carte.append({"img": Dati.immagine(p) if p != "" else Dati.immagine(ob.get("immagine", "")), "nome": ob["nome"], "ob": ob})
+	if carte.is_empty():
+		var l := _testo("[center][i]%s non possiede oggetti né incantesimi.[/i][/center]" % inv["nome"], 18, CARTA_SCURA)
+		l.custom_minimum_size.x = 200
+		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		mano.add_child(l)
 		return
-	for ob in inv["oggetti"]:
+	# le carte più grandi possibile: tutta l'altezza della plancia, restringendo solo se sono tante
+	var largo: float = get_viewport_rect().size.x - pannello_azioni.custom_minimum_size.x - 420.0
+	var h: float = alto_carta
+	var w: float = h * 0.66
+	var n := carte.size()
+	if n * (w + 8) > largo:
+		w = max(90.0, largo / n - 8)
+		h = w / 0.66
+	var di_turno: bool = inv["umano"] and m.fase == "investigatori" and m.puo_agire(inv) and not m.finita
+	for c in carte:
+		var cornice := PanelContainer.new()
+		var st := StyleBoxFlat.new()
+		st.bg_color = Color(0, 0, 0, 0)
+		st.set_border_width_all(4)
+		st.set_corner_radius_all(6)
+		var usabile: bool = c.has("ob") and di_turno and (m.azioni_oggetto(c["ob"]) or (c["ob"].get("tipo", "") in ["pesante", "taglio", "fuoco"] and m.mostri.size() > 0))
+		st.border_color = Color("e8c55a") if usabile else (Color("8a1c12") if c.has("ferita") else Color(0, 0, 0, 0))
+		cornice.add_theme_stylebox_override("panel", st)
 		var b := TextureButton.new()
-		var p: String = ob.get("carta", "")
-		b.texture_normal = Dati.immagine(p) if p != "" else Dati.immagine(ob.get("immagine", ""))
+		b.texture_normal = c["img"]
 		b.ignore_texture_size = true
 		b.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
-		b.custom_minimum_size = Vector2(112, 168)
-		b.tooltip_text = ob["nome"]
+		b.custom_minimum_size = Vector2(w, h)
+		b.tooltip_text = c["nome"]
 		if b.texture_normal == null:
 			var l2 := Label.new()
-			l2.text = ob["nome"]
+			l2.text = c["nome"]
 			l2.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			l2.custom_minimum_size = Vector2(108, 0)
+			l2.custom_minimum_size = Vector2(w - 8, 0)
 			b.add_child(l2)
-		b.pressed.connect(func(): _usa_carta(inv, ob))
-		mano.add_child(b)
+		if c.has("ferita"):
+			var f: Dictionary = c["ferita"]
+			b.pressed.connect(func(): messaggio("[b]%s[/b] — %s a faccia in su" % [f["nome"], "danno" if f["mazzo"] == "danno" else "orrore"], ["Chiudi"], {"img": Dati.immagine(f["img"]), "grande": true, "locale": true, "sopra": true}))
+		else:
+			var ob: Dictionary = c["ob"]
+			b.pressed.connect(func(): _usa_carta(inv, ob))
+		cornice.add_child(b)
+		mano.add_child(cornice)
 
 func _usa_carta(inv: Dictionary, ob: Dictionary) -> void:
 	if not inv["umano"] or not m.puo_agire(inv):
@@ -751,10 +837,10 @@ func _info_carta(ob: Dictionary) -> void:
 	var img = Dati.immagine(ob.get("carta", ob.get("immagine", "")))
 	var t := "[b]%s[/b]" % ob["nome"]
 	if ob.has("carta_retro"):
-		await messaggio(t + "\n[i]Fronte[/i]", ["Retro", "Chiudi"], {"img": img, "grande": true, "locale": true})
-		await messaggio(t + "\n[i]Retro (quando la giri)[/i]", ["Chiudi"], {"img": Dati.immagine(ob["carta_retro"]), "grande": true, "locale": true})
+		await messaggio(t + "\n[i]Fronte[/i]", ["Retro", "Chiudi"], {"img": img, "grande": true, "locale": true, "sopra": true})
+		await messaggio(t + "\n[i]Retro (quando la giri)[/i]", ["Chiudi"], {"img": Dati.immagine(ob["carta_retro"]), "grande": true, "locale": true, "sopra": true})
 	else:
-		await messaggio(t, ["Chiudi"], {"img": img, "grande": true, "locale": true})
+		await messaggio(t, ["Chiudi"], {"img": img, "grande": true, "locale": true, "sopra": true})
 
 func _scegli_compagno(inv: Dictionary, domanda: String) -> Dictionary:
 	var d := m.distanze(inv["cella"], 3)
@@ -903,24 +989,39 @@ func _fine(v: bool) -> void:
 func automatico() -> bool:
 	return false
 
-func _apri_finestra(larghezza := 980) -> VBoxContainer:
+func _apri_finestra(larghezza := 980, nella_plancia := true) -> VBoxContainer:
+	# durante la partita le finestre del Custode stanno nella plancia in basso: la mappa resta libera
+	_in_plancia = nella_plancia and zona != null and is_instance_valid(zona) and tavolo != null and is_instance_valid(tavolo)
+	finestra = PanelContainer.new()
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 14)
+	finestra.add_child(v)
+	if _in_plancia:
+		var st := _pergamena()
+		st.shadow_size = 0
+		st.content_margin_left = 18
+		st.content_margin_right = 18
+		st.content_margin_top = 10
+		st.content_margin_bottom = 10
+		finestra.add_theme_stylebox_override("panel", st)
+		finestra.set_anchors_preset(Control.PRESET_FULL_RECT)
+		plancia_base.visible = false
+		zona.add_child(finestra)
+		v.add_theme_constant_override("separation", 8)
+		return v
 	velo = ColorRect.new()
 	velo.color = Color(0, 0, 0, 0.55)
 	velo.set_anchors_preset(Control.PRESET_FULL_RECT)
 	velo.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(velo)
-	finestra = PanelContainer.new()
 	finestra.add_theme_stylebox_override("panel", _pergamena())
 	finestra.custom_minimum_size = Vector2(larghezza, 0)
 	velo.add_child(finestra)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 14)
-	finestra.add_child(v)
 	_centra_finestra.call_deferred()
 	return v
 
 func _centra_finestra() -> void:
-	if finestra:
+	if finestra and not _in_plancia:
 		finestra.reset_size()
 		var dim: Vector2 = get_viewport_rect().size
 		finestra.size.x = min(finestra.custom_minimum_size.x, dim.x - 40)
@@ -929,8 +1030,13 @@ func _centra_finestra() -> void:
 func _chiudi_finestra() -> void:
 	if velo:
 		velo.queue_free()
+	elif finestra and is_instance_valid(finestra):
+		finestra.queue_free()
+	if _in_plancia and plancia_base and is_instance_valid(plancia_base):
+		plancia_base.visible = true
 	velo = null
 	finestra = null
+	_in_plancia = false
 
 ## Messaggio con pulsanti; ritorna l'indice scelto. I messaggi sono in coda: uno alla volta.
 func messaggio(t: String, pulsanti: Array, opz: Dictionary = {}) -> int:
@@ -940,27 +1046,55 @@ func messaggio(t: String, pulsanti: Array, opz: Dictionary = {}) -> int:
 	_coda_msg -= 1
 	var chi: int = int(opz.get("inv", -1))
 	var ia_risponde: bool = chi >= 0 and chi < m.investigatori.size() and not m.investigatori[chi]["umano"] and not opz.get("locale", false) if m else false
-	var v := _apri_finestra(1100 if opz.get("img") else 900)
-	if opz.get("titolo", "") != "":
-		v.add_child(_titolo(Dati.pulisci(opz["titolo"]), 30, SANGUE))
+	if chi >= 0 and m and chi < m.investigatori.size() and m.investigatori[chi]["umano"] and sel != chi:
+		# il messaggio riguarda un investigatore: le sue carte restano a portata di mano
+		sel = chi
+		_aggiorna()
+	var v := _apri_finestra(1100 if opz.get("img") else 900, not opz.get("sopra", false))
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 20)
 	v.add_child(h)
+	if _in_plancia:
+		h.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	if opz.get("img") != null:
 		var tr := TextureRect.new()
 		tr.texture = opz["img"]
 		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		tr.custom_minimum_size = Vector2(340, 480) if opz.get("grande", false) else Vector2(220, 220)
+		if _in_plancia:
+			var ah: float = alto_carta - 20.0
+			tr.custom_minimum_size = Vector2(ah * (0.66 if opz.get("grande", false) else 1.0), ah)
+		else:
+			tr.custom_minimum_size = Vector2(420, 640) if opz.get("grande", false) else Vector2(220, 220)
 		h.add_child(tr)
+	var col := VBoxContainer.new()
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	col.add_theme_constant_override("separation", 4)
+	h.add_child(col)
+	if opz.get("titolo", "") != "":
+		col.add_child(_titolo(Dati.pulisci(opz["titolo"]), 28 if _in_plancia else 30, SANGUE))
 	var rt := _testo(Dati.bb(t, 26), 25, INCHIOSTRO)
-	rt.custom_minimum_size.x = 560
-	h.add_child(rt)
-	var bh := HFlowContainer.new()
-	bh.alignment = FlowContainer.ALIGNMENT_CENTER
-	bh.add_theme_constant_override("h_separation", 12)
-	bh.add_theme_constant_override("v_separation", 10)
-	v.add_child(bh)
+	rt.custom_minimum_size.x = 420 if _in_plancia else 560
+	col.add_child(rt)
+	if _in_plancia:
+		rt.fit_content = false
+		rt.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		rt.resized.connect(func(): _adatta_testo(rt, 26, 15))
+	var bh: Container
+	if _in_plancia:
+		var bv := VBoxContainer.new()
+		bv.alignment = BoxContainer.ALIGNMENT_CENTER
+		bv.add_theme_constant_override("separation", 8)
+		bv.custom_minimum_size.x = 300
+		h.add_child(bv)
+		bh = bv
+	else:
+		var hf := HFlowContainer.new()
+		hf.alignment = FlowContainer.ALIGNMENT_CENTER
+		hf.add_theme_constant_override("h_separation", 12)
+		hf.add_theme_constant_override("v_separation", 10)
+		v.add_child(hf)
+		bh = hf
 	_risposta = -1
 	_seq += 1
 	if m and not ia_risponde and not opz.get("locale", false):
@@ -975,8 +1109,9 @@ func messaggio(t: String, pulsanti: Array, opz: Dictionary = {}) -> int:
 	for i in pulsanti.size():
 		var b := Button.new()
 		b.text = Dati.pulisci(str(pulsanti[i]))
-		b.custom_minimum_size = Vector2(220, 52)
-		b.add_theme_font_size_override("font_size", 22)
+		b.custom_minimum_size = Vector2(300 if _in_plancia else 220, 46 if _in_plancia else 52)
+		b.add_theme_font_size_override("font_size", (20 if pulsanti.size() <= 4 else 17) if _in_plancia else 22)
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		if i == scelta_ia:
 			b.add_theme_color_override("font_color", Color("ffe08a"))
 			b.text = "IA: " + b.text
@@ -1030,21 +1165,35 @@ func tiro(info: Dictionary) -> Array:
 func _mostra_dadi(inv: Dictionary, info: Dictionary, dadi: Array, interattivo: bool) -> Array:
 	while finestra != null:
 		await get_tree().process_frame
-	var v := _apri_finestra(980)
+	var v0 := _apri_finestra(980)
 	var nome_ab: String = Dati.NOMI_ABILITA.get(info["abilita"], info["abilita"])
-	v.add_child(_titolo("%s — prova di %s" % [inv["nome"], nome_ab], 30, SANGUE))
+	# nella plancia: dadi a sinistra, pulsanti a destra
+	var hv := HBoxContainer.new()
+	hv.add_theme_constant_override("separation", 20)
+	hv.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	v0.add_child(hv)
+	var v := VBoxContainer.new()
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_theme_constant_override("separation", 6)
+	hv.add_child(v)
+	v.add_child(_titolo("%s — prova di %s" % [inv["nome"], nome_ab], 28, SANGUE))
 	if info["soglia"] > 0:
-		v.add_child(_testo("[center]Servono [b]%d[/b] successi.[/center]" % info["soglia"], 22, INCHIOSTRO))
+		v.add_child(_testo("[center]Servono [b]%d[/b] successi.[/center]" % info["soglia"], 21, INCHIOSTRO))
 	var riga := HBoxContainer.new()
 	riga.alignment = BoxContainer.ALIGNMENT_CENTER
 	riga.add_theme_constant_override("separation", 10)
 	v.add_child(riga)
-	var stato := _testo("", 22, INCHIOSTRO)
+	var stato := _testo("", 21, INCHIOSTRO)
 	v.add_child(stato)
-	var bh := HBoxContainer.new()
+	var bh := VBoxContainer.new() if _in_plancia else HBoxContainer.new()
 	bh.alignment = BoxContainer.ALIGNMENT_CENTER
-	bh.add_theme_constant_override("separation", 14)
-	v.add_child(bh)
+	bh.add_theme_constant_override("separation", 10)
+	if _in_plancia:
+		bh.custom_minimum_size.x = 340
+		hv.add_child(bh)
+	else:
+		v.add_child(bh)
 	var fatto := [false]
 	var ridisegna := func(): pass
 	_seq += 1
@@ -1058,7 +1207,7 @@ func _mostra_dadi(inv: Dictionary, info: Dictionary, dadi: Array, interattivo: b
 			b.texture_normal = Dati.immagine("res://assets/icone/successo.png" if f == "S" else ("res://assets/icone/lente.png" if f == "L" else "res://assets/icone/dado_vuoto.png"))
 			b.ignore_texture_size = true
 			b.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
-			b.custom_minimum_size = Vector2(80, 80)
+			b.custom_minimum_size = Vector2(76, 76)
 			b.tooltip_text = "Tocca per ritirare (spende 1 concentrazione)"
 			var k := i
 			b.pressed.connect(func():
@@ -1078,11 +1227,13 @@ func _mostra_dadi(inv: Dictionary, info: Dictionary, dadi: Array, interattivo: b
 			c.queue_free()
 		if interattivo:
 			if inv["indizi"] > 0 and dadi.has("L") and info.get("indizi_usabili", true):
-				bh.add_child(_bottone("Spendi 1 indizio: lente in successo", func():
+				var bi := _bottone("Spendi 1 indizio: lente in successo", func():
 					inv["indizi"] -= 1
 					dadi[dadi.find("L")] = "S"
-					ridisegna.call(), 420))
-			bh.add_child(_bottone("Conferma", func(): fatto[0] = true, 200))
+					ridisegna.call(), 330)
+				bi.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+				bh.add_child(bi)
+			bh.add_child(_bottone("Conferma", func(): fatto[0] = true, 330 if _in_plancia else 200))
 		_centra_finestra.call_deferred()
 	ridisegna.call()
 	if interattivo:
@@ -1127,7 +1278,7 @@ func rompicapo(d: Dictionary) -> Dictionary:
 			soluzione.append(m.rng.randi() % nsimb)
 	var passi: int = d["passi"]
 	var usati_ind := 0
-	var v := _apri_finestra(1000)
+	var v := _apri_finestra(1000, false)
 	v.add_child(_titolo("Rompicapo", 34, SANGUE))
 	v.add_child(_testo("[center]Trova la sequenza segreta di %d simboli. Dopo ogni tentativo: [b]oro[/b] = simbolo giusto al posto giusto, [b]bianco[/b] = simbolo giusto al posto sbagliato. Hai [b]%d[/b] tentativi (la tua %s); ogni indizio speso ne aggiunge uno.[/center]" % [lung, passi, Dati.NOMI_ABILITA.get(d["abilita"], "")], 20, INCHIOSTRO))
 	var storia := VBoxContainer.new()
@@ -1479,7 +1630,7 @@ func _rompicapo_mosse(d: Dictionary) -> Dictionary:
 		w.imposta_scorrevole(lato, w.mescola_scorrevole(lato, diff2, m.rng), _immagine_rompicapo())
 	var passi = [int(d["passi"])]
 	var usati_ind = [0]
-	var v := _apri_finestra(900)
+	var v := _apri_finestra(900, false)
 	var titoli = {"lock": "Il lucchetto", "slide": "Il puzzle", "pipe": "Le condutture", "rotate": "I quadranti", "tower": "La torre"}
 	var spiegazioni = {"lock": "Fai scorrere i blocchi lungo la loro direzione per liberare la strada: porta il [b]blocco dorato[/b] fino all'uscita a destra.",
 		"slide": "Ricomponi l'immagine: tocca una tessera accanto allo spazio vuoto per farla scorrere.",
